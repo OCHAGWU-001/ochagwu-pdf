@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OCHAGWU PDF</title>
+<style>
+  :root{--red:#c8102e;--red2:#8f0a20;--ink:#141a2e;--muted:#5b6378;--bg:#f4f5f9;--card:#fff;--line:#e3e6ef;--ok:#0a7d42;--warn:#9a6200;--radius:16px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .seasonal-banner{background:linear-gradient(90deg,#0b5d2e,#127a3c);color:#fff;text-align:center;padding:9px 14px;font-size:14px;font-weight:600}
+  .seasonal-snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+  .seasonal-snow span{position:absolute;top:-24px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35);animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+  header{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;padding:26px 20px 22px}
+  body.christmas-season header{background:linear-gradient(135deg,#0b5d2e,#7a0d1d)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
+  header .wrap{padding:0}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo-badge{width:54px;height:54px;border-radius:14px;background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;letter-spacing:.5px;box-shadow:0 6px 18px rgba(0,0,0,.25);flex:none}
+  h1{margin:0;font-size:30px;letter-spacing:.3px}
+  .tagline{margin:4px 0 0;opacity:.92;font-size:15px}
+  .welcome{margin:14px 0 0;font-size:13.5px;opacity:.88}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600}
+  main{padding:20px 0 40px}
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+  .tool{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:16px 12px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
+  .tool:hover{transform:translateY(-2px)}
+  .tool.active{border-color:var(--red);box-shadow:0 8px 22px rgba(200,16,46,.16)}
+  .tool .ic{font-size:27px;display:block;margin-bottom:7px}
+  .tool b{display:block;font-size:15px}
+  .tool span{font-size:12px;color:var(--muted)}
+  .panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 4px 18px rgba(20,26,46,.06)}
+  .panel.active{display:block}
+  .panel h2{margin:0 0 6px;font-size:21px}
+  .panel p.hint{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.5}
+  .drop{border:2px dashed #c3c9da;border-radius:14px;padding:26px 16px;text-align:center;color:var(--muted);cursor:pointer;background:#fafbfe}
+  .drop.over{border-color:var(--red);background:#fff2f4;color:var(--ink)}
+  .drop b{color:var(--red)}
+  ul.files{list-style:none;margin:14px 0 0;padding:0}
+  ul.files li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;font-size:14px;background:#fff}
+  ul.files .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  ul.files .sz{color:var(--muted);font-size:12.5px;flex:none}
+  ul.files button{border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:14px;flex:none}
+  label.f{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
+  input[type=text],input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:11px;font-size:15px;font:inherit;background:#fff}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>*{flex:1;min-width:140px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .chip.sel{border-color:var(--red);background:#fff2f4;color:var(--red2)}
+  .btn{display:inline-block;margin-top:18px;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border:0;border-radius:12px;padding:14px 26px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(200,16,46,.28)}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn.ghost{background:#fff;color:var(--red2);border:2px solid var(--red);box-shadow:none}
+  .result{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:14.5px;line-height:1.55;display:none}
+  .result.ok{display:block;background:#e9f7ef;border:1px solid #b7e3c8;color:#074d29}
+  .result.err{display:block;background:#fdecec;border:1px solid #f3bcbc;color:#7a0d1d}
+  .result.info{display:block;background:#eef2ff;border:1px solid #c6d2f5;color:#1d2c5e}
+  .note{font-size:13px;color:var(--muted);line-height:1.55;margin-top:12px}
+  .pack-item{display:flex;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;font-size:14px}
+  .pack-item .lbl{flex:1;font-weight:600}
+  .pack-item .st{font-size:12.5px;color:var(--muted)}
+  .pack-item .st.done{color:var(--ok);font-weight:700}
+  .pack-item button{border:1.5px solid var(--red);color:var(--red2);background:#fff;border-radius:9px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;flex:none}
+  .premium{margin-top:18px;background:linear-gradient(135deg,#1a2140,#2b1450);color:#fff;border-radius:var(--radius);padding:24px}
+  .premium h2{margin:0 0 6px;font-size:21px}
+  .premium p{margin:0 0 12px;opacity:.9;font-size:14.5px;line-height:1.55}
+  .premium ul{margin:0 0 6px;padding-left:20px;font-size:14.5px;line-height:1.8}
+  .price{font-size:26px;font-weight:900}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 34px;line-height:1.7}
+  @media(max-width:560px){h1{font-size:25px}.panel{padding:17px}.btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><div class="logo-badge">PDF</div>
+    <div><h1>OCHAGWU PDF</h1><p class="tagline">Compress, merge, split &amp; build application packs — fully offline.</p></div>
+  </div>
+  <p class="welcome">Welcome! Built for you by Isaac Ochagwu Ijachi. Your files never leave this device — no uploads, no accounts, no ads.</p>
+  <div class="badges"><span class="badge">100% offline</span><span class="badge">Exact-size compress</span><span class="badge">Free</span><span class="badge">No sign-up</span></div>
+</div></header>
+
+<main class="wrap">
+  <nav class="tools" id="tools">
+    <button class="tool active" data-panel="compress"><span class="ic">🗜️</span><b>Compress</b><span>Exact size target</span></button>
+    <button class="tool" data-panel="merge"><span class="ic">🧩</span><b>Merge</b><span>Combine PDFs</span></button>
+    <button class="tool" data-panel="split"><span class="ic">✂️</span><b>Split / Extract</b><span>Pick pages</span></button>
+    <button class="tool" data-panel="images"><span class="ic">🖼️</span><b>Images to PDF</b><span>JPG / PNG</span></button>
+    <button class="tool" data-panel="pack"><span class="ic">🎒</span><b>Application Pack</b><span>Checklist + cover</span></button>
+    <button class="tool" data-panel="info"><span class="ic">ℹ️</span><b>PDF Info</b><span>Pages &amp; details</span></button>
+  </nav>
+
+  <section class="panel active" id="panel-compress">
+    <h2>Compress to an exact size</h2>
+    <p class="hint">Portals that demand “under 200 KB” or “under 1 MB”? Pick a target and OCHAGWU PDF works to land at or under it. <b>Smart mode</b> keeps text selectable. <b>Exact-size mode</b> rebuilds pages as images and searches quality settings until the file fits — best when Smart cannot reach the target.</p>
+    <div class="drop" data-drop="compress">📄 Drop a PDF here or <b>tap to choose</b><input type="file" accept="application/pdf,.pdf" hidden></div>
+    <ul class="files" id="files-compress"></ul>
+    <label class="f">Target size</label>
+    <div class="chips" id="target-chips">
+      <button class="chip sel" data-kb="200">Under 200 KB</button>
+      <button class="chip" data-kb="500">Under 500 KB</button>
+      <button class="chip" data-kb="1024">Under 1 MB</button>
+      <button class="chip" data-kb="2048">Under 2 MB</button>
+      <button class="chip" data-kb="custom">Custom…</button>
+    </div>
+    <div class="row" id="custom-row" style="display:none;margin-top:10px">
+      <input type="number" id="custom-kb" min="20" placeholder="Target in KB, e.g. 350">
+    </div>
+    <label class="f">Mode</label>
+    <div class="chips" id="mode-chips">
+      <button class="chip sel" data-mode="smart">Smart — keep text</button>
+      <button class="chip" data-mode="exact">Exact-size — fit target</button>
+    </div>
+    <button class="btn" id="btn-compress">Compress PDF</button>
+    <div class="result" id="res-compress"></div>
+    <p class="note">Honest note: exact-size mode turns pages into pictures, so text is no longer selectable/searchable, and very small targets on long documents will look softer. If a target is physically unreachable, the app tells you the smallest size it achieved instead of pretending.</p>
+  </section>
+
+  <section class="panel" id="panel-merge">
+    <h2>Merge PDFs</h2>
+    <p class="hint">Add two or more PDFs, arrange the order with ↑ ↓, then merge into one file.</p>
+    <div class="drop" data-drop="merge">📄 Drop PDFs here or <b>tap to choose</b><input type="file" accept="application/pdf,.pdf" multiple hidden></div>
+    <ul class="files" id="files-merge"></ul>
+    <button class="btn" id="btn-merge">Merge into one PDF</button>
+    <div class="result" id="res-merge"></div>
+  </section>
+
+  <section class="panel" id="panel-split">
+    <h2>Split / extract pages</h2>
+    <p class="hint">Extract chosen pages (e.g. <b>1-3,5</b>) into one PDF, or split the whole document into chunks.</p>
+    <div class="drop" data-drop="split">📄 Drop a PDF here or <b>tap to choose</b><input type="file" accept="application/pdf,.pdf" hidden></div>
+    <ul class="files" id="files-split"></ul>
+    <label class="f">Pages to extract</label>
+    <input type="text" id="split-range" placeholder="e.g. 1-3,5,8-10">
+    <button class="btn" id="btn-extract">Extract pages</button>
+    <label class="f">…or split every N pages</label>
+    <div class="row"><input type="number" id="split-every" min="1" value="1"></div>
+    <button class="btn ghost" id="btn-split">Split document</button>
+    <div class="result" id="res-split"></div>
+  </section>
+
+  <section class="panel" id="panel-images">
+    <h2>Images to PDF</h2>
+    <p class="hint">Turn JPG/PNG photos or scans into one tidy A4 PDF — one image per page, in order.</p>
+    <div class="drop" data-drop="images">🖼️ Drop images here or <b>tap to choose</b><input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple hidden></div>
+    <ul class="files" id="files-images"></ul>
+    <button class="btn" id="btn-images">Create PDF</button>
+    <div class="result" id="res-images"></div>
+  </section>
+
+  <section class="panel" id="panel-pack">
+    <h2>Application Pack</h2>
+    <p class="hint">Pick a checklist, attach each document, and get one combined PDF with a professional cover page showing what is included — ready for job, school, visa and portal uploads.</p>
+    <label class="f">Pack type</label>
+    <select id="pack-type">
+      <option value="job">Job application</option>
+      <option value="school">School admission</option>
+      <option value="visa">Visa application</option>
+      <option value="custom">General documents</option>
+    </select>
+    <label class="f">Your name (shown on cover)</label>
+    <input type="text" id="pack-name" placeholder="e.g. Adaeze Okafor">
+    <label class="f">Checklist</label>
+    <div id="pack-items"></div>
+    <button class="btn" id="btn-pack">Build my pack PDF</button>
+    <div class="result" id="res-pack"></div>
+  </section>
+
+  <section class="panel" id="panel-info">
+    <h2>PDF Info</h2>
+    <p class="hint">Pages, file size, page dimensions and document details — read locally, nothing uploaded.</p>
+    <div class="drop" data-drop="info">📄 Drop a PDF here or <b>tap to choose</b><input type="file" accept="application/pdf,.pdf" hidden></div>
+    <ul class="files" id="files-info"></ul>
+    <div class="result" id="res-info"></div>
+  </section>
+
+  <section class="premium">
+    <h2>⭐ OCHAGWU PDF Premium</h2>
+    <p><span class="price">$1.99</span> one-off — pay once, keep forever. No subscription, ever.</p>
+    <ul>
+      <li>Batch compress &amp; merge whole folders</li>
+      <li>Saved application-pack templates</li>
+      <li>Page rotate, reorder &amp; watermark</li>
+      <li>Priority feature requests</li>
+    </ul>
+    <p>Premium is a concept in this version — everything above the line is free, with no ads. The purchase button arrives with the store release; nothing to pay today.</p>
+    <button class="btn ghost" id="btn-premium">Premium coming soon</button>
+    <div class="result" id="res-premium"></div>
+  </section>
+</main>
+
+<footer>OCHAGWU PDF v1.0 · Built by Isaac Ochagwu Ijachi<br>Works fully offline. Your documents stay on your device.</footer>
+
+<script src="pdf-lib.min.js"></script>
+<script src="pdf.min.js"></script>
+<script src="pdf-core.js"></script>
+<script src="seasonal.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var state={compress:[],merge:[],split:[],images:[],info:[]};
+if(window.pdfjsLib){try{pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';}catch(e){}}
+/* tabs */
+document.querySelectorAll('.tool').forEach(function(t){t.addEventListener('click',function(){
+  document.querySelectorAll('.tool').forEach(function(x){x.classList.remove('active')});
+  document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active')});
+  t.classList.add('active');$('panel-'+t.dataset.panel).classList.add('active');
+});});
+function show(id,msg,kind){var r=$(id);r.className='result '+(kind||'ok');r.innerHTML=msg;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function renderFiles(key){
+  var ul=$('files-'+key);ul.innerHTML='';
+  state[key].forEach(function(f,i){
+    var li=document.createElement('li');
+    li.innerHTML='<span class="nm">'+esc(f.name)+'</span><span class="sz">'+PdfCore.fmtBytes(f.size)+'</span>';
+    if(key==='merge'||key==='images'){
+      var up=document.createElement('button');up.textContent='↑';up.title='Move up';
+      up.onclick=function(){if(i>0){var t=state[key][i-1];state[key][i-1]=state[key][i];state[key][i]=t;renderFiles(key);}};
+      var dn=document.createElement('button');dn.textContent='↓';dn.title='Move down';
+      dn.onclick=function(){if(i<state[key].length-1){var t=state[key][i+1];state[key][i+1]=state[key][i];state[key][i]=t;renderFiles(key);}};
+      li.appendChild(up);li.appendChild(dn);
+    }
+    var rm=document.createElement('button');rm.textContent='✕';rm.title='Remove';
+    rm.onclick=function(){state[key].splice(i,1);renderFiles(key);};
+    li.appendChild(rm);ul.appendChild(li);
+  });
+}
+document.querySelectorAll('.drop').forEach(function(drop){
+  var key=drop.dataset.drop,input=drop.querySelector('input');
+  drop.addEventListener('click',function(){input.click();});
+  input.addEventListener('change',function(){addFiles(key,input.files);input.value='';});
+  ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){addFiles(key,e.dataTransfer.files);});
+});
+function addFiles(key,fileList){
+  var files=Array.prototype.slice.call(fileList);
+  if(key==='compress'||key==='split'||key==='info')state[key]=files.slice(0,1);
+  else state[key]=state[key].concat(files);
+  renderFiles(key);
+  if(key==='info'&&state.info[0])showInfo();
+}
+function readBytes(file){return file.arrayBuffer().then(function(b){return new Uint8Array(b);});}
+function saveBytes(bytes,name){
+  if(window.AndroidSave&&AndroidSave.saveBase64){
+    var bin='',CH=0x8000;
+    for(var i=0;i<bytes.length;i+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+    AndroidSave.saveBase64(name,btoa(bin));return 'Saved to your Downloads folder as <b>'+esc(name)+'</b>.';
+  }
+  var blob=new Blob([bytes],{type:'application/pdf'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);
+  return 'Downloaded <b>'+esc(name)+'</b> ('+PdfCore.fmtBytes(bytes.length)+').';
+}
+function busy(btn,on,label){btn.disabled=on;if(label)btn.textContent=label;}
+/* compress */
+var targetKB=200,mode='smart';
+$('target-chips').addEventListener('click',function(e){
+  if(!e.target.dataset||!e.target.dataset.kb)return;
+  document.querySelectorAll('#target-chips .chip').forEach(function(c){c.classList.remove('sel')});
+  e.target.classList.add('sel');
+  if(e.target.dataset.kb==='custom'){$('custom-row').style.display='flex';targetKB=null;}
+  else{$('custom-row').style.display='none';targetKB=+e.target.dataset.kb;}
+});
+$('mode-chips').addEventListener('click',function(e){
+  if(!e.target.dataset||!e.target.dataset.mode)return;
+  document.querySelectorAll('#mode-chips .chip').forEach(function(c){c.classList.remove('sel')});
+  e.target.classList.add('sel');mode=e.target.dataset.mode;
+});
+function baseName(n){return n.replace(/\.pdf$/i,'');}
+async function renderExact(bytes,targetBytes,progress){
+  if(!window.pdfjsLib)throw new Error('Exact-size engine unavailable on this device — try Smart mode.');
+  var doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
+  var ladder=PdfCore.exactSizeLadder(),trials={},results={};
+  async function buildAt(step){
+    var s=ladder[step],out=await PDFLib.PDFDocument.create();
+    for(var p=1;p<=doc.numPages;p++){
+      var page=await doc.getPage(p),vp=page.getViewport({scale:s.scale});
+      var canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(vp.width));canvas.height=Math.max(1,Math.round(vp.height));
+      await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+      var jpg=await new Promise(function(res){canvas.toBlob(function(b){b.arrayBuffer().then(function(ab){res(new Uint8Array(ab));});},'image/jpeg',s.quality);});
+      var img=await out.embedJpg(jpg),orig=page.getViewport({scale:1});
+      var pg=out.addPage([orig.width,orig.height]);
+      pg.drawImage(img,{x:0,y:0,width:orig.width,height:orig.height});
+    }
+    out.setProducer('OCHAGWU PDF');
+    return out.save({useObjectStreams:true});
+  }
+  var step=PdfCore.nextExactStep(trials,targetBytes,ladder.length),guard=0;
+  while(step>=0&&guard++<8){
+    progress('Trying quality level '+(step+1)+' of '+ladder.length+'…');
+    var built=await buildAt(step);
+    trials[step]=built.length;results[step]=built;
+    if(built.length<=targetBytes&&step===0)break;
+    step=PdfCore.nextExactStep(trials,targetBytes,ladder.length);
+  }
+  var under=Object.keys(results).filter(function(k){return results[k].length<=targetBytes;})
+    .sort(function(a,b){return results[b].length-results[a].length;});
+  if(under.length)return{bytes:results[under[0]],fitted:true};
+  var smallest=Object.keys(results).sort(function(a,b){return results[a].length-results[b].length;})[0];
+  return{bytes:results[smallest],fitted:false};
+}
+$('btn-compress').addEventListener('click',async function(){
+  var btn=this;
+  try{
+    if(!state.compress[0])throw new Error('Choose a PDF first.');
+    var kb=targetKB||parseInt($('custom-kb').value,10);
+    if(!kb||kb<20)throw new Error('Enter a target of at least 20 KB.');
+    var target=kb*1024,bytes=await readBytes(state.compress[0]);
+    busy(btn,true,'Working…');
+    show('res-compress','Compressing '+esc(state.compress[0].name)+' ('+PdfCore.fmtBytes(bytes.length)+') toward '+PdfCore.fmtBytes(target)+'…','info');
+    var out,fitted,note='';
+    if(bytes.length<=target){out=bytes;fitted=true;note='Already under your target — saved as-is.';}
+    else if(mode==='smart'){
+      out=await PdfCore.compressStructural(bytes);fitted=out.length<=target;
+      if(!fitted)note='Smart mode kept your text selectable but could not reach the target. Switch to <b>Exact-size</b> mode to force the fit.';
+    }else{
+      var smart=await PdfCore.compressStructural(bytes);
+      if(smart.length<=target){out=smart;fitted=true;note='Reached the target while keeping text selectable.';}
+      else{
+        var r=await renderExact(bytes,target,function(m){show('res-compress',m,'info');});
+        out=r.bytes;fitted=r.fitted;
+        note=fitted?'Pages were rebuilt as images to fit exactly — text is no longer selectable.'
+                   :'Even the strongest setting could not reach '+PdfCore.fmtBytes(target)+' for this document. This is the smallest achievable size; try splitting it or a larger target.';
+      }
+    }
+    var saved=saveBytes(out,baseName(state.compress[0].name)+'-compressed.pdf');
+    show('res-compress',(fitted?'✅ Done! ':'⚠️ Closest possible: ')+PdfCore.fmtBytes(bytes.length)+' → <b>'+PdfCore.fmtBytes(out.length)+'</b> (target '+PdfCore.fmtBytes(target)+'). '+note+'<br>'+saved,fitted?'ok':'info');
+  }catch(err){show('res-compress','❌ '+esc(err.message||err),'err');}
+  busy(btn,false,'Compress PDF');
+});
+/* merge */
+$('btn-merge').addEventListener('click',async function(){
+  var btn=this;
+  try{
+    if(state.merge.length<2)throw new Error('Add at least two PDFs to merge.');
+    busy(btn,true,'Merging…');
+    var buffers=[];for(var i=0;i<state.merge.length;i++)buffers.push(await readBytes(state.merge[i]));
+    var out=await PdfCore.mergePdfs(buffers);
+    var info=await PdfCore.pdfInfo(out);
+    show('res-merge','✅ Merged '+state.merge.length+' files into '+info.pages+' pages ('+PdfCore.fmtBytes(out.length)+').<br>'+saveBytes(out,'merged-ochagwu.pdf'));
+  }catch(err){show('res-merge','❌ '+esc(err.message||err),'err');}
+  busy(btn,false,'Merge into one PDF');
+});
+/* split */
+$('btn-extract').addEventListener('click',async function(){
+  var btn=this;
+  try{
+    if(!state.split[0])throw new Error('Choose a PDF first.');
+    busy(btn,true,'Extracting…');
+    var bytes=await readBytes(state.split[0]);
+    var r=await PdfCore.extractPages(bytes,$('split-range').value);
+    show('res-split','✅ Extracted '+r.pages+' page(s) ('+PdfCore.fmtBytes(r.bytes.length)+').<br>'+saveBytes(r.bytes,baseName(state.split[0].name)+'-extract.pdf'));
+  }catch(err){show('res-split','❌ '+esc(err.message||err),'err');}
+  busy(btn,false,'Extract pages');
+});
+$('btn-split').addEventListener('click',async function(){
+  var btn=this;
+  try{
+    if(!state.split[0])throw new Error('Choose a PDF first.');
+    busy(btn,true,'Splitting…');
+    var bytes=await readBytes(state.split[0]);
+    var parts=await PdfCore.splitPdf(bytes,parseInt($('split-every').value,10)||1,baseName(state.split[0].name));
+    var msgs=parts.map(function(p){return saveBytes(p.bytes,p.name);});
+    show('res-split','✅ Split into '+parts.length+' file(s).<br>'+msgs.join('<br>'));
+  }catch(err){show('res-split','❌ '+esc(err.message||err),'err');}
+  busy(btn,false,'Split document');
+});
+/* images */
+$('btn-images').addEventListener('click',async function(){
+  var btn=this;
+  try{
+    if(!state.images.length)throw new Error('Add at least one JPG or PNG image.');
+    busy(btn,true,'Creating…');
+    var imgs=[];
+    for(var i=0;i<state.images.length;i++){
+      var f=state.images[i];
+      imgs.push({bytes:await readBytes(f),type:/png/i.test(f.type)||/\.png$/i.test(f.name)?'png':'jpg'});
+    }
+    var out=await PdfCore.imagesToPdf(imgs);
+    show('res-images','✅ Created a '+imgs.length+'-page PDF ('+PdfCore.fmtBytes(out.length)+').<br>'+saveBytes(out,'images-ochagwu.pdf'));
+  }catch(err){show('res-images','❌ '+esc(err.message||err),'err');}
+  busy(btn,false,'Create PDF');
+});
+/* packs */
+var PACKS={
+  job:{title:'Job Application',items:['CV / Résumé','Cover letter','Degree / NYSC certificate','ID card','Passport photograph (PDF)','Other certificates']},
+  school:{title:'School Admission',items:['Application form','O-level result (WAEC/NECO)','JAMB result','Birth certificate','ID / LGA certificate','Passport photograph (PDF)']},
+  visa:{title:'Visa Application',items:['International passport (data page)','Bank statement','Employment / admission letter','Travel itinerary','Accommodation proof','Passport photograph (PDF)']},
+  custom:{title:'Application Pack',items:['Main document','Supporting document 1','Supporting document 2','ID card']}
+};
+var packFiles={};
+function renderPack(){
+  var pack=PACKS[$('pack-type').value],box=$('pack-items');box.innerHTML='';packFiles={};
+  pack.items.forEach(function(label,i){
+    var row=document.createElement('div');row.className='pack-item';
+    row.innerHTML='<span class="lbl">'+esc(label)+'</span><span class="st" id="pack-st-'+i+'">Not attached</span>';
+    var btn=document.createElement('button');btn.textContent='Attach PDF';
+    var input=document.createElement('input');input.type='file';input.accept='application/pdf,.pdf';input.hidden=true;
+    btn.onclick=function(){input.click();};
+    input.onchange=async function(){
+      if(!input.files[0])return;
+      packFiles[i]=await readBytes(input.files[0]);
+      var st=$('pack-st-'+i);st.textContent='✓ '+input.files[0].name;st.classList.add('done');
+      btn.textContent='Replace';
+    };
+    row.appendChild(btn);row.appendChild(input);box.appendChild(row);
+  });
+}
+$('pack-type').addEventListener('change',renderPack);renderPack();
+$('btn-pack').addEventListener('click',async function(){
+  var btn=this;
+  try{
+    var pack=PACKS[$('pack-type').value];
+    var items=pack.items.map(function(label,i){return{label:label,bytes:packFiles[i]||null};});
+    if(!items.some(function(x){return x.bytes;}))throw new Error('Attach at least one document to the pack.');
+    busy(btn,true,'Building pack…');
+    var r=await PdfCore.buildPack(pack.title,$('pack-name').value.trim(),items);
+    show('res-pack','✅ Pack built: '+r.included+' of '+r.total+' documents attached ('+PdfCore.fmtBytes(r.bytes.length)+'). Missing items are marked on the cover page.<br>'+saveBytes(r.bytes,'application-pack-ochagwu.pdf'));
+  }catch(err){show('res-pack','❌ '+esc(err.message||err),'err');}
+  busy(btn,false,'Build my pack PDF');
+});
+/* info */
+async function showInfo(){
+  try{
+    var bytes=await readBytes(state.info[0]),info=await PdfCore.pdfInfo(bytes);
+    var first=info.pageSizes[0]||{w:0,h:0};
+    show('res-info','📄 <b>'+esc(state.info[0].name)+'</b><br>Pages: <b>'+info.pages+'</b> · Size: <b>'+PdfCore.fmtBytes(info.bytes)+'</b> · First page: '+first.w+' × '+first.h+' pt'+
+      (info.title?'<br>Title: '+esc(info.title):'')+(info.author?'<br>Author: '+esc(info.author):'')+
+      (info.creator?'<br>Creator: '+esc(info.creator):'')+(info.producer?'<br>Producer: '+esc(info.producer):''),'info');
+  }catch(err){show('res-info','❌ Could not read that PDF: '+esc(err.message||err),'err');}
+}
+$('btn-premium').addEventListener('click',function(){
+  show('res-premium','Premium ($1.99 one-off) arrives with the store release. Every tool on this page stays free — no ads, no subscription.','info');
+});
+})();
+</script>
+</body>
+</html>

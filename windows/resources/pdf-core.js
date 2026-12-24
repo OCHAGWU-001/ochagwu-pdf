@@ -14,7 +14,8 @@
   function fmtBytes(n) {
     if (n < 1024) return n + ' B';
     if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
-    return (n / (1024 * 1024)).toFixed(2) + ' MB';
+    if (n < 1024 * 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + ' MB';
+    return (n / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
   }
   /* "1-3,5,8-10" -> [0,1,2,4,7,8,9] (0-based), clamped to pageCount, de-duped, order kept */
   function parsePageRange(text, pageCount) {
@@ -27,6 +28,7 @@
       else if (/^\d+$/.test(part)) { a = b = +part; }
       else throw new Error('Bad page range: "' + part + '" — use e.g. 1-3,5');
       if (a > b) { var t = a; a = b; b = t; }
+      a = Math.max(1, a); b = Math.min(pageCount, b); /* clamp before looping: 1-999999999 must not freeze */
       for (var p = a; p <= b; p++) {
         if (p >= 1 && p <= pageCount && !seen[p]) { seen[p] = 1; out.push(p - 1); }
       }

@@ -101,6 +101,13 @@ async function makeDoc(title, pages, filler) {
   ok('pack counts 2 of 3 attached', pack.included === 2 && pack.total === 3);
   ok('pack valid PDF', validPdf(pack.bytes));
 
+  /* edge cases: huge/reversed ranges clamp instead of freezing; GB sizes */
+  ok('range 1-999999999 clamps to page count', JSON.stringify(core.parsePageRange('1-999999999', 3)) === '[0,1,2]');
+  ok('range 999999999-1 reversed+clamped', JSON.stringify(core.parsePageRange('999999999-1', 3)) === '[0,1,2]');
+  ok('range 0-2 clamps low end', JSON.stringify(core.parsePageRange('0-2', 5)) === '[0,1]');
+  ok('fmtBytes GB', core.fmtBytes(2 * 1024 * 1024 * 1024) === '2.00 GB');
+  ok('fmtBytes MB boundary kept', core.fmtBytes(5 * 1024 * 1024) === '5.00 MB');
+
   /* seasonal logic (shared file) */
   const seasonal = require('../seasonal.js');
   ok('Christmas theme on 23 Dec', seasonal.isChristmasSeason(new Date(2026, 11, 23)));

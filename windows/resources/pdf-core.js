@@ -12,7 +12,9 @@
     return PDFLib;
   }
   function fmtBytes(n) {
-    if (n < 1024) return n + ' B';
+    n = Number(n);
+    if (!isFinite(n) || n <= 0) return '0 B'; /* never show NaN/Infinity/negative sizes */
+    if (n < 1024) return Math.round(n) + ' B';
     if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
     if (n < 1024 * 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + ' MB';
     return (n / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
@@ -72,6 +74,8 @@
     every = Math.max(1, every | 0);
     var src = await lib().PDFDocument.load(bytes);
     var total = src.getPageCount(), parts = [];
+    var cleanBase = String(baseName || 'split').replace(/\.pdf$/i, '')
+      .replace(/[\\/:*?"<>|]/g, '-').trim() || 'split'; /* no double .pdf, no path chars in filenames */
     for (var start = 0; start < total; start += every) {
       var idx = [];
       for (var i = start; i < Math.min(start + every, total); i++) idx.push(i);
@@ -79,7 +83,7 @@
       var pages = await out.copyPages(src, idx);
       pages.forEach(function (p) { out.addPage(p); });
       parts.push({
-        name: (baseName || 'split') + '-pages-' + (start + 1) + '-' + (start + idx.length) + '.pdf',
+        name: cleanBase + '-pages-' + (start + 1) + '-' + (start + idx.length) + '.pdf',
         bytes: await out.save({ useObjectStreams: true }), pages: idx.length
       });
     }

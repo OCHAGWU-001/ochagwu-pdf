@@ -108,6 +108,11 @@ async function makeDoc(title, pages, filler) {
   ok('fmtBytes GB', core.fmtBytes(2 * 1024 * 1024 * 1024) === '2.00 GB');
   ok('fmtBytes MB boundary kept', core.fmtBytes(5 * 1024 * 1024) === '5.00 MB');
 
+  /* edge cases (25 Dec 2026): invalid sizes, split filename hygiene */
+  ok('fmtBytes NaN/Infinity/negative safe', core.fmtBytes(NaN) === '0 B' && core.fmtBytes(Infinity) === '0 B' && core.fmtBytes(-5) === '0 B');
+  const named = await core.splitPdf(merged, 5, 'my/file.pdf');
+  ok('split name strips .pdf + path chars', named[0].name === 'my-file-pages-1-5.pdf');
+
   /* seasonal logic (shared file) */
   const seasonal = require('../seasonal.js');
   ok('Christmas theme on 23 Dec', seasonal.isChristmasSeason(new Date(2026, 11, 23)));

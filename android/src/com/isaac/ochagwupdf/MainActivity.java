@@ -1,6 +1,7 @@
 package com.isaac.ochagwupdf;
 import android.app.Activity;
 import android.content.ContentValues;
+import android.content.ClipData;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
@@ -66,23 +67,58 @@ public class MainActivity extends Activity {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
                 fileCallback = cb;
                 Intent intent = params.createIntent();
-                intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                // Keep only real MIME types: accept lists like
+                // "image/jpeg,.jpg" put ".jpg" in EXTRA_MIME_TYPES, which
+                // makes some Android pickers return nothing on Done.
+                java.util.ArrayList<String> mimes = new java.util.ArrayList<>();
+                for (String t : params.getAcceptTypes())
+                    if (t != null && t.contains("/")) mimes.add(t);
+                if (!mimes.isEmpty()) {
+                    intent.setType(mimes.size() == 1 ? mimes.get(0) : "*/*");
+                    intent.putExtra(Intent.EXTRA_MIME_TYPES,
+                        mimes.toArray(new String[0]));
+                }
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,
+                    params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
                 try { startActivityForResult(intent, FILE_REQ); }
-                catch (Exception e) { fileCallback = null; return false; }
+                catch (Exception e) {
+                    if (fileCallback != null) fileCallback.onReceiveValue(null);
+                    fileCallback = null; return false;
+                }
                 return true;
             }
         });
         setContentView(web);
-        web.loadUrl("file:///android_asset/index.html");
+        if (b != null && web.restoreState(b) != null) { /* picker return after recreation */ }
+        else web.loadUrl("file:///android_asset/index.html");
     }
 
     @Override protected void onActivityResult(int req, int result, Intent data) {
         super.onActivityResult(req, result, data);
         if (req == FILE_REQ && fileCallback != null) {
-            fileCallback.onReceiveValue(
-                WebChromeClient.FileChooserParams.parseResult(result, data));
+            Uri[] uris = WebChromeClient.FileChooserParams.parseResult(result, data);
+            if ((uris == null || uris.length == 0) && result == RESULT_OK && data != null) {
+                // Fallback: some pickers (Google Photos/Files) return the
+                // selection only in ClipData; never drop a Done selection.
+                ClipData clip = data.getClipData();
+                if (clip != null && clip.getItemCount() > 0) {
+                    uris = new Uri[clip.getItemCount()];
+                    for (int i = 0; i < clip.getItemCount(); i++)
+                        uris[i] = clip.getItemAt(i).getUri();
+                } else if (data.getData() != null) {
+                    uris = new Uri[]{data.getData()};
+                }
+            }
+            fileCallback.onReceiveValue(uris);
             fileCallback = null;
         }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (web != null) web.saveState(out);
     }
 
     @Override public void onBackPressed() {

@@ -1,8 +1,8 @@
 # OCHAGWU PDF (Documents)
 
-**A full document suite in one app: type and edit documents, sheets and
-slides, convert PDF ↔ Word, OCR scans, compress PDFs to an exact size,
-merge, split and build application packs — fully offline.**
+**Documents editor: a WPS / Microsoft Office-style dashboard — Word
+typing on a clean white page with outline & ruler, Excel-style Sheets,
+PowerPoint-style Slides, OCR, conversions and PDF tools, fully offline.**
 
 Built by **Isaac Ochagwu Ijachi**.
 
@@ -14,47 +14,52 @@ Big office suites lock the useful tools behind an expensive yearly
 subscription (for example, WPS Pro+ is about $69.99/year for full PDF
 editing, PDF ↔ Word/Excel/PowerPoint conversion, OCR, e-signatures,
 unlimited templates and removing ads). OCHAGWU PDF (Documents) puts those
-same kinds of tools in one clean app: core PDF tools free, and
-**Premium is $2.99 one-time — pay once, no subscription, ever.**
+same kinds of tools in one clean app: **Word typing and Word → PDF are free**, and
+**Premium starts with a 7-day FREE trial, then $2.99 one-time — pay
+once, no subscription, ever.**
 
 Job, school, visa and government portals also constantly reject uploads:
 *"File must be under 200 KB."* Pick a target size and the app works to
 land at or under it, without uploading private documents to a website.
 
-## Free
+## v1.3 Writer
+Full Word/WPS-familiar ribbon (original OCHAGWU layout): Home / Insert /
+Page Layout / References / Review / View / Tools / Premium tabs —
+fonts, sizes, bold/italic/underline/strike, sub/superscript, colour,
+highlight, case, alignment, lists, indent, styles, table/picture/link,
+header/footer/page number, page size/orientation/margins/spacing,
+contents/footnote/citation, spelling, word count, find & replace,
+outline/ruler/zoom/full screen, templates and local autosave.
+Beautiful white launch splash with Isaac's Blue Orbit logo every launch
+(tap to skip).
 
-- **Compress to exact size** — presets *Under 200 KB / 500 KB / 1 MB /
-  2 MB* plus custom. Smart mode keeps text selectable; exact-size mode
-  rebuilds pages as images and searches quality until the file fits,
-  honestly reporting the smallest achievable size if a target is
-  unreachable.
-- **Merge**, **split / extract** pages, **images to PDF**,
-  **application packs** with cover page, **PDF info**.
-- Free version shows **one small, non-intrusive ad** (MG Ads, consent
-  first). No chunky or distracting ads.
+## Free forever
 
-## Premium — $2.99 one-time
+- **Writer (Word)** — type on a white A4-style page with document
+  outline sidebar, ruler and zoom slider; open/edit DOCX & TXT;
+  export Word (DOCX) or PDF.
+- **Word → PDF** conversion.
+- **Compress to exact size** (200 KB / 500 KB / 1 MB / 2 MB / custom),
+  **merge**, **split / extract**, **application packs**, **PDF info**.
+- Free version shows **one small, non-intrusive ad** (consent first).
 
-The features other suites rent to you yearly, unlocked once:
+## Premium — 7-day FREE trial, then $2.99 one-time
 
-- **Writer editor** — type from blank or open DOCX/PDF/TXT and edit,
-  bold/italic/heading/center, export PDF or Word (DOCX).
-- **Sheets** — Excel-style grid, formulas (=SUM, =AVERAGE, =MIN, =MAX,
-  =COUNT, arithmetic with cell refs), XLSX/CSV import and export.
-- **Slides** — PowerPoint-style decks, export PPTX or PDF, open PPTX.
-- **OCR Scan** — photo/scan of written or printed pages → editable
-  text, Word or PDF, recognised on-device (offline Tesseract engine).
-- **Convert** — PDF → Word, Word → PDF, PDF → images.
-- **PDF edit** — add typed text, highlights and signature lines on a
-  page; fill form fields where the PDF has them.
-- **No ads**, batch tools and saved templates as they land.
+Start the trial in the app: full Premium for 7 days, no card, no
+charge. When it ends Premium locks again until the one-time payment;
+free features keep working. One trial per install.
 
-Premium areas are visible in the free app but locked with:
-*"Get Premium on our Store / OCHAGWU PDF Premium to unlock all features
-for just $2.99 one-time."* Two routes, both $2.99 one-time: in-app
-Premium add-on, and a separate Premium app listing (prepared; Microsoft
-new-app submissions reopen 20 Jan 2027, release logged for that day).
-No charge until a route is live; tapping Premium always explains.
+- **OCR Scan** — photo/scan → editable Word/PDF (image-to-Word),
+  on-device Tesseract.
+- **Image → PDF**, **PDF → Word**, **PDF → images**.
+- **Sheets** — Excel-style grid + formula bar, XLSX/CSV.
+- **Slides** — PowerPoint-style decks + slide outline, PPTX/PDF.
+- Open PDF in Writer; annotate/highlight/sign PDF pages. **No ads.**
+
+Two payment routes, both $2.99 one-time: in-app Premium add-on and a
+separate Premium app listing (Microsoft Store; enable the 7-day trial
+on both in Partner Center at creation). No charge until a route is
+live; tapping Premium always explains, never a dead end.
 
 ## Honest limits
 
@@ -71,9 +76,9 @@ No charge until a route is live; tapping Premium always explains.
 
 ## Platforms
 
-- **Android** — `ochagwu-pdf-v1.1.apk` (min Android 7 / API 24).
+- **Android** — `ochagwu-pdf-v1.3.apk` (min Android 7 / API 24).
 - **Windows 10+** — `OchagwuPdf.exe` portable + MSIX for Microsoft
-  Store (Store ID 9NX6CXC9NW0G; v1.1 update held to ~1 Jan 2027).
+  Store (Store ID 9NX6CXC9NW0G; v1.2 submitted 25 Dec 2026 in certification; v1.3 ready to publish as soon as it clears).
 
 ## Tech
 
@@ -90,9 +95,11 @@ consent) load from MG Ads; Premium never shows ads.
 node tests/test_pdf_core.js     # 34 core tests
 node tests/test_doc_core.js     # 18 editor/convert tests
 node tests/test_suite_core.js   # 16 sheets/slides tests
+node tests/test_premium_trial.js # 27 trial/gating tests
+node tests/test_writer_v13.js    # 8 ribbon/splash tests
 bash android/build-apk.sh
 bash windows/build-windows.sh
-python3 windows/build-msix.py 1.1.0.0
+python3 windows/build-msix.py 1.3.0.0
 ```
 
 ## Privacy

@@ -1,0 +1,12 @@
+const fs=require('fs'),assert=require('assert');
+const h=fs.readFileSync('index.html','utf8');
+let n=0;const t=(name,fn)=>{fn();n++;console.log('ok',name)};
+t('splash white bg logo auto-dismiss skip',()=>{assert(h.includes('id="splash"'));assert(h.includes('logo-splash.png'));assert(h.includes('background:#fff'));assert(h.includes('setTimeout(hide,1900)'));assert(h.includes("sp.addEventListener('click',hide)"));});
+t('ribbon tabs all',()=>{['home','insert','layout','refs','review','view','tools','premium'].forEach(x=>assert(h.includes('data-wtab="'+x+'"'),x))});
+t('home tools',()=>{['fmt-font','fmt-size','fmt-color','fmt-hilite','fmt-case','strikeThrough','subscript','superscript','insertUnorderedList','insertOrderedList','outdent','indent','removeFormat'].forEach(x=>assert(h.includes(x),x))});
+t('insert/layout/refs/review/view/tools',()=>{['ins-table','ins-image','ins-link','ins-header','ins-footer','ins-pagenum','page-size','page-orient','page-margin','ref-toc','ref-footnote','rev-spell','rev-count','find-text','replace-text','view-ruler','doc-template','tool-autosave','tool-restore'].forEach(x=>assert(h.includes(x),x))});
+t('premium locked notice + price trial',()=>{assert(h.includes('data-premium-tool'));assert(h.includes('$2.99'));assert(h.includes('7-day'))});
+t('sheets formula bar + slides outline preserved',()=>{assert(h.includes('sheet-formula'));assert(h.includes('slides-outline'))});
+t('image picker guard preserved',()=>{assert(h.includes("input.addEventListener('click',function(e){e.stopPropagation();})"));assert(h.includes('retainFile'))});
+t('version 1.3 + logo file',()=>{assert(h.includes('v1.3'));assert(fs.existsSync('logo-splash.png'))});
+console.log(n+' writer v1.3 tests passed');

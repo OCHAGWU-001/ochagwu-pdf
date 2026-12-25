@@ -11,7 +11,7 @@ processed only on your own device:
 - No network connection is used by the app's features.
 - Files you create are saved only where you choose (e.g. Downloads).
 
-The planned Premium upgrade ($1.99 one-off) is not active in v1.0 and
+The planned Premium upgrade ($2.99 one-off) is not active in v1.0 and
 no payment information is collected.
 
 Questions: contact the developer, Isaac Ochagwu Ijachi, via the store

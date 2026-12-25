@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OCHAGWU PDF (Documents)</title>
+<title>OCHAGWU PDF (Documents) — Documents editor</title>
 <style>
   :root{--red:#c8102e;--red2:#8f0a20;--ink:#141a2e;--muted:#5b6378;--bg:#f4f5f9;--card:#fff;--line:#e3e6ef;--ok:#0a7d42;--warn:#9a6200;--radius:16px}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -42,6 +42,7 @@
   ul.files li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;font-size:14px;background:#fff}
   ul.files .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
   ul.files .sz{color:var(--muted);font-size:12.5px;flex:none}
+  ul.files img.thumb{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none;border:1px solid var(--line)}
   ul.files button{border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:14px;flex:none}
   label.f{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
   input[type=text],input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:11px;font-size:15px;font:inherit;background:#fff}
@@ -93,39 +94,115 @@
   .slidecard input{font-size:21px;font-weight:800}
   .slidecard textarea{font-size:15px;line-height:1.6;resize:vertical}
   .adslot{margin:18px auto 0;max-width:728px;min-height:60px;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;background:#fff}
+
+  .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:6px 0 4px}
+  .dashcard{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit}
+  .dashcard:hover{border-color:var(--red);transform:translateY(-2px)}
+  .dashcard .ic{font-size:26px;display:block;margin-bottom:6px}.dashcard b{font-size:16px}
+  .dashcard span{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:3px}
+  .pill{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;vertical-align:2px;margin-left:6px}
+  .pill.free{background:#e9f7ef;color:#074d29}.pill.pro{background:#fff3d6;color:#7a5200}
+  .dash h3{grid-column:1/-1;margin:14px 0 -2px;font-size:14px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+  .trialbar{background:linear-gradient(135deg,#fff8e6,#ffeec2);border:1px solid #f0d48a;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:14.5px;line-height:1.55}
+  .writer-layout{display:flex;gap:14px;align-items:flex-start}
+  .outline{width:190px;flex:none;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafbfe;position:sticky;top:10px}
+  .outline h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+  .outline button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:7px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}
+  .outline button:hover{background:#eef2ff}.outline .lvl2{padding-left:20px;font-size:12.5px;color:var(--muted)}
+  .sheet-col{flex:1;min-width:0}
+  .ruler{height:22px;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;position:relative;overflow:hidden;
+    background-image:repeating-linear-gradient(90deg,#c3c9da 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,#8a93ad 0 1px,transparent 1px 50px);
+    background-size:100% 7px,100% 13px;background-repeat:no-repeat;background-position:bottom left}
+  .ruler span{position:absolute;top:1px;font-size:9px;color:var(--muted);transform:translateX(-50%)}
+  #doc-editor{background:#fff;box-shadow:0 6px 26px rgba(20,26,46,.12);border-radius:0 0 6px 6px!important;max-width:794px;margin-left:auto;margin-right:auto}
+  .zoomrow{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--muted)}
+  .zoomrow input[type=range]{flex:1}
+  .formulabar{display:flex;gap:8px;align-items:center;margin-top:12px}
+  .formulabar .namebox{width:64px;text-align:center;font-weight:800;border:1.5px solid var(--line);border-radius:9px;padding:9px 0;background:#f0f2f8}
+  .formulabar input{flex:1}
+  .slides-layout{display:flex;gap:14px;align-items:flex-start}
+  .slide-outline{width:150px;flex:none;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fafbfe;position:sticky;top:10px}
+  .slide-outline button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px;margin-bottom:8px;font:inherit;font-size:12.5px;cursor:pointer}
+  @media(max-width:700px){.writer-layout,.slides-layout{flex-direction:column}.outline,.slide-outline{width:100%;position:static}}
+
+  #splash{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .45s;cursor:pointer}
+  #splash.hide{opacity:0;pointer-events:none}
+  .splash-card{text-align:center;padding:28px;max-width:92vw}
+  .splash-card img{width:min(300px,62vw);height:auto;display:block;margin:0 auto 8px;filter:drop-shadow(0 14px 28px rgba(20,60,160,.20))}
+  .splash-card h2{margin:2px 0 4px;font-size:30px;letter-spacing:.4px;color:#12204a}
+  .splash-card p{margin:0;color:#5b6378;font-size:15px}
+  .splash-bar{width:190px;height:5px;border-radius:99px;background:#e3e6ef;margin:20px auto 0;overflow:hidden}
+  .splash-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#1b4fd8,#f2b705);animation:splashload 1.15s ease-in-out infinite alternate}
+  @keyframes splashload{from{transform:translateX(-60%)}to{transform:translateX(210%)}}
+  .wtabs{display:flex;gap:2px;flex-wrap:wrap;background:#f7f8fc;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:6px 8px 0}
+  .wtabs button{border:0;background:transparent;padding:8px 13px;border-radius:9px 9px 0 0;font:inherit;font-size:14px;font-weight:650;cursor:pointer;color:var(--ink)}
+  .wtabs button.active{background:#fff;color:var(--red2);box-shadow:0 -2px 8px rgba(20,26,46,.07)}
+  .wribbon{display:none;background:#fff;border:1px solid var(--line);border-radius:0 0 12px 12px;padding:8px;flex-wrap:wrap;gap:4px;align-items:center}
+  .wribbon.active{display:flex}
+  .wribbon button,.wribbon select,.wribbon input[type=color]{border:1px solid transparent;background:transparent;padding:7px 9px;border-radius:8px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink);width:auto}
+  .wribbon button:hover{background:#f0f2f8}.wribbon select{border-color:var(--line);padding:6px}
+  .wribbon .sep{width:1px;height:24px;background:var(--line);margin:0 3px}
+  .wribbon label{font-size:12.5px;color:var(--muted);font-weight:650}
+  #doc-editor table{border-collapse:collapse;margin:10px 0}#doc-editor td,#doc-editor th{border:1px solid #b9c0d4;padding:7px 10px;min-width:70px}
+  #doc-editor img{max-width:100%;height:auto;border-radius:6px}
+  .statusbar{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
 </style>
 </head>
 <body>
+<div id="splash" role="dialog" aria-label="OCHAGWU PDF Documents loading"><div class="splash-card"><img src="logo-splash.png" alt="Isaac Ochagwu Blue Orbit logo"><h2>OCHAGWU PDF</h2><p>(Documents) · Writer · Sheets · Slides · PDF</p><div class="splash-bar"><i></i></div><p style="margin-top:12px;font-size:12.5px">Tap anywhere to skip</p></div></div>
+
 <header><div class="wrap">
   <div class="logo"><div class="logo-badge">PDF</div>
-    <div><h1>OCHAGWU PDF <span style="font-size:19px">(Documents)</span></h1><p class="tagline">Type, edit, convert, OCR, compress &amp; sign documents — fully offline, one app.</p></div>
+    <div><h1>OCHAGWU PDF <span style="font-size:19px">(Documents)</span></h1><p class="tagline">Documents editor — Word, Excel &amp; PowerPoint-style tools, PDF &amp; OCR. Fully offline, one app.</p></div>
   </div>
-  <p class="welcome">Welcome! Built for you by Isaac Ochagwu Ijachi. Your files never leave this device — no uploads, no accounts. Free version shows one small ad; Premium removes it.</p>
-  <div class="badges"><span class="badge">100% offline</span><span class="badge">Exact-size compress</span><span class="badge">Editor + OCR</span><span class="badge">PDF ↔ Word</span><span class="badge">Free + Premium $2.99</span><span class="badge">No sign-up</span></div>
+  <p class="welcome">Welcome! Built for you by Isaac Ochagwu Ijachi. Your files never leave this device — no uploads, no accounts. Word typing and Word → PDF are FREE. Premium (7-day free trial, then $2.99 one-time) unlocks OCR, image/PDF conversions, Sheets and Slides, and removes the small free-version ad.</p>
+  <div class="badges"><span class="badge">100% offline</span><span class="badge">Exact-size compress</span><span class="badge">Word FREE</span><span class="badge">Word → PDF FREE</span><span class="badge">7-day Premium trial</span><span class="badge">Premium $2.99 one-time</span><span class="badge">No sign-up</span></div>
 </div></header>
 
 <main class="wrap">
   <div class="ribbon" role="toolbar" aria-label="Document ribbon">
-    <div class="rgroup"><div class="rbtns"><button data-goto="editor">✍️ Writer</button><button data-goto="sheets">▦ Sheets ⭐</button><button data-goto="slides">▭ Slides ⭐</button></div><span class="rlabel">Create</span></div>
-    <div class="rgroup"><div class="rbtns"><button data-goto="compress">🗜️ Compress</button><button data-goto="merge">🧩 Merge</button><button data-goto="split">✂️ Split</button></div><span class="rlabel">PDF tools</span></div>
-    <div class="rgroup"><div class="rbtns"><button data-goto="convert">🔄 Convert ⭐</button><button data-goto="ocr">🔎 OCR ⭐</button><button data-goto="images">🖼️ Images</button></div><span class="rlabel">Convert</span></div>
+    <div class="rgroup"><div class="rbtns"><button data-goto="home">🏠 Home</button><button data-goto="editor">✍️ Writer · FREE</button><button data-goto="sheets">▦ Sheets ⭐</button><button data-goto="slides">▭ Slides ⭐</button></div><span class="rlabel">Create</span></div>
+    <div class="rgroup"><div class="rbtns"><button data-goto="convert">🔄 Convert</button><button data-goto="ocr">🔎 OCR ⭐</button><button data-goto="images">🖼️ Image → PDF ⭐</button></div><span class="rlabel">Convert</span></div>
+    <div class="rgroup"><div class="rbtns"><button data-goto="compress">🗜️ Compress</button><button data-goto="merge">🧩 Merge</button><button data-goto="split">✂️ Split</button></div><span class="rlabel">PDF tools · FREE</span></div>
     <div class="rgroup"><div class="rbtns"><button data-goto="pack">🎒 Pack</button><button data-goto="info">ℹ️ Info</button></div><span class="rlabel">More</span></div>
   </div>
   <nav class="tools" id="tools">
-    <button class="tool active" data-panel="compress"><span class="ic">🗜️</span><b>Compress</b><span>Exact size target</span></button>
-    <button class="tool" data-panel="merge"><span class="ic">🧩</span><b>Merge</b><span>Combine PDFs</span></button>
-    <button class="tool" data-panel="split"><span class="ic">✂️</span><b>Split / Extract</b><span>Pick pages</span></button>
-    <button class="tool" data-panel="images"><span class="ic">🖼️</span><b>Images to PDF</b><span>JPG / PNG</span></button>
-    <button class="tool" data-panel="pack"><span class="ic">🎒</span><b>Application Pack</b><span>Checklist + cover</span></button>
-    <button class="tool" data-panel="editor"><span class="ic">✍️</span><b>Editor ⭐</b><span>Type &amp; edit docs</span></button>
-    <button class="tool" data-panel="convert"><span class="ic">🔄</span><b>Convert ⭐</b><span>PDF ↔ Word/Image</span></button>
-    <button class="tool" data-panel="ocr"><span class="ic">🔎</span><b>OCR Scan ⭐</b><span>Scan → Word/PDF</span></button>
+    <button class="tool active" data-panel="home"><span class="ic">🏠</span><b>Home</b><span>Dashboard</span></button>
+    <button class="tool" data-panel="editor"><span class="ic">✍️</span><b>Writer</b><span>Word typing · FREE</span></button>
     <button class="tool" data-panel="sheets"><span class="ic">▦</span><b>Sheets ⭐</b><span>Excel-style grid</span></button>
-    <button class="tool" data-panel="slides"><span class="ic">▭</span><b>Slides ⭐</b><span>Presentations</span></button>
-    <button class="tool" data-panel="info"><span class="ic">ℹ️</span><b>PDF Info</b><span>Pages &amp; details</span></button>
+    <button class="tool" data-panel="slides"><span class="ic">▭</span><b>Slides ⭐</b><span>PowerPoint-style</span></button>
+    <button class="tool" data-panel="convert"><span class="ic">🔄</span><b>Convert</b><span>Word→PDF FREE · more ⭐</span></button>
+    <button class="tool" data-panel="ocr"><span class="ic">🔎</span><b>OCR Scan ⭐</b><span>Image → Word/PDF</span></button>
+    <button class="tool" data-panel="images"><span class="ic">🖼️</span><b>Image → PDF ⭐</b><span>JPG / PNG</span></button>
+    <button class="tool" data-panel="compress"><span class="ic">🗜️</span><b>Compress</b><span>Exact size · FREE</span></button>
+    <button class="tool" data-panel="merge"><span class="ic">🧩</span><b>Merge</b><span>Combine PDFs · FREE</span></button>
+    <button class="tool" data-panel="split"><span class="ic">✂️</span><b>Split / Extract</b><span>Pick pages · FREE</span></button>
+    <button class="tool" data-panel="pack"><span class="ic">🎒</span><b>Application Pack</b><span>Checklist + cover · FREE</span></button>
+    <button class="tool" data-panel="info"><span class="ic">ℹ️</span><b>PDF Info</b><span>Pages &amp; details · FREE</span></button>
   </nav>
 
-  <section class="panel active" id="panel-compress">
+  <section class="panel active" id="panel-home">
+    <h2>Documents dashboard</h2>
+    <p class="hint">Everything in one familiar place — like WPS / Microsoft Office, but offline and yours. <b>Word typing and Word → PDF are free forever.</b> ⭐ Premium tools start with a <b>7-day free trial</b>, then $2.99 one-time (no subscription).</p>
+    <div class="trialbar" id="trial-bar">🎁 <b>7-day FREE Premium trial</b> — try OCR, Sheets, Slides and every conversion free for 7 days. No card, no charge. <button class="chip" id="btn-trial-home" type="button">Start free trial</button></div>
+    <div class="dash">
+      <h3>Create</h3>
+      <button class="dashcard" data-goto="editor"><span class="ic">✍️</span><b>Writer</b><span class="pill free">FREE</span><span>Type on a clean white page with outline &amp; ruler. Open/edit Word (DOCX), export Word or PDF.</span></button>
+      <button class="dashcard" data-goto="sheets"><span class="ic">▦</span><b>Sheets</b><span class="pill pro">⭐ PREMIUM</span><span>Excel-style grid, formulas, formula bar. Import/export XLSX &amp; CSV.</span></button>
+      <button class="dashcard" data-goto="slides"><span class="ic">▭</span><b>Slides</b><span class="pill pro">⭐ PREMIUM</span><span>PowerPoint-style decks with slide outline. Export PPTX or PDF.</span></button>
+      <h3>Convert</h3>
+      <button class="dashcard" data-goto="convert"><span class="ic">🔄</span><b>Word → PDF</b><span class="pill free">FREE</span><span>Turn a Word document into a PDF, free. PDF → Word &amp; PDF → images are Premium.</span></button>
+      <button class="dashcard" data-goto="ocr"><span class="ic">🔎</span><b>OCR Scan</b><span class="pill pro">⭐ PREMIUM</span><span>Photo/scan → editable Word or PDF (image-to-Word), recognised on-device.</span></button>
+      <button class="dashcard" data-goto="images"><span class="ic">🖼️</span><b>Image → PDF</b><span class="pill pro">⭐ PREMIUM</span><span>JPG/PNG photos and scans into one tidy A4 PDF.</span></button>
+      <h3>PDF tools — free</h3>
+      <button class="dashcard" data-goto="compress"><span class="ic">🗜️</span><b>Compress</b><span class="pill free">FREE</span><span>Exact-size targets: under 200 KB / 500 KB / 1 MB / 2 MB.</span></button>
+      <button class="dashcard" data-goto="merge"><span class="ic">🧩</span><b>Merge &amp; Split</b><span class="pill free">FREE</span><span>Combine PDFs, extract pages, split into chunks.</span></button>
+      <button class="dashcard" data-goto="pack"><span class="ic">🎒</span><b>Application Pack</b><span class="pill free">FREE</span><span>Job/school/visa checklist + cover page in one PDF.</span></button>
+    </div>
+    <p class="note">Free forever: Writer (Word typing/editing + export Word/PDF), Word → PDF, compress, merge, split, application packs, PDF info. Premium after the 7-day trial: OCR / image-to-Word, image-to-PDF, Sheets (Excel), Slides (PowerPoint), PDF → Word, PDF → images, PDF annotate/sign, no ads — $2.99 one-time.</p>
+  </section>
+
+  <section class="panel" id="panel-compress">
     <h2>Compress to an exact size</h2>
     <p class="hint">Portals that demand “under 200 KB” or “under 1 MB”? Pick a target and OCHAGWU PDF works to land at or under it. <b>Smart mode</b> keeps text selectable. <b>Exact-size mode</b> rebuilds pages as images and searches quality settings until the file fits — best when Smart cannot reach the target.</p>
     <div class="drop" data-drop="compress">📄 Drop a PDF here or <b>tap to choose</b><input type="file" accept="application/pdf,.pdf" hidden></div>
@@ -175,7 +252,7 @@
   </section>
 
   <section class="panel" id="panel-images">
-    <h2>Images to PDF</h2>
+    <h2>Image → PDF ⭐ Premium</h2>
     <p class="hint">Turn JPG/PNG photos or scans into one tidy A4 PDF — one image per page, in order.</p>
     <div class="drop" data-drop="images">🖼️ Drop images here or <b>tap to choose</b><input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple hidden></div>
     <ul class="files" id="files-images"></ul>
@@ -203,30 +280,79 @@
 
 
   <section class="panel" id="panel-editor">
-    <h2>Document Editor ⭐ Premium</h2>
-    <p class="hint">Type a new document from blank, or open a DOCX / PDF / text file and edit it here. Export as PDF or Word (DOCX). For PDFs you can also add typed text, highlights and a signature line on top of a page, and fill form fields where the PDF has them. Honest limit: adding text places it on top — it does not rewrite the PDF's original embedded text; use Convert → PDF to Word to edit the words themselves.</p>
+    <h2>Writer — Word typing <span class="pill free">FREE</span></h2>
+    <p class="hint"><b>Free forever:</b> type a new document on the white page, open &amp; edit Word (DOCX) / text files, export Word (DOCX) or PDF. Opening a <b>PDF</b> to edit its words, and annotate/sign on a PDF page below, are ⭐ Premium (7-day free trial). Outline on the side jumps between your headings, like Word/WPS.</p>
     <div class="row">
       <button class="btn ghost" id="btn-new-doc">📄 New blank document</button>
-      <button class="btn ghost" id="btn-open-doc">📂 Open DOCX / PDF / TXT</button>
+      <button class="btn ghost" id="btn-open-doc">📂 Open Word / TXT (FREE) · PDF ⭐</button>
       <input type="file" id="open-doc-input" accept=".docx,.pdf,.txt,application/pdf" hidden>
     </div>
     <label class="f">Document title</label>
     <input type="text" id="doc-title" placeholder="Untitled document">
-    <div class="row" style="margin-top:12px">
-      <button class="chip" id="fmt-bold"><b>B</b></button>
-      <button class="chip" id="fmt-italic"><i>I</i></button>
-      <button class="chip" id="fmt-h1">Heading</button>
-      <button class="chip" id="fmt-center">Center</button>
+    <div class="wtabs" role="tablist" aria-label="Writer ribbon tabs">
+      <button data-wtab="home" class="active">Home</button><button data-wtab="insert">Insert</button><button data-wtab="layout">Page Layout</button><button data-wtab="refs">References</button><button data-wtab="review">Review</button><button data-wtab="view">View</button><button data-wtab="tools">Tools</button><button data-wtab="premium">Premium ⭐</button>
     </div>
-    <div id="doc-editor" contenteditable="true" style="margin-top:12px;border:1.5px solid var(--line);border-radius:12px;padding:18px;min-height:300px;line-height:1.65;font-size:16px;background:#fff" aria-label="Document editor"></div>
-    <p class="note" id="doc-count">0 words</p>
+    <div class="wribbon active" data-wpanel="home">
+      <select id="fmt-font" aria-label="Font"><option>Calibri</option><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option><option>Courier New</option></select>
+      <select id="fmt-size" aria-label="Font size"><option>10</option><option>11</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>24</option><option>32</option></select>
+      <span class="sep"></span>
+      <button data-cmd="bold" title="Bold"><b>B</b></button><button data-cmd="italic" title="Italic"><i>I</i></button><button data-cmd="underline" title="Underline"><u>U</u></button><button data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+      <button data-cmd="subscript" title="Subscript">x₂</button><button data-cmd="superscript" title="Superscript">x²</button>
+      <label>Colour <input type="color" id="fmt-color" value="#141a2e"></label><label>Highlight <input type="color" id="fmt-hilite" value="#fff3a3"></label>
+      <button id="fmt-case" title="Change case">Aa</button><button data-cmd="removeFormat" title="Clear formatting">Clear</button>
+      <span class="sep"></span>
+      <button data-cmd="justifyLeft">⬅</button><button data-cmd="justifyCenter">↔</button><button data-cmd="justifyRight">➡</button><button data-cmd="justifyFull">☰</button>
+      <button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button>
+      <button data-cmd="outdent">⇤</button><button data-cmd="indent">⇥</button>
+      <span class="sep"></span>
+      <button data-style="h1">Heading 1</button><button data-style="h2">Heading 2</button><button data-style="h3">Heading 3</button><button data-style="p">Normal</button><button data-style="blockquote">Quote</button>
+      <span class="sep"></span><button data-cmd="undo">↩ Undo</button><button data-cmd="redo">↪ Redo</button>
+    </div>
+    <div class="wribbon" data-wpanel="insert">
+      <button id="ins-table">▦ Table</button><button id="ins-image">🖼️ Picture</button><input type="file" id="ins-image-input" accept="image/*" hidden>
+      <button id="ins-link">🔗 Link</button><button id="ins-hr">― Line</button><button id="ins-date">📅 Date</button><button id="ins-pagebreak">⤵ Page break</button>
+      <span class="sep"></span><button id="ins-header">Header</button><button id="ins-footer">Footer</button><button id="ins-pagenum">Page number</button>
+    </div>
+    <div class="wribbon" data-wpanel="layout">
+      <label>Page <select id="page-size"><option value="794">A4</option><option value="816">Letter</option><option value="559">A5</option></select></label>
+      <label>Orientation <select id="page-orient"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+      <label>Margins <select id="page-margin"><option value="52">Normal</option><option value="28">Narrow</option><option value="76">Wide</option></select></label>
+      <label>Spacing <select id="page-spacing"><option value="1.35">Single</option><option value="1.65" selected>1.5</option><option value="2">Double</option></select></label>
+    </div>
+    <div class="wribbon" data-wpanel="refs">
+      <button id="ref-toc">Contents</button><button id="ref-footnote">Footnote</button><button id="ref-citation">Citation</button><button id="ref-caption">Caption</button>
+    </div>
+    <div class="wribbon" data-wpanel="review">
+      <button id="rev-spell">✓ Spelling</button><button id="rev-count">Word count</button><button id="rev-comment">💬 Comment</button>
+      <span class="sep"></span><input type="text" id="find-text" placeholder="Find" style="width:130px;padding:7px"><input type="text" id="replace-text" placeholder="Replace" style="width:130px;padding:7px"><button id="btn-find">Find</button><button id="btn-replace">Replace all</button>
+    </div>
+    <div class="wribbon" data-wpanel="view">
+      <button id="view-outline">Outline</button><button id="view-ruler">Ruler</button><button id="view-zoom100">Zoom 100%</button><button id="view-full">Full screen</button>
+    </div>
+    <div class="wribbon" data-wpanel="tools">
+      <select id="doc-template" aria-label="Template"><option value="">Templates…</option><option value="letter">Formal letter</option><option value="cv">CV / Résumé</option><option value="essay">Essay</option><option value="invoice">Invoice</option><option value="meeting">Meeting notes</option></select>
+      <button id="tool-autosave">Autosave: On</button><button id="tool-restore">Restore autosave</button><button id="tool-clear">Clear document</button>
+    </div>
+    <div class="wribbon" data-wpanel="premium">
+      <button data-premium-tool="OCR / image-to-Word">🔎 OCR ⭐</button><button data-premium-tool="Image to PDF">🖼️ Image→PDF ⭐</button><button data-premium-tool="Sheets (Excel)">▦ Sheets ⭐</button><button data-premium-tool="Slides (PowerPoint)">▭ Slides ⭐</button><button data-premium-tool="PDF conversions">🔄 PDF→Word/images ⭐</button><button data-premium-tool="Annotate and sign">✍️ Annotate/sign ⭐</button>
+      <span style="font-size:13px;color:var(--muted)">7-day free trial, then $2.99 one-time · no ads</span>
+    </div>
+    <div class="statusbar"><span id="doc-autosave-status">Autosave on</span><span id="doc-page-status">A4 · Portrait</span></div>
+    <div class="writer-layout" style="margin-top:12px">
+      <aside class="outline" aria-label="Document outline"><h3>Outline</h3><div id="doc-outline"><p class="note" style="margin:0">Headings you add appear here — tap one to jump to it.</p></div></aside>
+      <div class="sheet-col">
+        <div class="ruler" id="doc-ruler" aria-hidden="true"></div>
+        <div id="doc-editor" contenteditable="true" spellcheck="true" style="border:1.5px solid var(--line);border-top:0;padding:42px 52px;min-height:520px;line-height:1.65;font-size:16px;background:#fff" aria-label="Document editor — type here"></div>
+        <div class="zoomrow"><span>Zoom</span><input type="range" id="doc-zoom" min="70" max="140" value="100" aria-label="Page zoom"><span id="doc-zoom-val">100%</span><span id="doc-count">0 words</span></div>
+      </div>
+    </div>
     <div class="row">
       <button class="btn" id="btn-export-pdf">Export PDF</button>
       <button class="btn" id="btn-export-docx">Export Word (DOCX)</button>
       <button class="btn ghost" id="btn-save-txt">Save text</button>
     </div>
     <div class="result" id="res-editor"></div>
-    <h2 style="margin-top:26px">Add text / highlight / sign on a PDF page</h2>
+    <h2 style="margin-top:26px">Add text / highlight / sign on a PDF page ⭐ Premium</h2>
     <p class="hint">Open a PDF above, then type what to add. It is placed at the position you choose (points from top-left; A4 is about 595 × 842).</p>
     <label class="f">Text to add (name, date, signature, note…)</label>
     <input type="text" id="anno-text" placeholder="e.g. Signed: Isaac Ochagwu Ijachi — 25 Dec 2026">
@@ -242,14 +368,14 @@
   </section>
 
   <section class="panel" id="panel-convert">
-    <h2>Convert ⭐ Premium</h2>
-    <p class="hint">PDF → Word (editable DOCX), Word → PDF, PDF → images (one JPG per page), images → PDF is free in its own tab. Honest limits: PDF→Word rebuilds paragraphs from the text layer — complex layouts/tables may shift; scanned PDFs with no text layer need OCR Scan first.</p>
+    <h2>Convert</h2>
+    <p class="hint"><b>Word → PDF is FREE.</b> ⭐ Premium (7-day free trial): PDF → Word (editable DOCX), PDF → images, image → PDF / image → Word (OCR tab). Honest limits: PDF→Word rebuilds paragraphs from the text layer — complex layouts/tables may shift; scanned PDFs with no text layer need OCR Scan first.</p>
     <div class="drop" data-drop="convert">🔄 Drop a PDF or DOCX here or <b>tap to choose</b><input type="file" accept=".pdf,.docx,application/pdf" hidden></div>
     <ul class="files" id="files-convert"></ul>
     <div class="row">
-      <button class="btn" id="btn-pdf-docx">PDF → Word</button>
-      <button class="btn" id="btn-docx-pdf">Word → PDF</button>
-      <button class="btn ghost" id="btn-pdf-images">PDF → Images</button>
+      <button class="btn ghost" id="btn-pdf-docx">PDF → Word ⭐</button>
+      <button class="btn" id="btn-docx-pdf">Word → PDF · FREE</button>
+      <button class="btn ghost" id="btn-pdf-images">PDF → Images ⭐</button>
     </div>
     <div class="result" id="res-convert"></div>
   </section>
@@ -281,6 +407,7 @@
     </div>
     <label class="f">Sheet name</label>
     <input type="text" id="sheet-name" value="Sheet1">
+    <div class="formulabar"><span class="namebox" id="sheet-namebox">A1</span><span style="font-style:italic;color:var(--muted)">fx</span><input type="text" id="sheet-formula" placeholder="Select a cell — its value or formula shows here" aria-label="Formula bar"></div>
     <div class="sheetwrap" style="margin-top:12px"><table class="sheet" id="sheet-table"></table></div>
     <p class="note">Tip: formulas recalculate as you type. Export keeps formulas in XLSX.</p>
     <div class="row">
@@ -295,7 +422,10 @@
     <p class="hint">PowerPoint-style presentations: title + bullet lines per slide. Export PPTX or PDF. Premium only.</p>
     <label class="f">Presentation title</label>
     <input type="text" id="deck-title" placeholder="My presentation">
-    <div id="slides-box" style="margin-top:14px"></div>
+    <div class="slides-layout" style="margin-top:14px">
+      <aside class="slide-outline" aria-label="Slide outline"><div class="note" style="margin:0 0 8px;font-weight:700">Outline</div><div id="slides-outline"></div></aside>
+      <div id="slides-box" style="flex:1;min-width:0"></div>
+    </div>
     <div class="row">
       <button class="btn ghost" id="btn-slide-add">＋ Add slide</button>
       <button class="btn ghost" id="btn-deck-open">Open PPTX</button>
@@ -318,28 +448,35 @@
 
   <section class="premium">
     <h2>⭐ OCHAGWU PDF (Documents) Premium</h2>
-    <p><span class="price">$2.99</span> one-off — pay once, keep forever. No subscription, ever. Big office suites charge far more, every year, for these same tools.</p>
+    <p><span class="price">$2.99</span> one-off — pay once, keep forever. No subscription, ever. <b>Start with a 7-day FREE trial</b> — full Premium, no card, no charge; when the trial ends Premium locks again until you pay once. Free features keep working either way.</p>
     <ul>
-      <li>✍️ Full document editor — type, edit, sign, fill forms</li>
-      <li>🔎 OCR scans → editable Word / PDF</li>
-      <li>🔄 PDF ↔ Word, PDF → images, batch convert</li>
-      <li>Batch compress &amp; merge, saved pack templates</li>
+      <li>🔎 OCR scans → editable Word / PDF (image-to-Word)</li>
+      <li>🖼️ Image → PDF · 🔄 PDF → Word · PDF → images</li>
+      <li>▦ Sheets (Excel-style, XLSX) · ▭ Slides (PowerPoint-style, PPTX)</li>
+      <li>✍️ Open PDF in Writer, annotate / highlight / sign PDF pages</li>
+      <li>No ads</li>
     </ul>
-    <p>Free forever: compress, merge, split, images→PDF, application packs, PDF info. Premium unlocks the editor, OCR and conversions. The $2.99 one-time purchase arrives with the store update — no charge until it is live, and tapping Premium always explains this, never a dead end.</p>
-    <button class="btn ghost" id="btn-premium">Premium $2.99 one-time — coming with store update</button>
+    <p><b>Free forever:</b> Writer Word typing/editing + export Word/PDF, Word → PDF, compress, merge, split, application packs, PDF info. The $2.99 one-time purchase is via the Microsoft Store add-on / separate OCHAGWU PDF Premium app when live — no charge until then, and tapping Premium always explains, never a dead end.</p>
+    <div id="trial-status"></div>
+    <button class="btn ghost" id="btn-premium">Premium $2.99 one-time · 7-day free trial first</button>
     <div class="result" id="res-premium"></div>
   </section>
 </main>
 
 <div class="adslot" id="ad-slot">Ad · small, non-intrusive — Premium removes ads</div>
-<footer>OCHAGWU PDF (Documents) v1.1 · Built by Isaac Ochagwu Ijachi<br>Works fully offline. Your documents stay on your device.</footer>
+<footer>OCHAGWU PDF (Documents) v1.3 · Built by Isaac Ochagwu Ijachi<br>Works fully offline. Your documents stay on your device.</footer>
 
+<script>
+(function(){var sp=document.getElementById('splash');if(!sp)return;
+ function hide(){sp.classList.add('hide');setTimeout(function(){sp.remove();},500);}
+ sp.addEventListener('click',hide);setTimeout(hide,1900);})();
+</script>
 <script src="pdf-lib.min.js"></script>
 <script src="pdf.min.js"></script>
 <script src="pdf-core.js"></script>
 <script src="doc-core.js"></script>
 <script src="suite-core.js"></script>
-<script>window.OCHAGWU_PREMIUM_CONFIG={storeId:"9NX6CXC9NW0G",priceUsd:2.99,productId:"premium",adsJumboAppId:"puqf3vyl35qx",mgUnits:{banner:"",interstitial:"",rewarded:""},premiumPerks:"unlock Editor, Sheets, Slides, OCR, PDF/Word conversions and remove ads.",freeFeatures:["compress","merge","split","images","pack","info"]};</script>
+<script>window.OCHAGWU_PREMIUM_CONFIG={storeId:"9NX6CXC9NW0G",priceUsd:2.99,productId:"premium",adsJumboAppId:"puqf3vyl35qx",mgUnits:{banner:"",interstitial:"",rewarded:""},premiumPerks:"7-day FREE trial first, then unlock OCR/image-to-Word, image-to-PDF, Sheets (Excel), Slides (PowerPoint), PDF→Word/images, PDF annotate/sign and remove ads. Word typing + Word→PDF stay free.",freeFeatures:["home","editor","word-to-pdf","compress","merge","split","pack","info"]};</script>
 <script src="premium.js"></script>
 <script src="tesseract.min.js"></script>
 <script src="seasonal.js"></script>
@@ -361,7 +498,8 @@ function renderFiles(key){
   var ul=$('files-'+key);ul.innerHTML='';
   state[key].forEach(function(f,i){
     var li=document.createElement('li');
-    li.innerHTML='<span class="nm">'+esc(f.name)+'</span><span class="sz">'+PdfCore.fmtBytes(f.size)+'</span>';
+    li.innerHTML=(f.thumbUrl?'<img class="thumb" alt="" src="'+f.thumbUrl+'">':'')+
+      '<span class="nm">'+esc(f.name)+'</span><span class="sz">'+PdfCore.fmtBytes(f.size)+'</span>';
     if(key==='merge'||key==='images'){
       var up=document.createElement('button');up.textContent='↑';up.title='Move up';
       up.onclick=function(){if(i>0){var t=state[key][i-1];state[key][i-1]=state[key][i];state[key][i]=t;renderFiles(key);}};
@@ -370,26 +508,59 @@ function renderFiles(key){
       li.appendChild(up);li.appendChild(dn);
     }
     var rm=document.createElement('button');rm.textContent='✕';rm.title='Remove';
-    rm.onclick=function(){state[key].splice(i,1);renderFiles(key);};
+    rm.onclick=function(){var gone=state[key].splice(i,1)[0];if(gone&&gone.thumbUrl)try{URL.revokeObjectURL(gone.thumbUrl);}catch(e){}renderFiles(key);};
     li.appendChild(rm);ul.appendChild(li);
   });
 }
 document.querySelectorAll('.drop').forEach(function(drop){
   var key=drop.dataset.drop,input=drop.querySelector('input');
-  drop.addEventListener('click',function(){input.click();});
-  input.addEventListener('change',function(){addFiles(key,input.files);input.value='';});
+  /* The input lives inside the drop zone: without this guard its click
+     bubbles back to the zone and opens the picker a SECOND time — on
+     Android WebView the first chooser callback is cancelled with null
+     and the selected images never reach the page (Isaac, 25 Dec). */
+  input.addEventListener('click',function(e){e.stopPropagation();});
+  drop.addEventListener('click',function(e){if(e.target!==input)input.click();});
+  input.addEventListener('change',function(){
+    var picked=input.files;
+    /* Read the bytes first, THEN clear the input (so the same file can
+       be re-picked). Clearing first can invalidate WebView File objects
+       backed by a content:// URI. */
+    addFiles(key,picked).then(function(){input.value='';},function(){input.value='';});
+  });
+  input.addEventListener('cancel',function(){
+    /* Picker cancelled: keep whatever was already selected. */
+    if(state[key].length)renderFiles(key);
+  });
   ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
   ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
   drop.addEventListener('drop',function(e){addFiles(key,e.dataTransfer.files);});
 });
-function addFiles(key,fileList){
-  var files=Array.prototype.slice.call(fileList);
-  if(key==='compress'||key==='split'||key==='info'||key==='convert')state[key]=files.slice(0,1);
-  else state[key]=state[key].concat(files);
+/* Retain picked files as in-memory bytes + thumbnail, not live File
+   objects: Android/Windows WebView File handles can go stale after the
+   picker closes, panel switches or input reset. Bytes survive all. */
+async function retainFile(f){
+  var bytes=new Uint8Array(await f.arrayBuffer());
+  var type=f.type||(/\.png$/i.test(f.name)?'image/png':/\.jpe?g$/i.test(f.name)?'image/jpeg':'');
+  var rec={name:f.name||'file',size:bytes.length,type:type,bytes:bytes,thumbUrl:null};
+  if(/^image\//.test(type)){try{rec.thumbUrl=URL.createObjectURL(new Blob([bytes],{type:type}));}catch(e){}}
+  return rec;
+}
+async function addFiles(key,fileList){
+  var files=Array.prototype.slice.call(fileList||[]);
+  if(!files.length)return; /* empty/cancelled pick never wipes selection */
+  var retained=[];
+  for(var i=0;i<files.length;i++)retained.push(await retainFile(files[i]));
+  if(key==='compress'||key==='split'||key==='info'||key==='convert')state[key]=retained.slice(0,1);
+  else state[key]=state[key].concat(retained);
   renderFiles(key);
+  if(key==='images')show('res-images','✅ '+state.images.length+' image(s) ready — tap Create PDF. They stay selected while you use other tabs.','info');
+  if(key==='ocr')show('res-ocr','✅ '+state.ocr.length+' scan image(s) ready — tap Run OCR.','info');
   if(key==='info'&&state.info[0])showInfo();
 }
-function readBytes(file){return file.arrayBuffer().then(function(b){return new Uint8Array(b);});}
+function readBytes(file){
+  if(file&&file.bytes)return Promise.resolve(file.bytes);
+  return file.arrayBuffer().then(function(b){return new Uint8Array(b);});
+}
 function saveBytes(bytes,name){
   if(window.AndroidSave&&AndroidSave.saveBase64){
     var bin='',CH=0x8000;
@@ -582,7 +753,10 @@ async function showInfo(){
   }catch(err){show('res-info','❌ Could not read that PDF: '+esc(err.message||err),'err');}
 }
 $('btn-premium').addEventListener('click',function(){
-  show('res-premium','⭐ Premium is <b>$2.99 one-time</b> (no subscription) and unlocks the Editor, OCR and PDF↔Word conversions. It arrives with the Microsoft Store update — <b>no charge until it is live</b>. Compress, merge, split, images→PDF and packs stay free forever.','info');
+  var t=trialInfo();
+  if(t.status==='none'){startTrial();return;}
+  if(t.status==='active'){show('res-premium','🎁 Your <b>7-day free trial</b> is active — '+t.daysLeft+' day(s) left, ends '+new Date(t.endsAt).toLocaleString()+'. Every Premium feature is unlocked, no ads. After that, Premium is <b>$2.99 one-time</b> via the Microsoft Store add-on / separate Premium app — no subscription, no charge until you choose to pay.','info');return;}
+  show('res-premium','⏳ Your 7-day free trial has ended. Premium is <b>$2.99 one-time</b> (no subscription) via the Microsoft Store add-on / separate OCHAGWU PDF Premium app when live — <b>no charge until it is live</b>. Writer, Word → PDF, compress, merge, split and packs stay free forever.','info');
 });
 /* ===== Documents suite: editor / convert / OCR ===== */
 var openedPdfBytes=null,openedPdfName='';
@@ -591,12 +765,12 @@ function editorParas(){
   var blocks=ed.querySelectorAll('p,h1,h2,h3,div,li');
   if(blocks.length){blocks.forEach(function(b){
     if(b.querySelector('p,h1,h2,h3,div,li'))return;
-    var t=b.innerText.replace(/\u00a0/g,' ').trim();if(!t)return;
+    var t=(b.innerText||b.textContent||'').replace(/\u00a0/g,' ').trim();if(!t)return;
     paras.push({text:t,bold:/H1|H2/.test(b.tagName)||!!b.querySelector('b,strong'),
       italic:!!b.querySelector('i,em'),size:b.tagName==='H1'?20:b.tagName==='H2'?16:null,
       align:b.style&&b.style.textAlign==='center'?'center':null});
   });}
-  if(!paras.length){var t=ed.innerText.trim();if(t)paras=DocCore.textToParagraphs(t);}
+  if(!paras.length){var t=(ed.innerText||ed.textContent||'').trim();if(t)paras=DocCore.textToParagraphs(t);}
   return paras;
 }
 function setEditor(paras,title){
@@ -609,15 +783,150 @@ function setEditor(paras,title){
   updateCount();
 }
 function updateCount(){
-  var words=$('doc-editor').innerText.trim().split(/\s+/).filter(Boolean).length;
-  $('doc-count').textContent=($('doc-editor').innerText.trim()?words:0)+' words';
+  var txt=($('doc-editor').innerText||$('doc-editor').textContent||'').trim();
+  var words=txt.split(/\s+/).filter(Boolean).length;
+  $('doc-count').textContent=(txt?words:0)+' words';
+  updateOutline();
 }
+function updateOutline(){
+  var box=$('doc-outline');if(!box)return;
+  var heads=$('doc-editor').querySelectorAll('h1,h2,h3');
+  if(!heads.length){box.innerHTML='<p class="note" style="margin:0">Headings you add appear here — tap one to jump to it.</p>';return;}
+  box.innerHTML='';
+  heads.forEach(function(h){
+    var b=document.createElement('button');b.type='button';
+    b.className=h.tagName==='H1'?'':'lvl2';b.textContent=(h.innerText||h.textContent||'').trim()||'(untitled heading)';
+    b.addEventListener('click',function(){h.scrollIntoView({behavior:'smooth',block:'center'});$('doc-editor').focus();});
+    box.appendChild(b);
+  });
+}
+(function ruler(){var r=$('doc-ruler');if(!r)return;for(var cm=0;cm<=21;cm++){var sp=document.createElement('span');sp.textContent=cm;sp.style.left=(cm/21*100)+'%';r.appendChild(sp);}})();
+$('doc-zoom').addEventListener('input',function(){
+  var z=+this.value;$('doc-zoom-val').textContent=z+'%';
+  $('doc-editor').style.fontSize=(16*z/100)+'px';
+  $('doc-editor').style.maxWidth=Math.round(794*z/100)+'px';
+});
 $('doc-editor').addEventListener('input',updateCount);
 $('btn-new-doc').addEventListener('click',function(){openedPdfBytes=null;setEditor([{text:''}],'');$('doc-editor').focus();show('res-editor','New blank document — start typing.','info');});
-$('fmt-bold').addEventListener('click',function(){document.execCommand('bold');$('doc-editor').focus();});
-$('fmt-italic').addEventListener('click',function(){document.execCommand('italic');$('doc-editor').focus();});
-$('fmt-h1').addEventListener('click',function(){document.execCommand('formatBlock',false,'h1');$('doc-editor').focus();});
-$('fmt-center').addEventListener('click',function(){document.execCommand('justifyCenter');$('doc-editor').focus();});
+
+/* v1.3 Writer ribbon (Word/WPS-familiar, original OCHAGWU layout) */
+function edFocus(){ $('doc-editor').focus(); }
+function exec(cmd,val){ document.execCommand(cmd,false,val||null); edFocus(); updateCount(); queueAutosave(); }
+document.querySelectorAll('[data-wtab]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-wtab]').forEach(function(x){x.classList.remove('active')});b.classList.add('active');
+  document.querySelectorAll('[data-wpanel]').forEach(function(x){x.classList.toggle('active',x.dataset.wpanel===b.dataset.wtab)});
+});});
+document.querySelectorAll('[data-cmd]').forEach(function(b){b.addEventListener('click',function(){exec(b.dataset.cmd);});});
+document.querySelectorAll('[data-style]').forEach(function(b){b.addEventListener('click',function(){exec('formatBlock',b.dataset.style);});});
+$('fmt-font').addEventListener('change',function(){exec('fontName',this.value);});
+$('fmt-size').addEventListener('change',function(){
+  /* execCommand fontSize is 1-7; map pt then normalise the new <font> tags */
+  var pt=this.value;document.execCommand('fontSize',false,'7');
+  $('doc-editor').querySelectorAll('font[size="7"]').forEach(function(f){f.removeAttribute('size');f.style.fontSize=pt+'pt';});
+  edFocus();queueAutosave();
+});
+$('fmt-color').addEventListener('input',function(){exec('foreColor',this.value);});
+$('fmt-hilite').addEventListener('input',function(){exec('hiliteColor',this.value);});
+$('fmt-case').addEventListener('click',function(){
+  var sel=window.getSelection(),t=sel?sel.toString():'';
+  if(!t){show('res-editor','Select some text first, then tap Aa to change its case.','info');return;}
+  var out=t===t.toUpperCase()?t.toLowerCase():t.toUpperCase();
+  exec('insertText',out);
+});
+function insertHTML(html){exec('insertHTML',html);}
+$('ins-table').addEventListener('click',function(){
+  var rows=Math.min(20,Math.max(1,parseInt(prompt('Table rows','3'),10)||3));
+  var cols=Math.min(10,Math.max(1,parseInt(prompt('Table columns','3'),10)||3));
+  var h='<table>';for(var r=0;r<rows;r++){h+='<tr>';for(var c=0;c<cols;c++)h+='<td><br></td>';h+='</tr>';}
+  insertHTML(h+'</table><p><br></p>');
+});
+$('ins-image').addEventListener('click',function(){$('ins-image-input').click();});
+$('ins-image-input').addEventListener('click',function(e){e.stopPropagation();});
+$('ins-image-input').addEventListener('change',function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  var rd=new FileReader();rd.onload=function(){insertHTML('<p><img alt="" src="'+rd.result+'"></p>');};rd.readAsDataURL(f);
+});
+$('ins-link').addEventListener('click',function(){var u=prompt('Link address (https://…)','https://');if(u)exec('createLink',u);});
+$('ins-hr').addEventListener('click',function(){insertHTML('<hr><p><br></p>');});
+$('ins-date').addEventListener('click',function(){exec('insertText',new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}));});
+$('ins-pagebreak').addEventListener('click',function(){insertHTML('<p style="break-after:page;border-top:2px dashed #c3c9da;color:#5b6378;font-size:12px">— page break —</p><p><br></p>');});
+$('ins-header').addEventListener('click',function(){var t=prompt('Header text', $('doc-title').value||'');if(t!==null)insertHTML('<p style="text-align:center;color:#5b6378;font-size:13px;border-bottom:1px solid #e3e6ef;padding-bottom:6px">'+esc(t)+'</p>');});
+$('ins-footer').addEventListener('click',function(){var t=prompt('Footer text','');if(t!==null)insertHTML('<p style="text-align:center;color:#5b6378;font-size:13px;border-top:1px solid #e3e6ef;padding-top:6px">'+esc(t)+'</p>');});
+$('ins-pagenum').addEventListener('click',function(){insertHTML('<p style="text-align:center;color:#5b6378">— 1 —</p>');});
+function applyPage(){
+  var w=+$('page-size').value,land=$('page-orient').value==='landscape';
+  var ed=$('doc-editor');ed.style.maxWidth=(land?Math.round(w*1.414):w)+'px';
+  ed.style.padding='42px '+$('page-margin').value+'px';ed.style.lineHeight=$('page-spacing').value;
+  $('doc-page-status').textContent=$('page-size').selectedOptions[0].text+' · '+(land?'Landscape':'Portrait');
+}
+['page-size','page-orient','page-margin','page-spacing'].forEach(function(id){$(id).addEventListener('change',applyPage);});
+$('ref-toc').addEventListener('click',function(){
+  var heads=$('doc-editor').querySelectorAll('h1,h2,h3');
+  if(!heads.length){show('res-editor','Add Heading 1/2/3 first — Contents is built from your headings.','info');return;}
+  var h='<h2>Contents</h2>';heads.forEach(function(x){h+='<p>'+esc((x.innerText||'').trim())+'</p>';});
+  $('doc-editor').insertAdjacentHTML('afterbegin',h);updateCount();queueAutosave();
+});
+$('ref-footnote').addEventListener('click',function(){var t=prompt('Footnote text','');if(t)insertHTML('<sup>[1]</sup>');if(t)$('doc-editor').insertAdjacentHTML('beforeend','<p style="font-size:13px;color:#5b6378">[1] '+esc(t)+'</p>');});
+$('ref-citation').addEventListener('click',function(){var t=prompt('Citation (author, year, title)','');if(t)exec('insertText',' ('+t+')');});
+$('ref-caption').addEventListener('click',function(){var t=prompt('Caption','Figure 1: ');if(t)insertHTML('<p style="text-align:center;font-size:13px;color:#5b6378">'+esc(t)+'</p>');});
+$('rev-spell').addEventListener('click',function(){var ed=$('doc-editor');ed.spellcheck=!ed.spellcheck;show('res-editor','Spelling check '+(ed.spellcheck?'ON — misspellings are underlined as you type.':'OFF.'),'info');edFocus();});
+$('rev-count').addEventListener('click',function(){
+  var t=($('doc-editor').innerText||'').trim(),w=t?t.split(/\s+/).filter(Boolean).length:0;
+  show('res-editor','📊 <b>'+w+' words</b> · '+t.length+' characters · '+Math.max(1,Math.ceil(w/450))+' page(s) approx.','info');
+});
+$('rev-comment').addEventListener('click',function(){var t=prompt('Comment','');if(t)insertHTML(' <mark title="'+esc(t)+'">💬</mark> ');});
+$('btn-find').addEventListener('click',function(){var q=$('find-text').value;if(q&&!window.find(q))show('res-editor','“'+esc(q)+'” not found.','info');});
+$('btn-replace').addEventListener('click',function(){
+  var q=$('find-text').value;if(!q)return;
+  var ed=$('doc-editor'),n=0;
+  (function walk(node){node.childNodes.forEach(function(ch){
+    if(ch.nodeType===3){var parts=ch.textContent.split(q);if(parts.length>1){n+=parts.length-1;ch.textContent=parts.join($('replace-text').value);}}
+    else if(ch.nodeType===1)walk(ch);});})(ed);
+  show('res-editor',n?('✅ Replaced '+n+' occurrence(s).'):'“'+esc(q)+'” not found.','info');updateCount();queueAutosave();
+});
+$('view-outline').addEventListener('click',function(){var o=document.querySelector('.outline');o.style.display=o.style.display==='none'?'':'none';});
+$('view-ruler').addEventListener('click',function(){var r=$('doc-ruler');r.style.display=r.style.display==='none'?'':'none';});
+$('view-zoom100').addEventListener('click',function(){$('doc-zoom').value=100;$('doc-zoom').dispatchEvent(new Event('input'));});
+$('view-full').addEventListener('click',function(){var el=$('panel-editor');if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen();});
+var TEMPLATES={
+ letter:{title:'Formal letter',html:'<p>[Your address]</p><p>[Date]</p><p>Dear Sir/Ma,</p><h2>Re: [Subject]</h2><p>I write to…</p><p>Yours faithfully,</p><p><b>[Your name]</b></p>'},
+ cv:{title:'CV',html:'<h1>[Your full name]</h1><p>[Phone] · [Email] · [City]</p><h2>Profile</h2><p>…</p><h2>Experience</h2><p><b>[Role]</b> — [Organisation] ([Years])</p><h2>Education</h2><p>…</p><h2>Skills</h2><p>…</p>'},
+ essay:{title:'Essay',html:'<h1>[Essay title]</h1><h2>Introduction</h2><p>…</p><h2>Main points</h2><p>…</p><h2>Conclusion</h2><p>…</p>'},
+ invoice:{title:'Invoice',html:'<h1>Invoice</h1><p>Invoice no: 001 · Date: </p><table><tr><td><b>Item</b></td><td><b>Qty</b></td><td><b>Amount</b></td></tr><tr><td></td><td></td><td></td></tr><tr><td colspan="2"><b>Total</b></td><td></td></tr></table>'},
+ meeting:{title:'Meeting notes',html:'<h1>Meeting notes</h1><p>Date: · Attendees: </p><h2>Discussed</h2><p>…</p><h2>Decisions</h2><p>…</p><h2>Action items</h2><p>…</p>'}
+};
+$('doc-template').addEventListener('change',function(){
+  var t=TEMPLATES[this.value];this.value='';if(!t)return;
+  $('doc-editor').innerHTML=t.html;$('doc-title').value=t.title;updateCount();queueAutosave();edFocus();
+});
+/* Autosave (local only) */
+var autosaveOn=true,autosaveTimer=null;
+function queueAutosave(){
+  if(!autosaveOn)return;
+  clearTimeout(autosaveTimer);
+  autosaveTimer=setTimeout(function(){
+    try{localStorage.setItem('ochagwu-pdf-autosave',JSON.stringify({title:$('doc-title').value,html:$('doc-editor').innerHTML,at:Date.now()}));
+      $('doc-autosave-status').textContent='Autosaved '+new Date().toLocaleTimeString();
+    }catch(e){}
+  },800);
+}
+$('doc-editor').addEventListener('input',queueAutosave);
+$('doc-title').addEventListener('input',queueAutosave);
+$('tool-autosave').addEventListener('click',function(){autosaveOn=!autosaveOn;this.textContent='Autosave: '+(autosaveOn?'On':'Off');$('doc-autosave-status').textContent=autosaveOn?'Autosave on':'Autosave off';});
+$('tool-restore').addEventListener('click',function(){
+  try{var d=JSON.parse(localStorage.getItem('ochagwu-pdf-autosave')||'null');
+    if(!d){show('res-editor','No autosave found yet — type something first.','info');return;}
+    $('doc-editor').innerHTML=d.html||'<p><br></p>';$('doc-title').value=d.title||'';updateCount();
+    show('res-editor','✅ Autosave restored (saved '+new Date(d.at).toLocaleString()+').');
+  }catch(e){show('res-editor','No autosave could be read.','err');}
+});
+$('tool-clear').addEventListener('click',function(){if(confirm('Clear the whole document?')){setEditor([{text:''}],'');queueAutosave();}});
+document.querySelectorAll('[data-premium-tool]').forEach(function(b){b.addEventListener('click',function(){
+  if(!PREMIUM){show('res-editor','⭐ <b>'+esc(b.dataset.premiumTool)+'</b> is Premium. '+trialPrompt(),'info');return;}
+  var map={'OCR / image-to-Word':'ocr','Image to PDF':'images','Sheets (Excel)':'sheets','Slides (PowerPoint)':'slides','PDF conversions':'convert','Annotate and sign':'editor'};
+  var go=map[b.dataset.premiumTool];if(go)document.querySelector('[data-panel="'+go+'"]').click();
+});});
+
 async function pdfToParas(bytes){
   if(!window.pdfjsLib)throw new Error('PDF text engine unavailable on this device.');
   var doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise,pages=[];
@@ -632,6 +941,7 @@ $('open-doc-input').addEventListener('change',async function(){
   var f=this.files[0];this.value='';if(!f)return;
   try{
     show('res-editor','Opening '+esc(f.name)+'…','info');
+    if(/\.pdf$/i.test(f.name)&&!PREMIUM){show('res-editor','⭐ Opening a PDF in Writer is Premium. '+trialPrompt(),'info');return;}
     var bytes=await readBytes(f);
     if(/\.docx$/i.test(f.name)){openedPdfBytes=null;setEditor(await DocCore.docxToParagraphs(bytes),baseName(f.name));}
     else if(/\.pdf$/i.test(f.name)){openedPdfBytes=bytes;openedPdfName=f.name;setEditor(await pdfToParas(bytes),baseName(f.name));}
@@ -659,7 +969,8 @@ $('btn-save-txt').addEventListener('click',function(){
 $('btn-annotate').addEventListener('click',async function(){
   var btn=this;
   try{
-    if(!openedPdfBytes)throw new Error('Open a PDF in the Editor first (Open DOCX / PDF / TXT).');
+    if(!PREMIUM)throw new Error('Annotate/sign on a PDF is Premium. '+trialPrompt());
+    if(!openedPdfBytes)throw new Error('Open a PDF in Writer first (Open Word / TXT · PDF ⭐).');
     var text=$('anno-text').value.trim();if(!text)throw new Error('Type the text to add.');
     busy(btn,true,'Adding…');
     var size=parseInt($('anno-size').value,10)||12;
@@ -676,6 +987,7 @@ $('btn-annotate').addEventListener('click',async function(){
 $('btn-pdf-docx').addEventListener('click',async function(){
   var btn=this;
   try{
+    if(!PREMIUM)throw new Error('PDF → Word is Premium. '+trialPrompt());
     var f=state.convert[0];if(!f||!/\.pdf$/i.test(f.name))throw new Error('Choose a PDF first.');
     busy(btn,true,'Converting…');
     var paras=await pdfToParas(await readBytes(f));
@@ -699,6 +1011,7 @@ $('btn-docx-pdf').addEventListener('click',async function(){
 $('btn-pdf-images').addEventListener('click',async function(){
   var btn=this;
   try{
+    if(!PREMIUM)throw new Error('PDF → Images is Premium. '+trialPrompt());
     var f=state.convert[0];if(!f||!/\.pdf$/i.test(f.name))throw new Error('Choose a PDF first.');
     if(!window.pdfjsLib)throw new Error('PDF render engine unavailable on this device.');
     busy(btn,true,'Rendering…');
@@ -727,7 +1040,8 @@ $('btn-ocr').addEventListener('click',async function(){
       langPath:'.',gzip:true,cacheMethod:'none'});
     var texts=[];
     for(var i=0;i<state.ocr.length;i++){
-      var r=await worker.recognize(state.ocr[i]);
+      var src=state.ocr[i];
+      var r=await worker.recognize(src.bytes?new Blob([src.bytes],{type:src.type||'image/jpeg'}):src);
       texts.push(r.data.text.trim());
       show('res-ocr','Page '+(i+1)+' of '+state.ocr.length+' done…','info');
     }
@@ -751,25 +1065,73 @@ $('btn-ocr-editor').addEventListener('click',function(){
   setEditor(DocCore.textToParagraphs($('ocr-text').value),'OCR document');
   document.querySelector('[data-panel="editor"]').click();
 });
-/* ===== Premium lock (free version) ===== */
-var PREMIUM = false;
-try{ PREMIUM = localStorage.getItem('ochagwu_premium')==='1' || (JSON.parse(localStorage.getItem('ochagwu_entitlement')||'{}').premium===true) || /[?&]premium=1/.test(location.search); }catch(e){}
-var LOCK_MSG='Get Premium on our Store / OCHAGWU PDF Premium to unlock all features for just $2.99 one-time';
+/* ===== Premium + 7-day free trial (Isaac 25 Dec 2026) =====
+   FREE: Writer Word typing/editing + export, Word→PDF, compress, merge,
+   split, packs, info. PREMIUM: OCR/image-to-Word, image-to-PDF, Sheets,
+   Slides, PDF→Word, PDF→images, open-PDF-in-Writer, annotate/sign. */
+var PREMIUM=false, PAID=false;
+try{
+  PAID=localStorage.getItem('ochagwu_premium')==='1'||(JSON.parse(localStorage.getItem('ochagwu_entitlement')||'{}').premium===true)||/[?&]premium=1/.test(location.search)
+    ||!!(window.OchagwuPremium&&window.OchagwuPremium.state.paidPremium);
+}catch(e){}
+function trialInfo(){
+  if(window.OchagwuPremium&&window.OchagwuPremium.trialState)return window.OchagwuPremium.trialState();
+  try{var rec=JSON.parse(localStorage.getItem('ochagwu_trial')||'null');var st=rec&&+rec.startedAt?+rec.startedAt:0;
+    if(!st)return{status:'none',daysLeft:0,endsAt:0};
+    var ends=st+7*24*3600*1000,left=ends-Date.now();
+    return left>0?{status:'active',daysLeft:Math.ceil(left/86400000),endsAt:ends}:{status:'expired',daysLeft:0,endsAt:ends};
+  }catch(e){return{status:'none',daysLeft:0,endsAt:0};}
+}
+PREMIUM=PAID||trialInfo().status==='active';
+function trialPrompt(){
+  var t=trialInfo();
+  if(t.status==='none')return 'Start your 7-day FREE trial from the Home dashboard or Premium section below — full Premium, no card. Free Writer and Word → PDF keep working.';
+  if(t.status==='expired')return 'Your 7-day free trial has ended; Premium is $2.99 one-time via the Microsoft Store add-on / separate Premium app when live. Free Writer and Word → PDF keep working.';
+  return 'Your free trial is active.';
+}
+function startTrial(){
+  if(window.OchagwuPremium&&window.OchagwuPremium.startTrial)window.OchagwuPremium.startTrial();
+  else{try{if(!localStorage.getItem('ochagwu_trial'))localStorage.setItem('ochagwu_trial',JSON.stringify({startedAt:Date.now()}));}catch(e){}}
+  location.reload();
+}
+function renderTrial(){
+  var t=trialInfo(),bar=$('trial-bar'),st=$('trial-status');
+  var msg=PAID?'✅ <b>Premium active</b> — everything unlocked, no ads. Thank you!'
+    :t.status==='active'?'🎁 <b>7-day FREE trial active</b> — '+t.daysLeft+' day(s) left (ends '+new Date(t.endsAt).toLocaleString()+'). Every Premium feature unlocked, no ads, no card taken. Then $2.99 one-time if you want to keep it.'
+    :t.status==='expired'?'⏳ <b>Your 7-day free trial has ended.</b> Premium features are locked again; free Writer, Word → PDF and PDF tools keep working. Unlock forever for $2.99 one-time (Store add-on / separate Premium app, when live).'
+    :'🎁 <b>7-day FREE Premium trial</b> — try OCR, Sheets, Slides and every conversion free for 7 days. No card, no charge. Then $2.99 one-time, no subscription.';
+  if(bar){bar.innerHTML=msg+(t.status==='none'&&!PAID?' <button class="chip" id="btn-trial-home" type="button">Start free trial</button>':'');
+    var b=$('btn-trial-home');if(b)b.addEventListener('click',startTrial);}
+  if(st)st.innerHTML='<p>'+msg+'</p>';
+  var bp=$('btn-premium');
+  if(bp)bp.textContent=PAID?'✅ Premium active — thank you'
+    :t.status==='active'?'🎁 Trial active — '+t.daysLeft+' day(s) left · Premium $2.99 one-time after'
+    :t.status==='expired'?'Premium $2.99 one-time — trial ended'
+    :'🎁 Start 7-day FREE trial · then $2.99 one-time';
+}
+var LOCK_MSG='⭐ Premium feature — start your 7-day FREE trial (no card), then $2.99 one-time. No subscription.';
 function applyLocks(){
-  ['editor','convert','ocr','sheets','slides'].forEach(function(id){
+  ['images','ocr','sheets','slides'].forEach(function(id){
     var panel=$('panel-'+id); if(!panel||PREMIUM) return;
     if(panel.querySelector('.lockoverlay')) return;
     panel.classList.add('lockwrap');
+    var t=trialInfo();
     var ov=document.createElement('div');ov.className='lockoverlay';
-    ov.innerHTML='<div class="lockcard"><h3>⭐ Premium feature</h3><p>'+LOCK_MSG+'<br>No subscription. Editor, Sheets, Slides, OCR, PDF↔Word conversions, batch tools and no ads.</p><button class="btn" type="button">Get Premium — $2.99 one-time</button></div>';
-    ov.querySelector('button').addEventListener('click',function(){
+    ov.innerHTML='<div class="lockcard"><h3>⭐ Premium feature</h3><p>'+
+      (t.status==='expired'?'Your 7-day free trial has ended. Premium is $2.99 one-time via the Microsoft Store add-on / separate OCHAGWU PDF Premium app when live — no charge until then. Free Writer &amp; Word → PDF keep working.'
+        :LOCK_MSG+'<br>OCR/image-to-Word, image-to-PDF, Sheets (Excel), Slides (PowerPoint), PDF→Word/images and no ads.')+
+      '</p>'+(t.status==='none'?'<button class="btn" type="button" data-trial="1">🎁 Start 7-day FREE trial</button> ':'')+
+      '<button class="btn ghost" type="button" data-premium="1">Premium — $2.99 one-time</button></div>';
+    var tb=ov.querySelector('[data-trial]');if(tb)tb.addEventListener('click',startTrial);
+    ov.querySelector('[data-premium]').addEventListener('click',function(){
       document.querySelector('.premium').scrollIntoView({behavior:'smooth'});
-      show('res-premium','⭐ '+LOCK_MSG+'. It arrives with the Microsoft Store update / separate Premium app — <b>no charge until it is live</b>.','info');
+      show('res-premium','⭐ '+trialPrompt(),'info');
     });
     panel.appendChild(ov);
   });
   if(PREMIUM){var ad=$('ad-slot');if(ad)ad.style.display='none';}
 }
+renderTrial();
 applyLocks();
 document.querySelectorAll('[data-goto]').forEach(function(b){
   b.addEventListener('click',function(){
@@ -801,13 +1163,20 @@ function renderSheet(){
   }
   t.innerHTML=html;
   t.querySelectorAll('input').forEach(function(inp){
-    inp.addEventListener('focus',function(){inp.value=inp.dataset.raw;});
+    inp.addEventListener('focus',function(){inp.value=inp.dataset.raw;
+      $('sheet-namebox').textContent=SuiteCore.colName(+inp.dataset.c)+(+inp.dataset.r+1);
+      $('sheet-formula').value=inp.dataset.raw;});
     inp.addEventListener('change',function(){
       sheetGrid[+inp.dataset.r][+inp.dataset.c]=inp.value;renderSheet();
     });
   });
 }
 renderSheet();
+$('sheet-formula').addEventListener('change',function(){
+  var ref=$('sheet-namebox').textContent,m=/^([A-Z]+)(\d+)$/.exec(ref);if(!m)return;
+  var c=0;for(var i=0;i<m[1].length;i++)c=c*26+(m[1].charCodeAt(i)-64);
+  sheetGrid[+m[2]-1][c-1]=this.value;renderSheet();
+});
 $('btn-sheet-new').addEventListener('click',function(){blankGrid();renderSheet();show('res-sheets','New blank sheet.','info');});
 $('btn-sheet-open').addEventListener('click',function(){$('sheet-input').click();});
 $('sheet-input').addEventListener('change',async function(){
@@ -832,6 +1201,11 @@ $('btn-sheet-csv').addEventListener('click',function(){
 var deck=[{title:'Welcome',body:'First point\nSecond point'},{title:'Thank you',body:'Questions?'}];
 function renderDeck(){
   var box=$('slides-box');box.innerHTML='';
+  var ol=$('slides-outline');if(ol){ol.innerHTML='';deck.forEach(function(s,i){
+    var b=document.createElement('button');b.type='button';
+    b.textContent=(i+1)+'. '+(s.title||'(untitled slide)');
+    b.addEventListener('click',function(){var card=box.children[i];if(card)card.scrollIntoView({behavior:'smooth',block:'center'});});
+    ol.appendChild(b);});}
   deck.forEach(function(s,i){
     var card=document.createElement('div');card.className='slidecard';
     card.innerHTML='<div class="note">Slide '+(i+1)+'</div>';

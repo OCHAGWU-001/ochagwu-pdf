@@ -1,6 +1,12 @@
-/* OCHAGWU Premium + MG Ads (H5 SDK) — Snake & Unit Converter pilot.
-   Isaac approved 23 Dec 2026: Premium $0.99 once (Partner Center nearest tier
-   to $1), reasonable ads on FREE version only, never Bible, never Premium.
+/* OCHAGWU Premium + MG Ads (H5 SDK).
+   Isaac 25 Dec 2026: EVERY Premium app gets a 7-day FREE trial before the
+   one-time payment (PDF $2.99, World Weather $1.99, others $0.99). Trial
+   start timestamp persists on-device; expiry re-locks Premium features;
+   free features never lock; Premium tap never dead-ends. NOTE for Store:
+   also enable the 7-day trial on the durable add-on / paid Premium app
+   listing in Partner Center when configuring it (parent/browser step) —
+   this in-app trial needs no card and works on Android/EXE too.
+   Reasonable ads on FREE version only, never Bible, never Premium/trial.
    Placement rules (anti-annoying): banner at bottom once per session after a
    short delay, never over controls; interstitial only at a natural break,
    after 3 breaks, max 1 per 5 minutes, never on first launch or in the first
@@ -30,6 +36,7 @@
   var SESSION_WARMUP_MS = 90 * 1000;             // none in first 90 seconds
   var BANNER_DELAY_MS = 4000;
   var REWARD_PASS_MS = 24 * 3600 * 1000;
+  var TRIAL_MS = 7 * 24 * 3600 * 1000;  // Isaac 25 Dec: 7-day free trial, every Premium app
   var AD_TYPES = { banner: 3, interstitial: 4, rewarded: 6 };
 
   function pickHouseApp(apps, selfId, dayIndex) {
@@ -67,6 +74,21 @@
     if (state && state.premium) return true;
     return ((cfg && cfg.freeFeatures) || []).indexOf(feature) !== -1;
   }
+  function trialState(rec, now) {
+    var startedAt = rec && +rec.startedAt ? +rec.startedAt : 0;
+    if (!startedAt) return { status: 'none', startedAt: 0, endsAt: 0, msLeft: 0, daysLeft: 0 };
+    var endsAt = startedAt + TRIAL_MS, msLeft = endsAt - now;
+    if (msLeft <= 0) return { status: 'expired', startedAt: startedAt, endsAt: endsAt, msLeft: 0, daysLeft: 0 };
+    return { status: 'active', startedAt: startedAt, endsAt: endsAt, msLeft: msLeft,
+             daysLeft: Math.ceil(msLeft / (24 * 3600 * 1000)) };
+  }
+  function trialActive(rec, now) { return trialState(rec, now).status === 'active'; }
+  /* One trial per device/install: starting again never extends an active
+     or expired trial. Returns the (possibly unchanged) record. */
+  function startTrialRec(rec, now) {
+    if (rec && +rec.startedAt) return rec;
+    return { startedAt: now };
+  }
   function parseHelperOut(out) {
     var lines = String(out || '').trim().split(/\r?\n/);
     for (var i = lines.length - 1; i >= 0; i--) {
@@ -84,7 +106,8 @@
     INTERSTITIAL_COOLDOWN_MS: INTERSTITIAL_COOLDOWN_MS, SESSION_WARMUP_MS: SESSION_WARMUP_MS,
     REWARD_PASS_MS: REWARD_PASS_MS, pickHouseApp: pickHouseApp,
     entitlementActive: entitlementActive, canShowAds: canShowAds, canReward: canReward,
-    interstitialDue: interstitialDue, rewardGranted: rewardGranted, gate: gate };
+    interstitialDue: interstitialDue, rewardGranted: rewardGranted, gate: gate, TRIAL_MS: TRIAL_MS,
+    trialState: trialState, trialActive: trialActive, startTrialRec: startTrialRec };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   var cfg = root.OCHAGWU_PREMIUM_CONFIG || {};
@@ -102,7 +125,11 @@
   store.set('ochagwu_seen', { at: sessionStart });
   var consentRec = store.get('ochagwu_ad_consent');
   var passUntil = (store.get('ochagwu_reward_pass') || {}).until || 0;
-  var state = { premium: isSeparatePremium(cfg) || entitlementActive(store.get('ochagwu_entitlement'), Date.now()),
+  var trialRec = store.get('ochagwu_trial');
+  var trial = trialState(trialRec, Date.now());
+  var state = { premium: isSeparatePremium(cfg) || entitlementActive(store.get('ochagwu_entitlement'), Date.now()) || trial.status === 'active',
+                paidPremium: isSeparatePremium(cfg) || entitlementActive(store.get('ochagwu_entitlement'), Date.now()),
+                trial: trial,
                 consent: !!(consentRec && consentRec.yes),
                 consentSet: !!consentRec, firstLaunch: firstLaunch,
                 rewardPass: passUntil > Date.now(), passUntil: passUntil };
@@ -211,7 +238,15 @@
       : (state.rewardPass ? '🎁 Watch ad — extend Pro Pass +24h' : '🎁 Watch ad — 24h Pro Pass (no ads)');
   }
 
-  root.OchagwuPremium = { config: cfg, state: state, gate: function (f) { return gate(cfg, state, f); } };
+  root.OchagwuPremium = { config: cfg, state: state, gate: function (f) { return gate(cfg, state, f); },
+    trialState: function () { return trialState(store.get('ochagwu_trial'), Date.now()); },
+    startTrial: function () {
+      var rec = startTrialRec(store.get('ochagwu_trial'), Date.now());
+      store.set('ochagwu_trial', rec);
+      state.trial = trialState(rec, Date.now());
+      if (state.trial.status === 'active') state.premium = true;
+      return state.trial;
+    } };
   root.OchagwuAds = {
     /* Call only at a natural break (game over, copy done). Sparse by design. */
     naturalBreak: function () {
@@ -276,11 +311,23 @@
     var buyReady = !!bridge();
     var html =
       '<strong>⭐ OCHAGWU Premium — $' + cfg.priceUsd.toFixed(2) + ' once</strong>' +
-      '<div>Free version: full app with reasonable ads. Premium: ' +
+      '<div>Free features stay free (small ads on free version). Premium: ' +
         (cfg.premiumPerks || 'remove ads and unlock pro features.') + '</div>';
     if (isSeparatePremium(cfg)) html += '<div>✅ Premium edition — everything unlocked, no ads. Thank you!</div>';
-    else if (state.premium) html += '<div>✅ Premium active — no ads. Thank you!</div>';
-    else {
+    else if (state.paidPremium) html += '<div>✅ Premium active — no ads. Thank you!</div>';
+    else if (state.trial.status === 'active')
+      html += '<div>🎁 <strong>7-day FREE trial active</strong> — ' + state.trial.daysLeft +
+        ' day(s) left (ends ' + new Date(state.trial.endsAt).toLocaleString() +
+        '). Every Premium feature is unlocked, no ads, no card taken. After the trial, Premium is $' +
+        cfg.priceUsd.toFixed(2) + ' one-time.</div>';
+    else if (state.trial.status === 'none')
+      html += '<div style="margin:8px 0"><button id="och-trial">🎁 Start 7-day FREE Premium trial</button>' +
+        ' <span>Full Premium, no card, no charge. After 7 days Premium locks again until the $' +
+        cfg.priceUsd.toFixed(2) + ' one-time payment — free features keep working.</span></div>';
+    else
+      html += '<div>⏳ Your 7-day free trial has ended — Premium features are locked again. ' +
+        'Free features keep working. Unlock forever for $' + cfg.priceUsd.toFixed(2) + ' one-time below.</div>';
+    if (!isSeparatePremium(cfg) && !state.paidPremium) {
       var storeUrl = premiumStoreUrl(cfg);
       html += '<div style="margin:8px 0">' +
         (buyReady ? '<button id="och-buy">Buy Premium</button> <button id="och-restore">Restore purchase</button>'
@@ -289,7 +336,7 @@
         (cfg.separatePremiumStoreId && buyReady
           ? ' <a href="https://apps.microsoft.com/detail/' + cfg.separatePremiumStoreId + '" target="_blank" rel="noopener">Or get the separate Premium app</a>' : '') +
         '</div>';
-      if (cfg.mgUnits.rewarded)
+      if (cfg.mgUnits.rewarded && !state.premium)
         html += '<div style="margin:8px 0"><button id="och-reward"></button></div>';
       if (!state.consentSet)
         html += '<div id="och-consent" style="margin:8px 0">Free version is supported by ads from MG Ads / AdsJumbo ' +
@@ -341,6 +388,8 @@
       }).then(function (r) { if ((!r || !r.premium) && !silent) status('Premium not active yet — no charge made.'); }).catch(function () { if (!silent) status('Microsoft Store purchase unavailable in this build — no charge made.'); });
     }
     var buy = document.getElementById('och-buy'), res = document.getElementById('och-restore');
+    var tr = document.getElementById('och-trial');
+    if (tr) tr.onclick = function () { root.OchagwuPremium.startTrial(); location.reload(); };
     if (buy) buy.onclick = function () { act('buy'); };
     if (res) res.onclick = function () { act('check'); };
     maybeBanner();

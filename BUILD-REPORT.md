@@ -28,7 +28,7 @@ MSIX, shared `seasonal.js` Christmas theme (1–27 Dec, auto-off 28 Dec).
 - **Application Packs**: job/school/visa/general checklists, attach per
   item, combined PDF with cover page marking included/missing.
 - Android: native file picker (multi-select) + save-to-Downloads bridge.
-- Free + Premium $1.99 one-off concept card only — no payment/ads/subscription.
+- Free + Premium $2.99 one-off concept card only — no payment/ads/subscription.
 - Libs vendored in `lib/`: pdf-lib 1.17.1 (MIT), PDF.js 3.11.174 (Apache-2.0).
 
 ## Tests — 27/27 passed (`tests/test_pdf_core.js`, generated samples)
@@ -77,3 +77,35 @@ continued. No repo was created and nothing was pushed — no fake link.
 Next step on approval: set repo-local git identity, commit, then create
 and push `OCHAGWU-001/ochagwu-pdf` (gh was authenticated as OCHAGWU-001
 when checked earlier in the build).
+
+## v1.2 — 25 Dec 2026 (HELD to next week, NOT submitted)
+Isaac: dashboard like WPS/MS Word outline; Word + Word-to-PDF FREE;
+OCR/image-to-Word/image-to-PDF/Excel/PowerPoint Premium; 7-day free
+trial before $2.99 one-time (every Premium app — see
+../microsoft-store/PREMIUM-TRIAL-AUDIT.md). Rename kept:
+OCHAGWU PDF (Documents) / Documents editor.
+- Home dashboard (Create/Convert/PDF tools, FREE vs ⭐ pills, trial bar).
+- Writer FREE: white A4 sheet, outline sidebar (headings, tap to jump),
+  cm ruler, zoom slider, word count. Sheets: formula bar + name box.
+  Slides: slide outline sidebar.
+- Gating: FREE Writer/DOCX edit/export, Word→PDF, compress/merge/
+  split/pack/info. PREMIUM: OCR, image→Word/PDF, Sheets, Slides,
+  PDF→Word/images, open-PDF-in-Writer, annotate/sign, no ads.
+- Trial: premium.js trialState/startTrialRec, persistent start
+  timestamp (ochagwu_trial), expiry re-locks Premium only, one trial
+  per install, copy on dashboard/locks/Premium section, never dead-end.
+  Store add-on/app 7-day trial = Partner Center step at creation.
+- Android image-picker fix (select → Done → images missing): input
+  click no longer bubbles to drop zone (double chooser cancelled the
+  first callback); picked files retained as bytes + thumbnails
+  immediately, input cleared only after read, cancel/empty pick keeps
+  selection; native: valid MIME types only, ClipData fallback,
+  grant-read flag, multiple only when requested, WebView state
+  save/restore, wider configChanges. Same JS in Windows build.
+- Tests: 34 pdf + 18 doc + 16 suite + 27 trial/gating + 7 picker
+  (jsdom self-test) passed; DOM smoke free/trial/expired locks correct.
+- Builds: builds/ochagwu-pdf-v1.2.apk (6.5M, vCode 12, signed+verified),
+  builds/OchagwuPdf-v1.2.exe (16M, Neutralino win_x64, resources
+  embedded, picker/dashboard strings verified), builds/
+  OchagwuPdf_1.2.0.0_x64.msix (7.5M, CRC clean, unsigned/Store re-signs).
+  Not run on real Android/Windows hardware — device check owed.

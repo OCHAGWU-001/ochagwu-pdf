@@ -11,7 +11,7 @@ Prepared 23 Dec 2026. **Not submitted** — awaiting Isaac's go-ahead.
   value Partner Center assigns and rebuild. Publisher CN already matches
   Isaac's OCHAGWU publisher account.
 - Category: Productivity (secondary: Utilities & tools)
-- Price: Free. Premium $1.99 one-off add-on = concept only, not configured.
+- Price: Free. Premium $2.99 one-off add-on = concept only, not configured.
 - Short description: Compress PDFs to an exact size (under 200 KB / 1 MB),
   merge, split and build application packs — fully offline, no uploads.
 - Description:
@@ -42,3 +42,6 @@ Prepared 23 Dec 2026. **Not submitted** — awaiting Isaac's go-ahead.
 
 
 v1.1: Writer/Sheets/Slides editors, OCR, PDF↔Word conversions. Premium $2.99 one-time unlocks editors/OCR/conversions and removes ads. Free: compress/merge/split/images/packs/info with one small ad (contains ads).
+
+
+v1.2 (held, not submitted): Documents-editor dashboard (WPS/Word-style outline, white page, ruler, zoom), Writer Word typing + Word→PDF FREE, Premium = OCR/image-to-Word, image-to-PDF, Sheets, Slides, PDF→Word/images, annotate/sign — 7-day FREE trial in-app, then $2.99 one-time. Enable 7-day trial on Store add-on + separate Premium app in Partner Center at creation.

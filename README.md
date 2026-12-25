@@ -23,6 +23,13 @@ Job, school, visa and government portals also constantly reject uploads:
 land at or under it, without uploading private documents to a website.
 
 ## v1.3 Writer
+
+Offline spell check: 166,866-word SCOWL UK/US dictionary + Nigerian
+English terms/names (DICTIONARY-LICENCE.md; SCOWL by Kevin Atkinson
+and contributors, permissive licence). Red wavy underline, tap or
+right-click for ranked suggestions, correct / correct all / ignore /
+add to dictionary, light grammar hints. Polished ribbon, document
+tabs, status bar.
 Full Word/WPS-familiar ribbon (original OCHAGWU layout): Home / Insert /
 Page Layout / References / Review / View / Tools / Premium tabs —
 fonts, sizes, bold/italic/underline/strike, sub/superscript, colour,

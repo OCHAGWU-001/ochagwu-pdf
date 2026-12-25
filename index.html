@@ -332,6 +332,67 @@
   .right-rail span{display:none}
   .statusbar{background:#eef3ec;border-top:1px solid #d8dfd2;padding:5px 14px}
   @media(max-width:900px){.upgrade{display:none}.doc-tab input{width:90px}}
+
+  /* ===== v1.3 exact WPS-scale chrome (Isaac 21:02) ===== */
+  body{font-family:"Segoe UI","Segoe UI Variable Text",Calibri,Arial,sans-serif}
+  body.editor-mode header,body.editor-mode .ribbon,body.editor-mode footer,body.editor-mode .adslot,body.editor-mode .seasonal-banner{display:none!important}
+  body.editor-mode main{padding:0}
+  #panel-editor.active{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;padding:0;background:linear-gradient(120deg,#f7f2e7 0%,#f3f1e8 38%,#edf2e9 72%,#e8f0df 100%)}
+  .writer-topbar{height:48px;flex:none;display:flex;align-items:center;gap:10px;padding:7px 14px 5px;background:transparent}
+  .app-pill{height:36px;padding:0 16px;border-radius:7px;background:#efe9da;font-size:14px;display:flex;align-items:center;gap:8px;color:#262626;font-weight:600}
+  .app-pill .brandmark{color:#d32f2f;font-weight:800;font-size:17px}
+  .doc-tab{height:36px;padding:0 12px;border-radius:7px 7px 0 0;background:#fff;font-size:14px;display:flex;align-items:center;gap:9px;box-shadow:0 -1px 5px rgba(0,0,0,.07)}
+  .doc-tab .wicon{background:#2b579a;color:#fff;font-weight:700;border-radius:3px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .doc-tab input{width:118px;font-size:14px;border:0!important;padding:0!important;background:transparent}
+  .doc-tab .saved{color:#595959;font-size:13.5px}
+  .new-tab{width:32px;height:32px;font-size:22px;line-height:1}
+  .upgrade{height:36px;padding:0 34px;border-radius:7px;font-size:14.5px;margin-left:auto}
+  .menubar{height:40px;flex:none;display:flex;align-items:center;gap:2px;padding:0 14px;background:transparent;flex-wrap:nowrap;overflow:hidden}
+  .menubar>button{height:40px;padding:0 9px;font-size:14.5px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .menubar .autosave-lab{display:flex;align-items:center;gap:8px;font-size:14.5px;padding:0 8px;white-space:nowrap}
+  .switch{width:40px;height:22px;flex:none}
+  .switch:after{width:16px;height:16px;top:3px;right:3px}
+  .wtabs{display:flex;align-items:center;background:transparent;padding:0;margin-left:10px}
+  .wtabs button{height:40px;padding:0 15px;font-size:15px;border-radius:0}
+  .share{height:34px;padding:0 18px!important;border-radius:6px!important;font-size:14px}
+  .ic{width:19px;height:19px;flex:none;stroke:#3d3d3d;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+  .ic.fill{fill:#3d3d3d;stroke:none}
+  .wribbon{height:118px;flex:none;margin:2px 12px 10px;padding:10px 14px;border-radius:10px;background:#fff;box-shadow:0 2px 12px rgba(70,60,30,.12);align-items:stretch;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
+  .wribbon.active{display:flex}
+  .rgrp{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:0 14px;border-right:1px solid #e3e3e3;flex:none}
+  .rgrp:first-child{padding-left:2px}.rgrp:last-child{border-right:0}
+  .rgrp .rrow{display:flex;align-items:center;gap:3px;flex-wrap:wrap;justify-content:center}
+  .rgrp .rglab{font-size:12px;color:#595959}
+  .wribbon button{min-width:30px;height:30px;padding:3px 6px;font-size:14px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+  .wribbon button:hover{background:#f0f0f0}
+  .bigbtn{flex-direction:column;height:72px!important;min-width:58px;padding:6px 8px!important;font-size:12.5px!important;line-height:1.25;gap:5px!important}
+  .bigbtn .ic{width:27px;height:27px}
+  .wribbon select{height:32px;border:1px solid #c9c9c9;border-radius:4px;padding:0 6px;font-size:14px;background:#fff}
+  #fmt-font{width:198px}#fmt-size{width:92px}
+  .wribbon input[type=color]{width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer}
+  .fontrows{display:flex;flex-direction:column;gap:7px;justify-content:center;height:78px}
+  .fontrows .rrow{justify-content:flex-start;flex-wrap:nowrap}
+  .writer-layout{flex:1;min-height:0;display:flex;background:transparent;margin:0!important}
+  .outline{display:none;width:230px;flex:none;background:rgba(255,255,255,.88);border-right:1px solid #ddd8c8;padding:14px;overflow:auto}
+  .sheet-col{flex:1;min-width:0;overflow:auto;padding:30px 24px 60px}
+  #doc-editor{width:min(1050px,94%);min-height:1485px;margin:0 auto;padding:118px 124px!important;font-size:15px;line-height:1.5;background:#fff;border:0!important;box-shadow:0 2px 16px rgba(70,70,50,.16);border-radius:0!important}
+  .right-rail{width:48px;flex:none;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:34px;background:transparent;border:0}
+  .right-rail button{width:34px;height:34px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:5px}
+  .right-rail button:hover{background:rgba(255,255,255,.7)}
+  .right-rail .ic{width:21px;height:21px;stroke:#555}
+  .right-rail span{display:none}
+  .statusbar{height:28px;flex:none;display:flex;align-items:center;gap:22px;padding:0 16px;font-size:13px;background:#eef3ec;border-top:1px solid #d8dfd2;white-space:nowrap;overflow:hidden}
+  .statusbar .switch{width:34px;height:19px;vertical-align:-4px}
+  .statusbar .switch:after{width:13px;height:13px}
+  .statusbar .viewics{display:flex;gap:16px;margin-left:auto;align-items:center}
+  .statusbar .viewics .ic{width:17px;height:17px;stroke:#555}
+  .zoomrow{display:flex;align-items:center;gap:8px;margin:0;font-size:13px}
+  .zoomrow input[type=range]{width:120px;accent-color:#2f7de1}
+  .writer-extra{display:none}
+  .writer-extra.open{display:block;overflow:auto;padding:16px 22px;background:#fff}
+  @media(max-width:1100px){.wtabs button{padding:0 9px;font-size:14px}.upgrade{padding:0 16px}}
+  .rgrp .rrow{max-width:360px}.wribbon[data-wpanel="home"] .rgrp:nth-child(4) .rrow{max-width:210px}
+  @media(max-width:760px){.app-pill{display:none}.right-rail{display:none}#doc-editor{padding:48px 34px!important;min-height:900px}.menubar .autosave-lab{display:none}}
 </style>
 </head>
 <body>
@@ -469,43 +530,43 @@
     <h2>Writer — Word typing <span class="pill free">FREE</span></h2>
     <p class="hint"><b>Free forever:</b> type a new document on the white page, open &amp; edit Word (DOCX) / text files, export Word (DOCX) or PDF. Opening a <b>PDF</b> to edit its words, and annotate/sign on a PDF page below, are ⭐ Premium (7-day free trial). Outline on the side jumps between your headings, like Word/WPS.</p>
     <div class="writer-topbar">
-      <span class="app-pill"><i>◉</i> OCHAGWU PDF</span>
-      <span class="doc-tab"><span class="wicon">W</span><input type="text" id="doc-title" value="Document1" aria-label="Document title"><span class="saved">Saved ☁</span><span aria-hidden="true">×</span></span>
+      <span class="app-pill"><span class="brandmark">O</span> OCHAGWU PDF</span>
+      <span class="doc-tab"><span class="wicon">W</span><input type="text" id="doc-title" value="Document1" aria-label="Document title"><span class="saved">Saved</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 8.6 4.5 4.5 0 0 0 7 18z"/></svg><span aria-hidden="true">×</span></span>
       <button class="new-tab" id="btn-new-doc" title="New document">＋</button>
       <button class="upgrade" data-premium-tool="Premium upgrade">Upgrade Premium</button>
     </div>
     <div class="menubar">
-      <button id="btn-open-doc" title="Open Word / TXT · PDF Premium">☰ File</button>
+      <button id="btn-open-doc" title="Open Word / TXT · PDF Premium"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> File</button>
       <input type="file" id="open-doc-input" accept=".docx,.pdf,.txt,application/pdf" hidden>
-      <span>AutoSave <button class="switch" id="autosave-switch" aria-label="Toggle AutoSave"></button></span>
-      <button id="menu-save" title="Save as Word">💾</button><button id="menu-print" title="Print">🖨</button><button id="menu-find" title="Find">🔍</button>
-      <button data-cmd="undo" title="Undo">↩</button><button data-cmd="redo" title="Redo">↪</button>
+      <span class="autosave-lab">AutoSave <button class="switch" id="autosave-switch" aria-label="Toggle AutoSave"></button></span>
+      <button id="menu-save" title="Save as Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></button><button id="menu-print" title="Print"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="1"/><path d="M7 13h10v8H7z"/></svg></button><button id="menu-find" title="Find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+      <button data-cmd="undo" title="Undo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg></button><button data-cmd="redo" title="Redo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l4 4-4 4"/><path d="M20 9h-9a7 7 0 0 0 0 14h3"/></svg></button>
       <div class="wtabs" role="tablist" aria-label="Writer ribbon tabs">
       <button data-wtab="home" class="active">Home</button><button data-wtab="insert">Insert</button><button data-wtab="layout">Page Layout</button><button data-wtab="refs">References</button><button data-wtab="review">Review</button><button data-wtab="view">View</button><button data-wtab="tools">Tools</button><button data-wtab="premium">Premium</button>
       </div>
-      <span style="margin-left:auto"></span><button title="Search" id="menu-search">⌕</button>
-      <button class="share" id="menu-share">↗ Share</button>
+      <span style="margin-left:auto"></span><button title="Search" id="menu-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+      <button id="menu-export" title="Export / annotate">Export</button><button class="share" id="menu-share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5L11 13"/><path d="M19 14v5H5V5h5"/></svg> Share</button>
     </div>
     <div class="wribbon active" data-wpanel="home">
-      <div class="rgrp"><div class="rrow"><button class="bigbtn" id="fmt-painter"><span>🖌</span>Format<br>Painter</button><button class="bigbtn" data-cmd="paste"><span>📋</span>Paste ▾</button><button data-cmd="cut" title="Cut">✂</button><button data-cmd="copy" title="Copy">⧉</button></div><span class="rglab">Clipboard</span></div>
-      <div class="rgrp"><div class="rrow">
+      <div class="rgrp"><div class="rrow"><button class="bigbtn" id="fmt-painter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l5 5-8.5 8.5H6V12z"/><path d="M13 6l5 5M4 20h7"/></svg>Format<br>Painter</button><button class="bigbtn" data-cmd="paste"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="1"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></svg>Paste ▾</button><button data-cmd="cut" title="Cut"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 19M8 15.5L20 5"/></svg></button><button data-cmd="copy" title="Copy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg></button></div><span class="rglab">Clipboard</span></div>
+      <div class="rgrp"><div class="fontrows"><div class="rrow">
       <select id="fmt-font" aria-label="Font"><option>Calibri (Body)</option><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option><option>Courier New</option></select>
-      <select id="fmt-size" aria-label="Font size"><option selected>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>24</option><option>32</option></select>
+      <select id="fmt-size" aria-label="Font size"><option selected>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>24</option><option>32</option></select></div><div class="rrow">
       <button data-cmd="bold" title="Bold"><b>B</b></button><button data-cmd="italic" title="Italic"><i>I</i></button><button data-cmd="underline" title="Underline"><u>U</u></button><button data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
       <button data-cmd="subscript" title="Subscript">x₂</button><button data-cmd="superscript" title="Superscript">x²</button>
       <label title="Text colour">A <input type="color" id="fmt-color" value="#141a2e"></label><label title="Highlight">▭ <input type="color" id="fmt-hilite" value="#fff3a3"></label>
       <button id="fmt-case" title="Change case">Aa</button><button data-cmd="removeFormat" title="Clear formatting">Clear</button>
-      </div><span class="rglab">Font</span></div>
+      </div></div><span class="rglab">Font</span></div>
       <div class="rgrp"><div class="rrow">
-      <button data-cmd="justifyLeft" title="Align left">⬅</button><button data-cmd="justifyCenter" title="Centre">↔</button><button data-cmd="justifyRight" title="Align right">➡</button><button data-cmd="justifyFull" title="Justify">☰</button>
-      <button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button>
-      <button data-cmd="outdent" title="Decrease indent">⇤</button><button data-cmd="indent" title="Increase indent">⇥</button><button id="para-spacing" title="Line spacing">↕</button><button id="para-border" title="Borders">▦</button>
+      <button data-cmd="justifyLeft" title="Align left"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button><button data-cmd="justifyCenter" title="Centre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button><button data-cmd="justifyRight" title="Align right"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button><button data-cmd="justifyFull" title="Justify"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button>
+      </div><div class="rrow"><button data-cmd="insertUnorderedList" title="Bulleted list"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1" class="fill"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/></svg></button><button data-cmd="insertOrderedList" title="Numbered list"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 5h2v3M4 11h2l-2 3h2M4 17h2l-2 3h2"/></svg></button>
+      <button data-cmd="outdent" title="Decrease indent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 12h9M11 18h9M8 9l-4 3 4 3z"/></svg></button><button data-cmd="indent" title="Increase indent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 12h9M11 18h9M4 9l4 3-4 3z"/></svg></button><button id="para-spacing" title="Line spacing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 6l4-3 4 3M8 18l4 3 4-3M4 9h4M4 15h4"/></svg></button><button id="para-border" title="Borders"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/></svg></button>
       </div><span class="rglab">Paragraph</span></div>
       <div class="rgrp"><div class="rrow">
-      <button class="bigbtn" data-style="h1"><span>Aa</span>Styles ▾</button><button data-style="h2">Heading 2</button><button data-style="h3">Heading 3</button><button data-style="p">Normal</button><button data-style="blockquote">Quote</button>
+      <button class="bigbtn" data-style="h1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20L12 4l7 16M8 14h8"/></svg>Styles ▾</button><button data-style="h2">Heading 2</button><button data-style="h3">Heading 3</button><button data-style="p">Normal</button><button data-style="blockquote">Quote</button>
       </div><span class="rglab">Styles</span></div>
-      <div class="rgrp"><div class="rrow"><button class="bigbtn" id="home-find"><span>⌕</span>Find and<br>Replace ▾</button><button id="home-spell" title="Spelling">ABC✓</button><button id="home-translate" title="Translate (offline note)">文A</button></div><span class="rglab">Editing</span></div>
-      <div class="rgrp"><div class="rrow"><button class="bigbtn" id="smart-format"><span>✦</span>OCHAGWU<br>Smart Format ▾</button></div><span class="rglab">Smart</span></div>
+      <div class="rgrp"><div class="rrow"><button class="bigbtn" id="home-find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Find and<br>Replace ▾</button><button id="home-spell" title="Spelling">ABC✓</button><button id="home-translate" title="Translate (offline note)">文A</button></div><span class="rglab">Editing</span></div>
+      <div class="rgrp"><div class="rrow"><button class="bigbtn" id="smart-format"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>OCHAGWU<br>Smart Format ▾</button></div><span class="rglab">Smart</span></div>
     </div>
     <div class="wribbon" data-wpanel="insert">
       <button id="ins-table">▦ Table</button><button id="ins-image">🖼️ Picture</button><input type="file" id="ins-image-input" accept="image/*" hidden>
@@ -544,14 +605,18 @@
         <div id="doc-editor" contenteditable="true" spellcheck="false" style="border:1.5px solid var(--line);border-top:0;padding:42px 52px;min-height:520px;line-height:1.65;font-size:16px;background:#fff" aria-label="Document editor — type here" data-placeholder="Start typing, or use ✦ Smart Create…"></div>
       </div>
       <aside class="right-rail" aria-label="Side tools">
-        <button title="Spelling &amp; grammar" onclick="document.getElementById('rev-spell').click()">✓</button><span>Spell</span>
-        <button title="Outline" onclick="document.getElementById('view-outline').click()">☰</button><span>Outline</span>
-        <button title="Zoom 100%" onclick="document.getElementById('view-zoom100').click()">⛶</button><span>Zoom</span>
-        <button title="Templates" onclick="document.querySelector('[data-wtab=tools]').click()">▤</button><span>Tools</span><button title="Proofing" onclick="document.getElementById('rev-spell').click()">✎</button><button title="Favourites">☆</button><button title="More">•••</button>
+        <button title="Spelling &amp; grammar" onclick="document.getElementById('rev-spell').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></button>
+        <button title="Outline" onclick="document.getElementById('view-outline').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button>
+        <button title="Select" onclick="document.getElementById('doc-editor').focus()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 9-7 1.5L9 20z"/></svg></button>
+        <button title="Tools" onclick="document.querySelector('[data-wtab=tools]').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+        <button title="Proofing" onclick="document.getElementById('rev-spell').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v2"/><circle cx="12" cy="17.5" r=".6"/></svg></button>
+        <button title="Templates" onclick="document.querySelector('[data-wtab=tools]').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></button>
+        <button title="Favourites"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.3 4.9 5.2.7-3.8 3.6.9 5.3L12 16l-4.6 2.5.9-5.3L4.5 9.6l5.2-.7z"/></svg></button>
+        <button title="More"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
       </aside>
     </div>
-    <div class="statusbar"><span>Page: 1/1</span><span id="doc-count">Words: 0</span><span><button class="switch" id="spell-switch" aria-label="Toggle AI Spell Check"></button> AI Spell Check</span><span id="doc-spell-status">✓ No spelling errors</span><span>AI Proofing</span><span id="doc-autosave-status">Autosaved</span><span id="doc-page-status">A4 · Portrait</span><span style="margin-left:auto">👁 ▤ ▶ 🌐 ✎ ⛶</span><span class="zoomrow"><span id="doc-zoom-val">100%</span><span>−</span><input type="range" id="doc-zoom" min="70" max="140" value="100" aria-label="Page zoom"><span>+</span></span></div>
-    <div class="row">
+    <div class="statusbar"><span>Page: 1/1</span><span id="doc-count">Words: 0</span><span><button class="switch" id="spell-switch" aria-label="Toggle AI Spell Check"></button> AI Spell Check</span><span id="doc-spell-status">✓ No spelling errors</span><span>AI Proofing</span><span id="doc-autosave-status">Autosaved</span><span id="doc-page-status">A4 · Portrait</span><span class="viewics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18"/><path d="M9 8h6M9 12h6"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="zoomrow"><span id="doc-zoom-val">100%</span><span>−</span><input type="range" id="doc-zoom" min="70" max="140" value="100" aria-label="Page zoom"><span>+</span></span></div>
+    <div class="writer-extra" id="writer-extra"><div class="row">
       <button class="btn" id="btn-export-pdf">Export PDF</button>
       <button class="btn" id="btn-export-docx">Export Word (DOCX)</button>
       <button class="btn ghost" id="btn-save-txt">Save text</button>
@@ -569,7 +634,7 @@
     </div>
     <label class="f"><input type="checkbox" id="anno-highlight"> Also highlight behind the text</label>
     <button class="btn" id="btn-annotate">Add to PDF &amp; save</button>
-    <div class="result" id="res-annotate"></div>
+    <div class="result" id="res-annotate"></div></div>
   </section>
 
   <section class="panel" id="panel-convert">
@@ -694,11 +759,13 @@
 var $=function(id){return document.getElementById(id)};
 var state={compress:[],merge:[],split:[],images:[],info:[],convert:[],ocr:[]};
 if(window.pdfjsLib){try{pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';}catch(e){}}
+document.getElementById('menu-export').addEventListener('click',function(){document.getElementById('writer-extra').classList.toggle('open');});
 /* tabs */
+(function(){var q=new URLSearchParams(location.search).get('panel');if(q){var t=document.querySelector('.tool[data-panel="'+q+'"]');if(t)setTimeout(function(){t.click();},50);}})();
 document.querySelectorAll('.tool').forEach(function(t){t.addEventListener('click',function(){
   document.querySelectorAll('.tool').forEach(function(x){x.classList.remove('active')});
   document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active')});
-  t.classList.add('active');$('panel-'+t.dataset.panel).classList.add('active');
+  t.classList.add('active');$('panel-'+t.dataset.panel).classList.add('active');document.body.classList.toggle('editor-mode',t.dataset.panel==='editor');
 });});
 function show(id,msg,kind){var r=$(id);r.className='result '+(kind||'ok');r.innerHTML=msg;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

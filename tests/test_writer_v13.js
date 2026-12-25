@@ -18,3 +18,7 @@ console.log('redesign tests passed');
 
 t('WPS-reference chrome',()=>{['Document1','AutoSave','autosave-switch','Upgrade Premium','Share','Format','Painter','Calibri (Body)','Smart Format','AI Spell Check','AI Proofing','spell-switch','data-placeholder','linear-gradient(135deg,#f6f1e7'].forEach(x=>assert(h.includes(x),x));assert(!h.includes('WPS Office'));assert(!h.includes('WPS AI'))});
 console.log('WPS-reference tests passed');
+
+t('exact WPS scale metrics',()=>{['height:48px','height:40px','height:118px','height:28px','width:48px','min-height:1485px','width:min(1050px,94%)','editor-mode'].forEach(x=>assert(h.includes(x),x))});
+t('real SVG icons no emoji in writer chrome',()=>{assert((h.match(/<svg class="ic"/g)||[]).length>=25);const w=h.slice(h.indexOf('writer-topbar'),h.indexOf('writer-extra'));assert(!/[\u{1F300}-\u{1FAFF}]/u.test(w),'emoji in writer')});
+console.log('WPS-scale tests passed');

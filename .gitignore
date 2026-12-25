@@ -7,3 +7,11 @@ android/debug.keystore
 *.idsig
 tests/output/
 __pycache__/
+
+builds/*.apk
+builds/*.exe
+builds/*.msix
+android/assets/
+windows/resources/
+android/builds/
+windows/.tmp/

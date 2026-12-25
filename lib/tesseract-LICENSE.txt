@@ -1,0 +1,1 @@
+Tesseract.js 5.1.1 + tesseract.js-core 5.1.1 — Apache-2.0. English traineddata (tessdata) — Apache-2.0. Vendored for fully offline OCR; no network at runtime.

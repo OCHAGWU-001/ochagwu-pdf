@@ -21,11 +21,11 @@ DOS_DATE = 33
 MANIFEST = f'''<?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap rescap">
 <Identity Name="OCHAGWU.OCHAGWUPDF" Publisher="CN=842A765F-A754-4A08-90F0-3826F04445FE" Version="{VERSION}" ProcessorArchitecture="x64"/>
-<Properties><DisplayName>OCHAGWU PDF</DisplayName><PublisherDisplayName>OCHAGWU</PublisherDisplayName><Logo>Assets\\StoreLogo.png</Logo></Properties>
+<Properties><DisplayName>OCHAGWU PDF (Documents)</DisplayName><PublisherDisplayName>OCHAGWU</PublisherDisplayName><Logo>Assets\\StoreLogo.png</Logo></Properties>
 <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
 <Resources><Resource Language="en-us"/></Resources>
 <Applications><Application Id="OchagwuPdf" Executable="OchagwuPdf.exe" EntryPoint="Windows.FullTrustApplication">
-<uap:VisualElements DisplayName="OCHAGWU PDF" Description="Compress PDFs to an exact size, merge, split and build application packs — fully offline." BackgroundColor="transparent" Square150x150Logo="Assets\\Square150x150Logo.png" Square44x44Logo="Assets\\Square44x44Logo.png">
+<uap:VisualElements DisplayName="OCHAGWU PDF (Documents)" Description="Compress PDFs to an exact size, merge, split and build application packs — fully offline." BackgroundColor="transparent" Square150x150Logo="Assets\\Square150x150Logo.png" Square44x44Logo="Assets\\Square44x44Logo.png">
 <uap:DefaultTile Wide310x150Logo="Assets\\Wide310x150Logo.png" Square310x310Logo="Assets\\Square310x310Logo.png"/>
 <uap:LockScreen Notification="badge" BadgeLogo="Assets\\LockScreenLogo.png"/></uap:VisualElements></Application></Applications>
 <Capabilities><rescap:Capability Name="runFullTrust"/></Capabilities></Package>

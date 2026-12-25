@@ -1,77 +1,103 @@
-# OCHAGWU PDF
+# OCHAGWU PDF (Documents)
 
-**Compress PDFs to an exact size, merge, split, extract pages, turn images
-into PDFs, and build application packs — fully offline.**
+**A full document suite in one app: type and edit documents, sheets and
+slides, convert PDF ↔ Word, OCR scans, compress PDFs to an exact size,
+merge, split and build application packs — fully offline.**
 
 Built by **Isaac Ochagwu Ijachi**.
 
-![OCHAGWU PDF](screenshot.png)
+![OCHAGWU PDF (Documents)](screenshot.png)
 
 ## Why
 
-Job, school, visa and government portals constantly reject uploads:
-*"File must be under 200 KB."* OCHAGWU PDF is built for exactly that
-moment — pick a target size and the app works to land at or under it,
-without uploading your private documents to a random website.
+Big office suites lock the useful tools behind an expensive yearly
+subscription (for example, WPS Pro+ is about $69.99/year for full PDF
+editing, PDF ↔ Word/Excel/PowerPoint conversion, OCR, e-signatures,
+unlimited templates and removing ads). OCHAGWU PDF (Documents) puts those
+same kinds of tools in one clean app: core PDF tools free, and
+**Premium is $2.99 one-time — pay once, no subscription, ever.**
 
-## Features
+Job, school, visa and government portals also constantly reject uploads:
+*"File must be under 200 KB."* Pick a target size and the app works to
+land at or under it, without uploading private documents to a website.
+
+## Free
 
 - **Compress to exact size** — presets *Under 200 KB / 500 KB / 1 MB /
-  2 MB* plus a custom target.
-  - *Smart mode* rebuilds the PDF with object streams and stripped
-    metadata, keeping text selectable.
-  - *Exact-size mode* rebuilds pages as images and binary-searches
-    quality/scale settings until the file fits the target, keeping the
-    highest quality that fits. If a target is physically unreachable it
-    says so and gives the smallest achievable size — no pretending.
-- **Merge** multiple PDFs in any order.
-- **Split / extract** pages (`1-3,5`) or split every N pages.
-- **Images to PDF** — JPG/PNG scans to a tidy A4 PDF.
-- **Application Packs** — job / school / visa checklists; attach each
-  document and get one combined PDF with a professional cover page
-  showing what is included and what is missing.
-- **PDF Info** — pages, size, dimensions, metadata.
-- **100% offline.** No uploads, no accounts, no ads, no tracking.
-- **Seasonal theme** — Christmas look 1–27 December, auto-off 28 December.
-- **Free**, with a planned **Premium $1.99 one-off** (pay once, no
-  subscription) for batch tools and saved templates. Premium is a
-  concept in v1.0 — no payment is taken.
+  2 MB* plus custom. Smart mode keeps text selectable; exact-size mode
+  rebuilds pages as images and searches quality until the file fits,
+  honestly reporting the smallest achievable size if a target is
+  unreachable.
+- **Merge**, **split / extract** pages, **images to PDF**,
+  **application packs** with cover page, **PDF info**.
+- Free version shows **one small, non-intrusive ad** (MG Ads, consent
+  first). No chunky or distracting ads.
 
-## Platforms
+## Premium — $2.99 one-time
 
-- **Android** — `PDF-v10.apk` (debug-signed, min Android 7 / API 24).
-  Saves results straight to your Downloads folder.
-- **Windows 10+** — `PDF-v10.exe` (portable, no install needed) and an
-  unsigned MSIX ready for Microsoft Store submission (Store re-signs).
+The features other suites rent to you yearly, unlocked once:
+
+- **Writer editor** — type from blank or open DOCX/PDF/TXT and edit,
+  bold/italic/heading/center, export PDF or Word (DOCX).
+- **Sheets** — Excel-style grid, formulas (=SUM, =AVERAGE, =MIN, =MAX,
+  =COUNT, arithmetic with cell refs), XLSX/CSV import and export.
+- **Slides** — PowerPoint-style decks, export PPTX or PDF, open PPTX.
+- **OCR Scan** — photo/scan of written or printed pages → editable
+  text, Word or PDF, recognised on-device (offline Tesseract engine).
+- **Convert** — PDF → Word, Word → PDF, PDF → images.
+- **PDF edit** — add typed text, highlights and signature lines on a
+  page; fill form fields where the PDF has them.
+- **No ads**, batch tools and saved templates as they land.
+
+Premium areas are visible in the free app but locked with:
+*"Get Premium on our Store / OCHAGWU PDF Premium to unlock all features
+for just $2.99 one-time."* Two routes, both $2.99 one-time: in-app
+Premium add-on, and a separate Premium app listing (prepared; Microsoft
+new-app submissions reopen 20 Jan 2027, release logged for that day).
+No charge until a route is live; tapping Premium always explains.
 
 ## Honest limits
 
-Exact-size compression turns pages into pictures: text is no longer
-selectable/searchable, and very small targets on long documents will
-look softer. Smart mode keeps text but cannot shrink embedded images,
-so image-heavy PDFs may need exact-size mode to hit a target.
-Password-protected PDFs are not supported in v1.0.
+- PDF → Word rebuilds paragraphs from the text layer; complex
+  layouts/tables may shift. Scanned PDFs need OCR first.
+- Adding text to a PDF places it on top; it does not rewrite the
+  original embedded text. Convert PDF → Word to edit the words.
+- OCR is best on straight, well-lit, high-contrast pages; handwriting
+  accuracy varies — always proof-read.
+- Exact-size compression turns pages into pictures (text no longer
+  selectable). Password-protected PDFs are not supported yet.
+- Sheets formulas are the basics above, not full Excel. Slides are
+  title + bullets, not full PowerPoint design tools.
+
+## Platforms
+
+- **Android** — `ochagwu-pdf-v1.1.apk` (min Android 7 / API 24).
+- **Windows 10+** — `OchagwuPdf.exe` portable + MSIX for Microsoft
+  Store (Store ID 9NX6CXC9NW0G; v1.1 update held to ~1 Jan 2027).
 
 ## Tech
 
-One shared HTML/JS core (`index.html` + `pdf-core.js`) wrapped natively:
-Android WebView shell and Neutralinojs for Windows. PDF engine is the
-vendored, offline **pdf-lib** (MIT) plus **PDF.js** (Apache-2.0) for
-page rendering in exact-size mode — licences in `lib/`. No CDN, no
-paid APIs, no network calls at runtime.
+One shared HTML/JS core wrapped natively (Android WebView, Neutralino
+Windows). Vendored offline libraries: pdf-lib (MIT), PDF.js
+(Apache-2.0), Tesseract.js OCR (Apache-2.0). DOCX/XLSX/PPTX are written
+and read by our own `doc-core.js` / `suite-core.js`. No CDN, no paid
+APIs, documents never leave the device. Ads (free version, with
+consent) load from MG Ads; Premium never shows ads.
 
-## Build
+## Build & test
 
 ```bash
-node tests/test_pdf_core.js     # 27 core tests (after make_fixtures.py)
-bash android/build-apk.sh       # signed APK
-bash windows/build-windows.sh   # Windows EXE (Neutralino)
-python3 windows/build-msix.py   # MSIX for Microsoft Store
+node tests/test_pdf_core.js     # 34 core tests
+node tests/test_doc_core.js     # 18 editor/convert tests
+node tests/test_suite_core.js   # 16 sheets/slides tests
+bash android/build-apk.sh
+bash windows/build-windows.sh
+python3 windows/build-msix.py 1.1.0.0
 ```
 
 ## Privacy
 
-Everything happens on your device. See [PRIVACY.md](PRIVACY.md).
+Documents stay on your device. See [PRIVACY.md](PRIVACY.md).
 
 ---
 

@@ -16,3 +16,6 @@ no payment information is collected.
 
 Questions: contact the developer, Isaac Ochagwu Ijachi, via the store
 listing page.
+
+
+Free version: one small, non-intrusive ad from MG Ads, loaded only after you tap Allow ads. MG may use device/network/app info to show ads. Premium version: no ads. Your documents are never uploaded.

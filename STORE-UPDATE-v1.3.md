@@ -11,7 +11,7 @@ as soon as v1.2 certification clears. Do not duplicate.
 What's new: "New in version 1.3: a full Word-style Writer ribbon
 (Home, Insert, Page Layout, References, Review, View, Tools) with
 formatting, tables, pictures, page setup, find and replace, templates
-and autosave, offline spelling and grammar check with a 166,866-word UK/US/Nigerian dictionary and tap-for-suggestions corrections, a polished document-app design, plus a beautiful new launch screen. Thank you for using
+and autosave, offline spelling and grammar check with a 166,866-word UK/US/Nigerian dictionary and tap-for-suggestions corrections, a professional WPS-style office design (slim title/document tab bar, compact grouped ribbon, grey canvas with white A4 page, side tools and status bar with zoom), plus a beautiful new launch screen. Thank you for using
 OCHAGWU PDF (Documents)!"
 
 Premium unchanged: 7-day free trial, then $2.99 one-time, no ads.

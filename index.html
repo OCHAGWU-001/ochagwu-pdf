@@ -182,6 +182,119 @@
   #spell-menu button.sug:first-of-type{background:#e9f7ef}
   #spell-menu .sep{height:1px;background:var(--line);margin:7px 4px}
   #spell-menu .none{padding:4px 10px;color:var(--muted)}
+
+  /* ===== v1.3 professional office redesign (WPS-style layout, OCHAGWU branding) ===== */
+  :root{--red:#c0272d;--red2:#9e1b22;--ink:#262626;--muted:#595959;--bg:#e6e6e6;--card:#fff;--line:#d4d4d4;--radius:4px}
+  body{background:#e6e6e6;font-size:13px;color:#262626}
+  .wrap{max-width:none;margin:0;padding:0}
+  /* slim title bar */
+  header{background:#f5f5f5;color:#262626;padding:0;border-bottom:1px solid #d4d4d4;box-shadow:none}
+  body.christmas-season header{background:#f5f5f5}
+  header .wrap{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px}
+  .logo{gap:8px}.logo-badge{width:22px;height:22px;border-radius:3px;background:#c0272d;color:#fff;font-size:9px;box-shadow:none}
+  h1{font-size:13px;font-weight:600;letter-spacing:0}
+  h1 span{font-size:13px!important;font-weight:400;color:#595959}
+  .tagline{font-size:12px;color:#737373;margin:0}
+  .welcome,.badges{display:none}
+  .titlebar-right{margin-left:auto;font-size:12px;color:#595959;display:flex;gap:14px;white-space:nowrap}
+  .titlebar-right b{color:#c0272d;font-weight:600}
+  main{padding:0}
+  /* app switcher: one slim toolbar row, no chunky cards */
+  .ribbon{position:static;background:#fff;border:0;border-bottom:1px solid #d4d4d4;border-radius:0;box-shadow:none;padding:0 8px;margin:0;flex-wrap:nowrap;overflow-x:auto}
+  .ribbon .rgroup{flex-direction:row;align-items:center;padding:0;border-right:1px solid #e5e5e5}
+  .ribbon .rlabel{display:none}
+  .ribbon button{padding:7px 9px;border-radius:0;font-size:12.5px;font-weight:400;white-space:nowrap}
+  .ribbon button:hover{background:#f0f0f0}
+  .tools{display:none}
+  .panel{border:0;border-radius:0;box-shadow:none;padding:18px 22px;background:#fff}
+  .panel h2{font-size:16px;font-weight:600}
+  .panel p.hint{font-size:13px}
+  .btn{background:#c0272d;border-radius:3px;padding:7px 18px;font-size:13px;font-weight:600;box-shadow:none;margin-top:12px}
+  .btn.ghost{background:#fff;color:#262626;border:1px solid #bfbfbf}
+  .chip{border:1px solid #d4d4d4;border-radius:3px;padding:5px 12px;font-size:12.5px;font-weight:400}
+  .chip.sel{border-color:#c0272d;background:#fdf0f0;color:#9e1b22}
+  input[type=text],input[type=number],select{padding:6px 8px;border:1px solid #bfbfbf;border-radius:2px;font-size:13px}
+  .drop{border:1px dashed #bfbfbf;border-radius:3px;padding:22px;background:#fafafa}
+  .drop b{color:#c0272d}
+  ul.files li,.pack-item{border-radius:3px;padding:7px 10px}
+  label.f{font-size:12.5px;font-weight:600;margin:12px 0 4px}
+  /* dashboard: flat office start page */
+  #panel-home{background:#f5f5f5;min-height:70vh}
+  .dash{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:#e0e0e0;border:1px solid #e0e0e0}
+  .dashcard{border:0;border-radius:0;padding:14px 16px;box-shadow:none}
+  .dashcard:hover{transform:none;background:#fdf3f3;border-color:transparent;box-shadow:none}
+  .dashcard .ic{font-size:18px;margin-bottom:4px}
+  .dashcard b{font-size:13.5px;font-weight:600}
+  .dashcard span{font-size:12px}
+  .dash h3{font-size:12px;font-weight:600;letter-spacing:.4px;background:#f5f5f5;padding:10px 2px 4px;margin:0}
+  .pill{border-radius:2px;font-size:10px;font-weight:600;padding:1px 5px}
+  .trialbar{background:#fff;border:1px solid #e6c87a;border-left:3px solid #d9a400;border-radius:2px;padding:9px 12px;font-size:13px}
+  .premium{background:#fff;color:#262626;border-top:1px solid #d4d4d4;border-radius:0;margin:0;padding:18px 22px}
+  .premium h2{font-size:16px}.premium p,.premium ul{font-size:13px;opacity:1;color:#404040}
+  .price{font-size:18px;color:#c0272d}
+  footer{background:#f5f5f5;border-top:1px solid #d4d4d4;padding:8px;font-size:12px}
+  .adslot{border-radius:2px;margin:10px auto}
+  /* Writer chrome */
+  #panel-editor{padding:0;background:#e6e6e6}
+  #panel-editor>h2,#panel-editor>p.hint{display:none}
+  .writer-topbar{display:flex;align-items:center;gap:6px;background:#f5f5f5;border-bottom:1px solid #e0e0e0;padding:4px 10px;flex-wrap:wrap}
+  .writer-topbar .btn{margin:0;padding:5px 12px;font-size:12.5px}
+  .writer-topbar label.f{margin:0 2px 0 10px}
+  .writer-topbar #doc-title{width:220px}
+  .wtabs{background:#fff;border:0;border-bottom:1px solid #d4d4d4;border-radius:0;padding:0 10px;gap:0}
+  .wtabs button{padding:7px 13px;border-radius:0;font-size:13px;font-weight:400;color:#404040}
+  .wtabs button:hover{background:#f0f0f0}
+  .wtabs button.active{background:#fff;color:#c0272d;box-shadow:inset 0 -2px 0 #c0272d;border-top:0;padding-top:7px;font-weight:600}
+  .wribbon{background:#fff;border:0;border-bottom:1px solid #d4d4d4;border-radius:0;box-shadow:none;padding:4px 10px 2px;min-height:64px;align-content:flex-start}
+  .wribbon button,.wribbon select,.wribbon input[type=color]{padding:4px 7px;border-radius:2px;font-size:12.5px;font-weight:400}
+  .wribbon button:hover{background:#f0f0f0;color:#262626}
+  .wribbon select{border-color:#bfbfbf;padding:3px 4px}
+  .wribbon .sep{height:44px;background:#e0e0e0;margin:0 6px}
+  .rgrp{display:flex;flex-direction:column;align-items:center;padding:0 6px;border-right:1px solid #e5e5e5}
+  .rgrp:last-child{border-right:0}
+  .rgrp .rrow{display:flex;align-items:center;gap:1px;flex-wrap:wrap;justify-content:center;max-width:340px}
+  .rgrp .rglab{font-size:10.5px;color:#737373;margin-top:2px}
+  .doctabs{margin:0;background:#ececec;padding:5px 10px 0;gap:2px}
+  .doctab{background:#dcdcdc;border:1px solid #cfcfcf;border-bottom:0;border-radius:3px 3px 0 0;padding:5px 14px;font-size:12.5px;font-weight:400}
+  .doctab.active{background:#fff;box-shadow:none;font-weight:600}
+  .doctab .dot{background:#2b579a;width:7px;height:7px;border-radius:1px}
+  .writer-layout{gap:0;background:#e6e6e6;margin-top:0!important;align-items:stretch}
+  .outline{width:200px;border:0;border-right:1px solid #d4d4d4;border-radius:0;background:#fff;box-shadow:none;position:static;padding:12px}
+  .sheet-col{padding:14px 10px 20px;overflow:auto}
+  .ruler{border:1px solid #cfcfcf;border-bottom:0;border-radius:0;background-color:#f5f5f5;max-width:794px;margin:0 auto}
+  #doc-editor{box-shadow:0 1px 6px rgba(0,0,0,.28);border:1px solid #c8c8c8!important;border-top:0!important}
+  #doc-editor:focus{box-shadow:0 1px 8px rgba(0,0,0,.32)}
+  .right-rail{width:44px;flex:none;background:#f5f5f5;border-left:1px solid #d4d4d4;display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:4px}
+  .right-rail button{width:34px;height:34px;border:0;background:transparent;border-radius:2px;cursor:pointer;font-size:15px;color:#404040}
+  .right-rail button:hover{background:#e5e5e5}
+  .right-rail span{font-size:9px;color:#737373}
+  .statusbar{background:#f5f5f5;color:#404040;border-top:1px solid #d4d4d4;border-radius:0;padding:4px 12px;font-size:12px;gap:18px}
+  .statusbar b{color:#262626}
+  .zoomrow{margin:0 0 0 auto;font-size:12px;gap:7px}
+  .zoomrow input[type=range]{width:110px;flex:none}
+  #panel-editor .row{padding:10px 14px;background:#fff}
+  #panel-editor>h2[style],#panel-editor .hint{margin-left:14px}
+  /* sheets / slides flat */
+  .sheetwrap{border-radius:0}.slidecard{border-radius:2px;box-shadow:none}
+  .slide-outline,.formulabar .namebox{border-radius:2px}
+  table.sheet td input:focus{outline-color:#2b579a;background:#f2f6fc}
+  /* splash + spell menu professional */
+  #splash{background:#fff}
+  .splash-card{background:#fff;border:0;border-radius:0;box-shadow:none;padding:20px}
+  .splash-card img{width:min(210px,52vw);filter:none}
+  .splash-card h2{font-size:22px;font-weight:600;color:#262626}
+  .splash-card p{font-size:13px;color:#737373}
+  .splash-bar{height:3px;border-radius:0;background:#e5e5e5}
+  .splash-bar i{border-radius:0;background:#c0272d}
+  #spell-menu{border:1px solid #bfbfbf;border-radius:3px;box-shadow:0 4px 18px rgba(0,0,0,.22);padding:4px 0;min-width:230px;font-size:13px}
+  #spell-menu h4{font-size:11px;color:#737373;margin:6px 12px 4px}
+  #spell-menu button{padding:6px 14px;border-radius:0}
+  #spell-menu button:hover{background:#f0f0f0}
+  #spell-menu button.sug{font-weight:600;color:#262626}
+  #spell-menu button.sug:first-of-type{background:#f2f6fc}
+  .spell-err{text-decoration:underline wavy #c0272d 1px}
+  .spell-err:hover{background:#fdf0f0}
+  @media(max-width:700px){.tagline,.titlebar-right{display:none}.outline{display:none}.right-rail{display:none}.writer-topbar #doc-title{width:150px}}
 </style>
 </head>
 <body>
@@ -189,10 +302,10 @@
 
 <header><div class="wrap">
   <div class="logo"><div class="logo-badge">PDF</div>
-    <div><h1>OCHAGWU PDF <span style="font-size:19px">(Documents)</span></h1><p class="tagline">Documents editor — Word, Excel &amp; PowerPoint-style tools, PDF &amp; OCR. Fully offline, one app.</p></div>
+    <div><h1>OCHAGWU PDF <span style="font-size:19px">(Documents)</span></h1><p class="tagline">Writer · Sheets · Slides · PDF</p></div>
   </div>
   <p class="welcome">Welcome! Built for you by Isaac Ochagwu Ijachi. Your files never leave this device — no uploads, no accounts. Word typing and Word → PDF are FREE. Premium (7-day free trial, then $2.99 one-time) unlocks OCR, image/PDF conversions, Sheets and Slides, and removes the small free-version ad.</p>
-  <div class="badges"><span class="badge">100% offline</span><span class="badge">Exact-size compress</span><span class="badge">Word FREE</span><span class="badge">Word → PDF FREE</span><span class="badge">7-day Premium trial</span><span class="badge">Premium $2.99 one-time</span><span class="badge">No sign-up</span></div>
+  <div class="titlebar-right"><span>100% offline</span><span>Word <b>FREE</b></span><span>Premium $2.99 · 7-day trial</span></div><div class="badges"><span class="badge">100% offline</span><span class="badge">Exact-size compress</span><span class="badge">Word FREE</span><span class="badge">Word → PDF FREE</span><span class="badge">7-day Premium trial</span><span class="badge">Premium $2.99 one-time</span><span class="badge">No sign-up</span></div>
 </div></header>
 
 <main class="wrap">
@@ -318,31 +431,34 @@
   <section class="panel" id="panel-editor">
     <h2>Writer — Word typing <span class="pill free">FREE</span></h2>
     <p class="hint"><b>Free forever:</b> type a new document on the white page, open &amp; edit Word (DOCX) / text files, export Word (DOCX) or PDF. Opening a <b>PDF</b> to edit its words, and annotate/sign on a PDF page below, are ⭐ Premium (7-day free trial). Outline on the side jumps between your headings, like Word/WPS.</p>
-    <div class="row">
-      <button class="btn ghost" id="btn-new-doc">📄 New blank document</button>
-      <button class="btn ghost" id="btn-open-doc">📂 Open Word / TXT (FREE) · PDF ⭐</button>
+    <div class="writer-topbar">
+      <button class="btn ghost" id="btn-new-doc">New</button>
+      <button class="btn ghost" id="btn-open-doc">Open Word / TXT · PDF ⭐</button>
       <input type="file" id="open-doc-input" accept=".docx,.pdf,.txt,application/pdf" hidden>
+      <label class="f" for="doc-title">Title</label>
+      <input type="text" id="doc-title" placeholder="Untitled document">
     </div>
-    <label class="f">Document title</label>
-    <input type="text" id="doc-title" placeholder="Untitled document">
     <div class="wtabs" role="tablist" aria-label="Writer ribbon tabs">
       <button data-wtab="home" class="active">Home</button><button data-wtab="insert">Insert</button><button data-wtab="layout">Page Layout</button><button data-wtab="refs">References</button><button data-wtab="review">Review</button><button data-wtab="view">View</button><button data-wtab="tools">Tools</button><button data-wtab="premium">Premium ⭐</button>
     </div>
     <div class="wribbon active" data-wpanel="home">
+      <div class="rgrp"><div class="rrow"><button data-cmd="undo" title="Undo">↩</button><button data-cmd="redo" title="Redo">↪</button></div><span class="rglab">Editing</span></div>
+      <div class="rgrp"><div class="rrow">
       <select id="fmt-font" aria-label="Font"><option>Calibri</option><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option><option>Courier New</option></select>
       <select id="fmt-size" aria-label="Font size"><option>10</option><option>11</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>24</option><option>32</option></select>
-      <span class="sep"></span>
       <button data-cmd="bold" title="Bold"><b>B</b></button><button data-cmd="italic" title="Italic"><i>I</i></button><button data-cmd="underline" title="Underline"><u>U</u></button><button data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
       <button data-cmd="subscript" title="Subscript">x₂</button><button data-cmd="superscript" title="Superscript">x²</button>
-      <label>Colour <input type="color" id="fmt-color" value="#141a2e"></label><label>Highlight <input type="color" id="fmt-hilite" value="#fff3a3"></label>
+      <label title="Text colour">A <input type="color" id="fmt-color" value="#141a2e"></label><label title="Highlight">▭ <input type="color" id="fmt-hilite" value="#fff3a3"></label>
       <button id="fmt-case" title="Change case">Aa</button><button data-cmd="removeFormat" title="Clear formatting">Clear</button>
-      <span class="sep"></span>
-      <button data-cmd="justifyLeft">⬅</button><button data-cmd="justifyCenter">↔</button><button data-cmd="justifyRight">➡</button><button data-cmd="justifyFull">☰</button>
+      </div><span class="rglab">Font</span></div>
+      <div class="rgrp"><div class="rrow">
+      <button data-cmd="justifyLeft" title="Align left">⬅</button><button data-cmd="justifyCenter" title="Centre">↔</button><button data-cmd="justifyRight" title="Align right">➡</button><button data-cmd="justifyFull" title="Justify">☰</button>
       <button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button>
-      <button data-cmd="outdent">⇤</button><button data-cmd="indent">⇥</button>
-      <span class="sep"></span>
+      <button data-cmd="outdent" title="Decrease indent">⇤</button><button data-cmd="indent" title="Increase indent">⇥</button>
+      </div><span class="rglab">Paragraph</span></div>
+      <div class="rgrp"><div class="rrow">
       <button data-style="h1">Heading 1</button><button data-style="h2">Heading 2</button><button data-style="h3">Heading 3</button><button data-style="p">Normal</button><button data-style="blockquote">Quote</button>
-      <span class="sep"></span><button data-cmd="undo">↩ Undo</button><button data-cmd="redo">↪ Redo</button>
+      </div><span class="rglab">Styles</span></div>
     </div>
     <div class="wribbon" data-wpanel="insert">
       <button id="ins-table">▦ Table</button><button id="ins-image">🖼️ Picture</button><input type="file" id="ins-image-input" accept="image/*" hidden>
@@ -374,14 +490,19 @@
       <span style="font-size:13px;color:var(--muted)">7-day free trial, then $2.99 one-time · no ads</span>
     </div>
     <div class="doctabs"><div class="doctab active"><i class="dot"></i><span id="doc-tab-title">Untitled document</span></div><div class="doctab" title="Sheets and Slides open from the ribbon above"><span>＋ New</span></div></div>
-    <div class="statusbar"><span id="doc-autosave-status">Autosave on</span><span id="doc-page-status">A4 · Portrait</span><span id="doc-spell-status">✓ Spelling on · offline dictionary</span></div>
+    <div class="statusbar"><span>Page 1</span><span id="doc-count">0 words</span><span id="doc-autosave-status">Autosave on</span><span id="doc-page-status">A4 · Portrait</span><span id="doc-spell-status">✓ Spelling on · offline dictionary</span><span class="zoomrow"><span>−</span><input type="range" id="doc-zoom" min="70" max="140" value="100" aria-label="Page zoom"><span>+</span><span id="doc-zoom-val">100%</span></span></div>
     <div class="writer-layout" style="margin-top:12px">
       <aside class="outline" aria-label="Document outline"><h3>Outline</h3><div id="doc-outline"><p class="note" style="margin:0">Headings you add appear here — tap one to jump to it.</p></div></aside>
       <div class="sheet-col">
         <div class="ruler" id="doc-ruler" aria-hidden="true"></div>
         <div id="doc-editor" contenteditable="true" spellcheck="false" style="border:1.5px solid var(--line);border-top:0;padding:42px 52px;min-height:520px;line-height:1.65;font-size:16px;background:#fff" aria-label="Document editor — type here"></div>
-        <div class="zoomrow"><span>Zoom</span><input type="range" id="doc-zoom" min="70" max="140" value="100" aria-label="Page zoom"><span id="doc-zoom-val">100%</span><span id="doc-count">0 words</span></div>
       </div>
+      <aside class="right-rail" aria-label="Side tools">
+        <button title="Spelling &amp; grammar" onclick="document.getElementById('rev-spell').click()">✓</button><span>Spell</span>
+        <button title="Outline" onclick="document.getElementById('view-outline').click()">☰</button><span>Outline</span>
+        <button title="Zoom 100%" onclick="document.getElementById('view-zoom100').click()">⛶</button><span>Zoom</span>
+        <button title="Templates" onclick="document.querySelector('[data-wtab=tools]').click()">▤</button><span>Tools</span>
+      </aside>
     </div>
     <div class="row">
       <button class="btn" id="btn-export-pdf">Export PDF</button>

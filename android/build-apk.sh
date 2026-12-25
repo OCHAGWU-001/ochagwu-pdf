@@ -8,7 +8,7 @@ APP="$HOME/workspace/github-apps/ochagwu-pdf/android"
 OUT="$APP/builds"; mkdir -p "$OUT" "$APP/obj/classes" "$APP/gen" "$APP/assets"
 cd "$APP"
 ROOT="$(dirname "$APP")"
-cp "$ROOT/index.html" "$ROOT/pdf-core.js" "$ROOT/doc-core.js" "$ROOT/suite-core.js" "$ROOT/premium.js" "$ROOT/seasonal.js" "$ROOT/logo-splash.png" assets/
+cp "$ROOT/index.html" "$ROOT/spell-dict.js" "$ROOT/spell-core.js" "$ROOT/pdf-core.js" "$ROOT/doc-core.js" "$ROOT/suite-core.js" "$ROOT/premium.js" "$ROOT/seasonal.js" "$ROOT/logo-splash.png" assets/
 cp "$ROOT/lib/tesseract.min.js" "$ROOT/lib/worker.min.js" "$ROOT/lib/tesseract-core-simd.wasm.js" "$ROOT/lib/tesseract-core-simd.wasm" "$ROOT/lib/eng.traineddata.gz" assets/
 cp "$ROOT/lib/pdf-lib.min.js" "$ROOT/lib/pdf.min.js" "$ROOT/lib/pdf.worker.min.js" assets/
 "$BT/aapt2" compile --dir res -o obj/res.zip

@@ -146,6 +146,42 @@
   #doc-editor table{border-collapse:collapse;margin:10px 0}#doc-editor td,#doc-editor th{border:1px solid #b9c0d4;padding:7px 10px;min-width:70px}
   #doc-editor img{max-width:100%;height:auto;border-radius:6px}
   .statusbar{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+
+  /* v1.3 polish: soft, rounded, document-app feel */
+  body{background:linear-gradient(180deg,#eef1f8,#f7f8fc 320px)}
+  header{box-shadow:0 10px 30px rgba(20,26,46,.18)}
+  .panel{border-radius:18px;box-shadow:0 14px 38px rgba(20,26,46,.09)}
+  .tool,.dashcard{border-radius:16px;box-shadow:0 4px 16px rgba(20,26,46,.06);transition:transform .16s,box-shadow .16s,border-color .16s}
+  .tool:hover,.dashcard:hover{box-shadow:0 12px 28px rgba(20,26,46,.13)}
+  .ribbon{border-radius:14px;box-shadow:0 6px 20px rgba(20,26,46,.07);position:sticky;top:8px;z-index:20}
+  .wtabs{background:linear-gradient(180deg,#f2f4fa,#e9edf6);border-radius:14px 14px 0 0;padding:8px 10px 0}
+  .wtabs button{border-radius:10px 10px 0 0;transition:background .15s}
+  .wtabs button:hover{background:rgba(255,255,255,.75)}
+  .wtabs button.active{box-shadow:0 -4px 14px rgba(20,26,46,.10);border-top:3px solid var(--red);padding-top:5px}
+  .wribbon{border-radius:0 0 14px 14px;box-shadow:0 10px 24px rgba(20,26,46,.08);padding:10px}
+  .wribbon button{border-radius:9px}.wribbon button:hover{background:#eef2ff;color:#12204a}
+  .wribbon button:active{transform:translateY(1px)}
+  .doctabs{display:flex;gap:6px;align-items:flex-end;margin:14px 0 0;flex-wrap:wrap}
+  .doctab{display:flex;align-items:center;gap:8px;background:#e6eaf4;border:1px solid var(--line);border-bottom:0;border-radius:11px 11px 0 0;padding:8px 14px;font-size:13.5px;font-weight:650;color:var(--muted);max-width:260px}
+  .doctab.active{background:#fff;color:var(--ink);box-shadow:0 -5px 16px rgba(20,26,46,.08)}
+  .doctab .dot{width:8px;height:8px;border-radius:50%;background:#1b4fd8;flex:none}
+  .doctab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .statusbar{background:#12204a;color:#dbe4ff;border-radius:0 0 12px 12px;padding:7px 14px;margin-top:0;align-items:center}
+  .statusbar b{color:#fff}
+  #doc-editor{box-shadow:0 18px 44px rgba(20,26,46,.16);border-radius:2px!important;outline:none}
+  #doc-editor:focus{box-shadow:0 18px 44px rgba(27,79,216,.20)}
+  .outline{border-radius:14px;box-shadow:0 6px 18px rgba(20,26,46,.06)}
+  .splash-card{background:linear-gradient(160deg,#ffffff,#f2f6ff);border:1px solid #e3e9f7;border-radius:28px;padding:36px 44px;box-shadow:0 30px 70px rgba(18,32,74,.16)}
+  .spell-err{text-decoration:underline wavy #d81b3a 1.5px;text-underline-offset:3px;cursor:pointer;border-radius:3px}
+  .spell-err:hover{background:#ffe9ed}
+  #spell-menu{position:fixed;z-index:10000;background:#fff;border:1px solid #e3e6ef;border-radius:16px;box-shadow:0 22px 54px rgba(18,32,74,.24);padding:10px;min-width:240px;max-width:92vw;display:none;font-size:14.5px}
+  #spell-menu h4{margin:2px 8px 8px;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+  #spell-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:10px;font:inherit;cursor:pointer;color:var(--ink)}
+  #spell-menu button:hover{background:#eef2ff}
+  #spell-menu button.sug{font-weight:750;color:#12204a}
+  #spell-menu button.sug:first-of-type{background:#e9f7ef}
+  #spell-menu .sep{height:1px;background:var(--line);margin:7px 4px}
+  #spell-menu .none{padding:4px 10px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -323,7 +359,7 @@
       <button id="ref-toc">Contents</button><button id="ref-footnote">Footnote</button><button id="ref-citation">Citation</button><button id="ref-caption">Caption</button>
     </div>
     <div class="wribbon" data-wpanel="review">
-      <button id="rev-spell">✓ Spelling</button><button id="rev-count">Word count</button><button id="rev-comment">💬 Comment</button>
+      <button id="rev-spell">✓ Spelling &amp; grammar</button><button id="rev-count">Word count</button><button id="rev-comment">💬 Comment</button>
       <span class="sep"></span><input type="text" id="find-text" placeholder="Find" style="width:130px;padding:7px"><input type="text" id="replace-text" placeholder="Replace" style="width:130px;padding:7px"><button id="btn-find">Find</button><button id="btn-replace">Replace all</button>
     </div>
     <div class="wribbon" data-wpanel="view">
@@ -337,12 +373,13 @@
       <button data-premium-tool="OCR / image-to-Word">🔎 OCR ⭐</button><button data-premium-tool="Image to PDF">🖼️ Image→PDF ⭐</button><button data-premium-tool="Sheets (Excel)">▦ Sheets ⭐</button><button data-premium-tool="Slides (PowerPoint)">▭ Slides ⭐</button><button data-premium-tool="PDF conversions">🔄 PDF→Word/images ⭐</button><button data-premium-tool="Annotate and sign">✍️ Annotate/sign ⭐</button>
       <span style="font-size:13px;color:var(--muted)">7-day free trial, then $2.99 one-time · no ads</span>
     </div>
-    <div class="statusbar"><span id="doc-autosave-status">Autosave on</span><span id="doc-page-status">A4 · Portrait</span></div>
+    <div class="doctabs"><div class="doctab active"><i class="dot"></i><span id="doc-tab-title">Untitled document</span></div><div class="doctab" title="Sheets and Slides open from the ribbon above"><span>＋ New</span></div></div>
+    <div class="statusbar"><span id="doc-autosave-status">Autosave on</span><span id="doc-page-status">A4 · Portrait</span><span id="doc-spell-status">✓ Spelling on · offline dictionary</span></div>
     <div class="writer-layout" style="margin-top:12px">
       <aside class="outline" aria-label="Document outline"><h3>Outline</h3><div id="doc-outline"><p class="note" style="margin:0">Headings you add appear here — tap one to jump to it.</p></div></aside>
       <div class="sheet-col">
         <div class="ruler" id="doc-ruler" aria-hidden="true"></div>
-        <div id="doc-editor" contenteditable="true" spellcheck="true" style="border:1.5px solid var(--line);border-top:0;padding:42px 52px;min-height:520px;line-height:1.65;font-size:16px;background:#fff" aria-label="Document editor — type here"></div>
+        <div id="doc-editor" contenteditable="true" spellcheck="false" style="border:1.5px solid var(--line);border-top:0;padding:42px 52px;min-height:520px;line-height:1.65;font-size:16px;background:#fff" aria-label="Document editor — type here"></div>
         <div class="zoomrow"><span>Zoom</span><input type="range" id="doc-zoom" min="70" max="140" value="100" aria-label="Page zoom"><span id="doc-zoom-val">100%</span><span id="doc-count">0 words</span></div>
       </div>
     </div>
@@ -463,6 +500,7 @@
   </section>
 </main>
 
+<div id="spell-menu" role="menu" aria-label="Spelling suggestions"></div>
 <div class="adslot" id="ad-slot">Ad · small, non-intrusive — Premium removes ads</div>
 <footer>OCHAGWU PDF (Documents) v1.3 · Built by Isaac Ochagwu Ijachi<br>Works fully offline. Your documents stay on your device.</footer>
 
@@ -480,6 +518,8 @@
 <script src="premium.js"></script>
 <script src="tesseract.min.js"></script>
 <script src="seasonal.js"></script>
+<script src="spell-dict.js"></script>
+<script src="spell-core.js"></script>
 <script>
 (function(){
 'use strict';
@@ -869,7 +909,7 @@ $('ref-toc').addEventListener('click',function(){
 $('ref-footnote').addEventListener('click',function(){var t=prompt('Footnote text','');if(t)insertHTML('<sup>[1]</sup>');if(t)$('doc-editor').insertAdjacentHTML('beforeend','<p style="font-size:13px;color:#5b6378">[1] '+esc(t)+'</p>');});
 $('ref-citation').addEventListener('click',function(){var t=prompt('Citation (author, year, title)','');if(t)exec('insertText',' ('+t+')');});
 $('ref-caption').addEventListener('click',function(){var t=prompt('Caption','Figure 1: ');if(t)insertHTML('<p style="text-align:center;font-size:13px;color:#5b6378">'+esc(t)+'</p>');});
-$('rev-spell').addEventListener('click',function(){var ed=$('doc-editor');ed.spellcheck=!ed.spellcheck;show('res-editor','Spelling check '+(ed.spellcheck?'ON — misspellings are underlined as you type.':'OFF.'),'info');edFocus();});
+/* spell check wired below (offline dictionary) */
 $('rev-count').addEventListener('click',function(){
   var t=($('doc-editor').innerText||'').trim(),w=t?t.split(/\s+/).filter(Boolean).length:0;
   show('res-editor','📊 <b>'+w+' words</b> · '+t.length+' characters · '+Math.max(1,Math.ceil(w/450))+' page(s) approx.','info');
@@ -905,7 +945,7 @@ function queueAutosave(){
   if(!autosaveOn)return;
   clearTimeout(autosaveTimer);
   autosaveTimer=setTimeout(function(){
-    try{localStorage.setItem('ochagwu-pdf-autosave',JSON.stringify({title:$('doc-title').value,html:$('doc-editor').innerHTML,at:Date.now()}));
+    try{localStorage.setItem('ochagwu-pdf-autosave',JSON.stringify({title:$('doc-title').value,html:stripSpell($('doc-editor').innerHTML),at:Date.now()}));
       $('doc-autosave-status').textContent='Autosaved '+new Date().toLocaleTimeString();
     }catch(e){}
   },800);
@@ -921,6 +961,89 @@ $('tool-restore').addEventListener('click',function(){
   }catch(e){show('res-editor','No autosave could be read.','err');}
 });
 $('tool-clear').addEventListener('click',function(){if(confirm('Clear the whole document?')){setEditor([{text:''}],'');queueAutosave();}});
+
+/* ===== Offline spell check (SCOWL dictionary + Nigerian terms) ===== */
+var spellOn=true,spellTimer=null,spellTarget=null;
+try{SpellCore.load((window.OCHAGWU_DICT||'').split(' '));
+  SpellCore.setCustom(JSON.parse(localStorage.getItem('ochagwu-custom-dict')||'[]'));}catch(e){}
+function stripSpell(html){var d=document.createElement('div');d.innerHTML=html;
+  d.querySelectorAll('.spell-err').forEach(function(s){s.replaceWith(document.createTextNode(s.textContent));});
+  return d.innerHTML;}
+function caretOffset(ed){var sel=getSelection();if(!sel.rangeCount)return -1;
+  var r=sel.getRangeAt(0),pre=r.cloneRange();pre.selectNodeContents(ed);pre.setEnd(r.endContainer,r.endOffset);
+  return pre.toString().length;}
+function setCaret(ed,off){var walker=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT),n,left=off;
+  while((n=walker.nextNode())){if(left<=n.textContent.length){var r=document.createRange();
+    r.setStart(n,left);r.collapse(true);var s=getSelection();s.removeAllRanges();s.addRange(r);return;}
+    left-=n.textContent.length;}}
+function runSpell(){
+  var ed=$('doc-editor');if(!ed||!window.SpellCore)return;
+  var off=document.activeElement===ed?caretOffset(ed):-1,errors=0;
+  ed.querySelectorAll('.spell-err').forEach(function(s){s.replaceWith(document.createTextNode(s.textContent));});
+  ed.normalize();
+  if(spellOn){
+    var nodes=[],walker=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT),n;
+    while((n=walker.nextNode()))nodes.push(n);
+    nodes.forEach(function(node){
+      var text=node.textContent,re=/[A-Za-z][A-Za-z'’\-]*/g,m,parts=[],last=0,hit=false;
+      while((m=re.exec(text))){var w=m[0].replace(/['’\-]+$/,'');
+        if(w.length>1&&!SpellCore.known(w)){hit=true;errors++;
+          parts.push(document.createTextNode(text.slice(last,m.index)));
+          var sp=document.createElement('span');sp.className='spell-err';sp.textContent=w;
+          sp.title='Spelling — tap for suggestions';parts.push(sp);
+          last=m.index+w.length;}}
+      if(hit){parts.push(document.createTextNode(text.slice(last)));
+        var frag=document.createDocumentFragment();parts.forEach(function(p){frag.appendChild(p);});
+        node.replaceWith(frag);}
+    });
+  }
+  var gram=spellOn?SpellCore.grammarLite(ed.innerText||''):[];
+  var st=$('doc-spell-status');
+  if(st)st.innerHTML=spellOn?(errors?('🔴 <b>'+errors+'</b> spelling · tap underlined word'):'✓ No spelling errors')+(gram.length?(' · '+gram.length+' grammar hint(s)'):''):'Spelling off';
+  if(off>=0&&document.activeElement===ed)setCaret(ed,off);
+  return {errors:errors,grammar:gram};
+}
+function queueSpell(){clearTimeout(spellTimer);spellTimer=setTimeout(runSpell,900);}
+$('doc-editor').addEventListener('input',queueSpell);
+$('doc-title').addEventListener('input',function(){$('doc-tab-title').textContent=this.value||'Untitled document';});
+function hideSpellMenu(){$('spell-menu').style.display='none';spellTarget=null;}
+function openSpellMenu(span,x,y){
+  spellTarget=span;var word=span.textContent,sugs=SpellCore.suggest(word,6),menu=$('spell-menu');
+  var html='<h4>Spelling · '+esc(word)+'</h4>';
+  if(sugs.length)sugs.forEach(function(s,i){html+='<button class="sug" data-sug="'+esc(s)+'">'+(i===0?'✓ ':'')+esc(s)+'</button>';});
+  else html+='<div class="none">No close suggestion found</div>';
+  html+='<div class="sep"></div>';
+  if(sugs.length)html+='<button data-act="all">Correct all “'+esc(word)+'” → “'+esc(sugs[0])+'”</button>';
+  html+='<button data-act="ignore">Ignore once</button><button data-act="add">Add to dictionary</button>';
+  menu.innerHTML=html;menu.style.display='block';
+  menu.style.left=Math.min(x,innerWidth-270)+'px';menu.style.top=Math.min(y,innerHeight-360)+'px';
+  menu.querySelectorAll('[data-sug]').forEach(function(b){b.addEventListener('click',function(){
+    spellTarget.replaceWith(document.createTextNode(b.dataset.sug));hideSpellMenu();updateCount();queueAutosave();queueSpell();edFocus();});});
+  menu.querySelectorAll('[data-act]').forEach(function(b){b.addEventListener('click',function(){
+    var act=b.dataset.act;
+    if(act==='all'&&sugs.length){$('doc-editor').querySelectorAll('.spell-err').forEach(function(s){
+      if(s.textContent.toLowerCase()===word.toLowerCase())s.replaceWith(document.createTextNode(sugs[0]));});}
+    if(act==='ignore')SpellCore.ignore(word);
+    if(act==='add'){SpellCore.addCustom(word);try{var c=JSON.parse(localStorage.getItem('ochagwu-custom-dict')||'[]');
+      if(c.indexOf(word.toLowerCase())<0)c.push(word.toLowerCase());
+      localStorage.setItem('ochagwu-custom-dict',JSON.stringify(c));}catch(e){}}
+    hideSpellMenu();updateCount();queueAutosave();runSpell();edFocus();});});
+}
+$('doc-editor').addEventListener('click',function(e){
+  var sp=e.target.closest?e.target.closest('.spell-err'):null;
+  if(sp)openSpellMenu(sp,e.clientX,e.clientY+14);else hideSpellMenu();});
+$('doc-editor').addEventListener('contextmenu',function(e){
+  var sp=e.target.closest?e.target.closest('.spell-err'):null;
+  if(sp){e.preventDefault();openSpellMenu(sp,e.clientX,e.clientY+8);}});
+document.addEventListener('click',function(e){if(!$('spell-menu').contains(e.target)&&!(e.target.closest&&e.target.closest('.spell-err')))hideSpellMenu();});
+$('rev-spell').addEventListener('click',function(){
+  spellOn=!spellOn;var r=runSpell();
+  if(spellOn){var g=r.grammar.map(function(x){return '• '+esc(x.note)+': “'+esc(x.found)+'” → “'+esc(x.fix)+'”';}).join('<br>');
+    show('res-editor','✓ <b>Spelling &amp; grammar ON</b> — offline dictionary ('+SpellCore.size().toLocaleString()+' words, UK/US/Nigerian). '+(r.errors?r.errors+' misspelling(s) underlined in red — tap a word for ranked suggestions.':'No spelling errors found.')+(g?'<br>'+g:''),'info');}
+  else show('res-editor','Spelling check OFF.','info');
+  edFocus();});
+setTimeout(runSpell,600);
+
 document.querySelectorAll('[data-premium-tool]').forEach(function(b){b.addEventListener('click',function(){
   if(!PREMIUM){show('res-editor','⭐ <b>'+esc(b.dataset.premiumTool)+'</b> is Premium. '+trialPrompt(),'info');return;}
   var map={'OCR / image-to-Word':'ocr','Image to PDF':'images','Sheets (Excel)':'sheets','Slides (PowerPoint)':'slides','PDF conversions':'convert','Annotate and sign':'editor'};

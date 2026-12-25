@@ -12,6 +12,9 @@ t('version 1.3 + logo file',()=>{assert(h.includes('v1.3'));assert(fs.existsSync
 console.log(n+' writer v1.3 tests passed');
 // professional office redesign assertions
 t('professional redesign: slim titlebar, no big red header',()=>{assert(h.includes('titlebar-right'));assert(h.includes('header{background:#f5f5f5'));assert(h.lastIndexOf('header{background:#f5f5f5')>h.indexOf('header{background:linear-gradient'))});
-t('ribbon groups + right rail + status zoom',()=>{assert(h.includes('class="rgrp"'));assert(h.includes('>Font</span>'));assert(h.includes('>Paragraph</span>'));assert(h.includes('right-rail'));assert(h.includes('id="doc-zoom"'));assert(h.includes('Page 1'))});
+t('ribbon groups + right rail + status zoom',()=>{assert(h.includes('class="rgrp"'));assert(h.includes('>Font</span>'));assert(h.includes('>Paragraph</span>'));assert(h.includes('right-rail'));assert(h.includes('id="doc-zoom"'));assert(h.includes('Page: 1/1'))});
 t('grey canvas white page',()=>{assert(h.includes('.writer-layout{gap:0;background:#e6e6e6'));assert(h.includes('#doc-editor{box-shadow:0 1px 6px'))});
 console.log('redesign tests passed');
+
+t('WPS-reference chrome',()=>{['Document1','AutoSave','autosave-switch','Upgrade Premium','Share','Format','Painter','Calibri (Body)','Smart Format','AI Spell Check','AI Proofing','spell-switch','data-placeholder','linear-gradient(135deg,#f6f1e7'].forEach(x=>assert(h.includes(x),x));assert(!h.includes('WPS Office'));assert(!h.includes('WPS AI'))});
+console.log('WPS-reference tests passed');

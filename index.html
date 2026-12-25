@@ -295,6 +295,43 @@
   .spell-err{text-decoration:underline wavy #c0272d 1px}
   .spell-err:hover{background:#fdf0f0}
   @media(max-width:700px){.tagline,.titlebar-right{display:none}.outline{display:none}.right-rail{display:none}.writer-topbar #doc-title{width:150px}}
+
+  /* ===== v1.3 WPS-reference refinement (OCHAGWU branding) ===== */
+  #panel-editor{background:linear-gradient(135deg,#f6f1e7 0%,#eef3ee 55%,#e9f0e4 100%)}
+  .writer-topbar{background:#f8f4ea;border-bottom:0;padding:6px 10px 0;gap:8px}
+  .app-pill{display:flex;align-items:center;gap:7px;background:#efe9da;border-radius:8px;padding:7px 14px;font-weight:600;color:#c0272d}
+  .app-pill i{font-style:normal;font-weight:800}
+  .doc-tab{display:flex;align-items:center;gap:8px;background:#fff;border-radius:8px 8px 0 0;padding:7px 12px;box-shadow:0 -1px 4px rgba(0,0,0,.06);font-size:13px}
+  .doc-tab .wicon{background:#2b579a;color:#fff;font-weight:700;border-radius:3px;padding:1px 6px}
+  .doc-tab input{border:0!important;padding:2px!important;width:150px;font-size:13px;background:transparent}
+  .doc-tab .saved{color:#737373}.new-tab{font-size:20px;background:none;border:0;cursor:pointer;padding:2px 8px}
+  .upgrade{margin-left:auto;background:linear-gradient(90deg,#38b6e8,#7b4fe0);color:#fff;border:0;border-radius:8px;padding:8px 22px;font-weight:600;cursor:pointer}
+  .menubar{display:flex;align-items:center;gap:4px;background:#f8f4ea;padding:2px 12px 0;flex-wrap:wrap}
+  .menubar>button{background:none;border:0;padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer;border-radius:4px}
+  .menubar>button:hover{background:#eee7d6}
+  .switch{width:38px;height:21px;border-radius:99px;background:#2f7de1;position:relative;display:inline-block;vertical-align:middle;cursor:pointer;border:0}
+  .switch:after{content:"";position:absolute;right:3px;top:3px;width:15px;height:15px;background:#fff;border-radius:50%}
+  .switch.off{background:#bbb}.switch.off:after{right:auto;left:3px}
+  .share{background:#2f7de1;color:#fff!important;border-radius:7px!important;padding:7px 16px!important;font-weight:600}
+  .wtabs{background:#f8f4ea;border-bottom:0;padding:0 6px;display:inline-flex}
+  .wtabs button{font-size:14px;padding:8px 13px}
+  .wtabs button.active{color:#2f7de1;box-shadow:inset 0 -2px 0 #2f7de1;font-weight:600;background:transparent}
+  .wribbon{margin:4px 10px 10px;border-radius:12px;box-shadow:0 2px 10px rgba(60,50,20,.10);min-height:92px;padding:8px 12px;align-items:stretch}
+  .rgrp{justify-content:space-between}.rgrp .rglab{font-size:11px;color:#595959}
+  .bigbtn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px!important;padding:6px 9px!important}
+  .bigbtn span{font-size:20px;line-height:1}
+  .doctabs{display:none}
+  .writer-layout{background:transparent}
+  .outline{background:rgba(255,255,255,.75)}
+  .sheet-col{padding:22px 16px 30px}
+  .ruler{display:none}
+  #doc-editor{max-width:820px;margin:0 auto;border:0!important;box-shadow:0 2px 14px rgba(60,60,40,.18);min-height:640px;position:relative;font-family:Calibri,Arial,sans-serif}
+  #doc-editor:empty:before{content:attr(data-placeholder);color:#9a9a9a;pointer-events:none}
+  .right-rail{background:transparent;border-left:0;padding-top:26px;gap:16px}
+  .right-rail button{font-size:19px;color:#555}
+  .right-rail span{display:none}
+  .statusbar{background:#eef3ec;border-top:1px solid #d8dfd2;padding:5px 14px}
+  @media(max-width:900px){.upgrade{display:none}.doc-tab input{width:90px}}
 </style>
 </head>
 <body>
@@ -432,20 +469,28 @@
     <h2>Writer — Word typing <span class="pill free">FREE</span></h2>
     <p class="hint"><b>Free forever:</b> type a new document on the white page, open &amp; edit Word (DOCX) / text files, export Word (DOCX) or PDF. Opening a <b>PDF</b> to edit its words, and annotate/sign on a PDF page below, are ⭐ Premium (7-day free trial). Outline on the side jumps between your headings, like Word/WPS.</p>
     <div class="writer-topbar">
-      <button class="btn ghost" id="btn-new-doc">New</button>
-      <button class="btn ghost" id="btn-open-doc">Open Word / TXT · PDF ⭐</button>
-      <input type="file" id="open-doc-input" accept=".docx,.pdf,.txt,application/pdf" hidden>
-      <label class="f" for="doc-title">Title</label>
-      <input type="text" id="doc-title" placeholder="Untitled document">
+      <span class="app-pill"><i>◉</i> OCHAGWU PDF</span>
+      <span class="doc-tab"><span class="wicon">W</span><input type="text" id="doc-title" value="Document1" aria-label="Document title"><span class="saved">Saved ☁</span><span aria-hidden="true">×</span></span>
+      <button class="new-tab" id="btn-new-doc" title="New document">＋</button>
+      <button class="upgrade" data-premium-tool="Premium upgrade">Upgrade Premium</button>
     </div>
-    <div class="wtabs" role="tablist" aria-label="Writer ribbon tabs">
-      <button data-wtab="home" class="active">Home</button><button data-wtab="insert">Insert</button><button data-wtab="layout">Page Layout</button><button data-wtab="refs">References</button><button data-wtab="review">Review</button><button data-wtab="view">View</button><button data-wtab="tools">Tools</button><button data-wtab="premium">Premium ⭐</button>
+    <div class="menubar">
+      <button id="btn-open-doc" title="Open Word / TXT · PDF Premium">☰ File</button>
+      <input type="file" id="open-doc-input" accept=".docx,.pdf,.txt,application/pdf" hidden>
+      <span>AutoSave <button class="switch" id="autosave-switch" aria-label="Toggle AutoSave"></button></span>
+      <button id="menu-save" title="Save as Word">💾</button><button id="menu-print" title="Print">🖨</button><button id="menu-find" title="Find">🔍</button>
+      <button data-cmd="undo" title="Undo">↩</button><button data-cmd="redo" title="Redo">↪</button>
+      <div class="wtabs" role="tablist" aria-label="Writer ribbon tabs">
+      <button data-wtab="home" class="active">Home</button><button data-wtab="insert">Insert</button><button data-wtab="layout">Page Layout</button><button data-wtab="refs">References</button><button data-wtab="review">Review</button><button data-wtab="view">View</button><button data-wtab="tools">Tools</button><button data-wtab="premium">Premium</button>
+      </div>
+      <span style="margin-left:auto"></span><button title="Search" id="menu-search">⌕</button>
+      <button class="share" id="menu-share">↗ Share</button>
     </div>
     <div class="wribbon active" data-wpanel="home">
-      <div class="rgrp"><div class="rrow"><button data-cmd="undo" title="Undo">↩</button><button data-cmd="redo" title="Redo">↪</button></div><span class="rglab">Editing</span></div>
+      <div class="rgrp"><div class="rrow"><button class="bigbtn" id="fmt-painter"><span>🖌</span>Format<br>Painter</button><button class="bigbtn" data-cmd="paste"><span>📋</span>Paste ▾</button><button data-cmd="cut" title="Cut">✂</button><button data-cmd="copy" title="Copy">⧉</button></div><span class="rglab">Clipboard</span></div>
       <div class="rgrp"><div class="rrow">
-      <select id="fmt-font" aria-label="Font"><option>Calibri</option><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option><option>Courier New</option></select>
-      <select id="fmt-size" aria-label="Font size"><option>10</option><option>11</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>24</option><option>32</option></select>
+      <select id="fmt-font" aria-label="Font"><option>Calibri (Body)</option><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option><option>Courier New</option></select>
+      <select id="fmt-size" aria-label="Font size"><option selected>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>24</option><option>32</option></select>
       <button data-cmd="bold" title="Bold"><b>B</b></button><button data-cmd="italic" title="Italic"><i>I</i></button><button data-cmd="underline" title="Underline"><u>U</u></button><button data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
       <button data-cmd="subscript" title="Subscript">x₂</button><button data-cmd="superscript" title="Superscript">x²</button>
       <label title="Text colour">A <input type="color" id="fmt-color" value="#141a2e"></label><label title="Highlight">▭ <input type="color" id="fmt-hilite" value="#fff3a3"></label>
@@ -454,11 +499,13 @@
       <div class="rgrp"><div class="rrow">
       <button data-cmd="justifyLeft" title="Align left">⬅</button><button data-cmd="justifyCenter" title="Centre">↔</button><button data-cmd="justifyRight" title="Align right">➡</button><button data-cmd="justifyFull" title="Justify">☰</button>
       <button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button>
-      <button data-cmd="outdent" title="Decrease indent">⇤</button><button data-cmd="indent" title="Increase indent">⇥</button>
+      <button data-cmd="outdent" title="Decrease indent">⇤</button><button data-cmd="indent" title="Increase indent">⇥</button><button id="para-spacing" title="Line spacing">↕</button><button id="para-border" title="Borders">▦</button>
       </div><span class="rglab">Paragraph</span></div>
       <div class="rgrp"><div class="rrow">
-      <button data-style="h1">Heading 1</button><button data-style="h2">Heading 2</button><button data-style="h3">Heading 3</button><button data-style="p">Normal</button><button data-style="blockquote">Quote</button>
+      <button class="bigbtn" data-style="h1"><span>Aa</span>Styles ▾</button><button data-style="h2">Heading 2</button><button data-style="h3">Heading 3</button><button data-style="p">Normal</button><button data-style="blockquote">Quote</button>
       </div><span class="rglab">Styles</span></div>
+      <div class="rgrp"><div class="rrow"><button class="bigbtn" id="home-find"><span>⌕</span>Find and<br>Replace ▾</button><button id="home-spell" title="Spelling">ABC✓</button><button id="home-translate" title="Translate (offline note)">文A</button></div><span class="rglab">Editing</span></div>
+      <div class="rgrp"><div class="rrow"><button class="bigbtn" id="smart-format"><span>✦</span>OCHAGWU<br>Smart Format ▾</button></div><span class="rglab">Smart</span></div>
     </div>
     <div class="wribbon" data-wpanel="insert">
       <button id="ins-table">▦ Table</button><button id="ins-image">🖼️ Picture</button><input type="file" id="ins-image-input" accept="image/*" hidden>
@@ -490,20 +537,20 @@
       <span style="font-size:13px;color:var(--muted)">7-day free trial, then $2.99 one-time · no ads</span>
     </div>
     <div class="doctabs"><div class="doctab active"><i class="dot"></i><span id="doc-tab-title">Untitled document</span></div><div class="doctab" title="Sheets and Slides open from the ribbon above"><span>＋ New</span></div></div>
-    <div class="statusbar"><span>Page 1</span><span id="doc-count">0 words</span><span id="doc-autosave-status">Autosave on</span><span id="doc-page-status">A4 · Portrait</span><span id="doc-spell-status">✓ Spelling on · offline dictionary</span><span class="zoomrow"><span>−</span><input type="range" id="doc-zoom" min="70" max="140" value="100" aria-label="Page zoom"><span>+</span><span id="doc-zoom-val">100%</span></span></div>
     <div class="writer-layout" style="margin-top:12px">
       <aside class="outline" aria-label="Document outline"><h3>Outline</h3><div id="doc-outline"><p class="note" style="margin:0">Headings you add appear here — tap one to jump to it.</p></div></aside>
       <div class="sheet-col">
         <div class="ruler" id="doc-ruler" aria-hidden="true"></div>
-        <div id="doc-editor" contenteditable="true" spellcheck="false" style="border:1.5px solid var(--line);border-top:0;padding:42px 52px;min-height:520px;line-height:1.65;font-size:16px;background:#fff" aria-label="Document editor — type here"></div>
+        <div id="doc-editor" contenteditable="true" spellcheck="false" style="border:1.5px solid var(--line);border-top:0;padding:42px 52px;min-height:520px;line-height:1.65;font-size:16px;background:#fff" aria-label="Document editor — type here" data-placeholder="Start typing, or use ✦ Smart Create…"></div>
       </div>
       <aside class="right-rail" aria-label="Side tools">
         <button title="Spelling &amp; grammar" onclick="document.getElementById('rev-spell').click()">✓</button><span>Spell</span>
         <button title="Outline" onclick="document.getElementById('view-outline').click()">☰</button><span>Outline</span>
         <button title="Zoom 100%" onclick="document.getElementById('view-zoom100').click()">⛶</button><span>Zoom</span>
-        <button title="Templates" onclick="document.querySelector('[data-wtab=tools]').click()">▤</button><span>Tools</span>
+        <button title="Templates" onclick="document.querySelector('[data-wtab=tools]').click()">▤</button><span>Tools</span><button title="Proofing" onclick="document.getElementById('rev-spell').click()">✎</button><button title="Favourites">☆</button><button title="More">•••</button>
       </aside>
     </div>
+    <div class="statusbar"><span>Page: 1/1</span><span id="doc-count">Words: 0</span><span><button class="switch" id="spell-switch" aria-label="Toggle AI Spell Check"></button> AI Spell Check</span><span id="doc-spell-status">✓ No spelling errors</span><span>AI Proofing</span><span id="doc-autosave-status">Autosaved</span><span id="doc-page-status">A4 · Portrait</span><span style="margin-left:auto">👁 ▤ ▶ 🌐 ✎ ⛶</span><span class="zoomrow"><span id="doc-zoom-val">100%</span><span>−</span><input type="range" id="doc-zoom" min="70" max="140" value="100" aria-label="Page zoom"><span>+</span></span></div>
     <div class="row">
       <button class="btn" id="btn-export-pdf">Export PDF</button>
       <button class="btn" id="btn-export-docx">Export Word (DOCX)</button>
@@ -946,7 +993,7 @@ function setEditor(paras,title){
 function updateCount(){
   var txt=($('doc-editor').innerText||$('doc-editor').textContent||'').trim();
   var words=txt.split(/\s+/).filter(Boolean).length;
-  $('doc-count').textContent=(txt?words:0)+' words';
+  $('doc-count').textContent='Words: '+(txt?words:0);
   updateOutline();
 }
 function updateOutline(){
@@ -1082,6 +1129,22 @@ $('tool-restore').addEventListener('click',function(){
   }catch(e){show('res-editor','No autosave could be read.','err');}
 });
 $('tool-clear').addEventListener('click',function(){if(confirm('Clear the whole document?')){setEditor([{text:''}],'');queueAutosave();}});
+
+
+/* WPS-reference chrome actions */
+$('autosave-switch').addEventListener('click',function(){$('tool-autosave').click();this.classList.toggle('off',!autosaveOn);});
+$('menu-save').addEventListener('click',function(){$('btn-export-docx').click();});
+$('menu-print').addEventListener('click',function(){window.print();});
+function goFind(){document.querySelector('[data-wtab=review]').click();setTimeout(function(){$('find-text').focus();},50);}
+$('menu-find').addEventListener('click',goFind);$('menu-search').addEventListener('click',goFind);$('home-find').addEventListener('click',goFind);
+$('menu-share').addEventListener('click',function(){show('res-editor','Share: export Word or PDF below, then send the file from your device. Nothing is uploaded.','info');});
+$('home-spell').addEventListener('click',function(){$('rev-spell').click();});
+$('home-translate').addEventListener('click',function(){show('res-editor','Translate works offline for spelling suggestions; full translation needs Premium tools. Select text and use Review → Spelling &amp; grammar.','info');});
+$('smart-format').addEventListener('click',function(){var ed=$('doc-editor');ed.querySelectorAll('p').forEach(function(p){p.style.margin='0 0 10px';});runSpell();show('res-editor','✦ Smart Format applied: tidy paragraph spacing + spelling proof.','info');queueAutosave();});
+$('fmt-painter').addEventListener('click',function(){show('res-editor','Format Painter: select formatted text, copy (Ctrl+C), select target text, then Paste.','info');});
+$('para-spacing').addEventListener('click',function(){var ed=$('doc-editor');ed.style.lineHeight=ed.style.lineHeight==='2'?'1.5':'2';});
+$('para-border').addEventListener('click',function(){exec('insertHTML','<p style="border:1px solid #999;padding:8px">Bordered paragraph</p>');});
+$('spell-switch').addEventListener('click',function(){spellOn=!spellOn;this.classList.toggle('off',!spellOn);runSpell();});
 
 /* ===== Offline spell check (SCOWL dictionary + Nigerian terms) ===== */
 var spellOn=true,spellTimer=null,spellTarget=null;

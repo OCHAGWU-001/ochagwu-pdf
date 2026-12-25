@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OCHAGWU PDF</title>
+<title>OCHAGWU PDF (Documents)</title>
 <style>
   :root{--red:#c8102e;--red2:#8f0a20;--ink:#141a2e;--muted:#5b6378;--bg:#f4f5f9;--card:#fff;--line:#e3e6ef;--ok:#0a7d42;--warn:#9a6200;--radius:16px}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -70,24 +70,58 @@
   .price{font-size:26px;font-weight:900}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 34px;line-height:1.7}
   @media(max-width:560px){h1{font-size:25px}.panel{padding:17px}.btn{width:100%;text-align:center}}
+
+  .ribbon{display:flex;gap:2px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin-bottom:14px}
+  .ribbon .rgroup{display:flex;flex-direction:column;align-items:center;padding:2px 8px;border-right:1px solid var(--line)}
+  .ribbon .rgroup:last-child{border-right:0}
+  .ribbon .rbtns{display:flex;gap:2px}
+  .ribbon button{border:0;background:transparent;padding:7px 10px;border-radius:8px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .ribbon button:hover{background:#f0f2f8}.ribbon button.active{background:#fdecec;color:var(--red2)}
+  .ribbon .rlabel{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
+  .lockwrap{position:relative}
+  .lockoverlay{position:absolute;inset:0;background:rgba(244,245,249,.72);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;z-index:5;border-radius:var(--radius)}
+  .lockcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;max-width:420px;text-align:center;box-shadow:0 12px 32px rgba(20,26,46,.16);margin:16px}
+  .lockcard h3{margin:0 0 8px;font-size:18px}.lockcard p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.55}
+  table.sheet{border-collapse:collapse;background:#fff;font-size:14px}
+  table.sheet th,table.sheet td{border:1px solid var(--line);min-width:92px;height:30px;padding:0}
+  table.sheet th{background:#f0f2f8;color:var(--muted);font-size:12px;text-align:center;min-width:34px}
+  table.sheet td input{width:100%;height:100%;border:0;padding:6px 8px;font:inherit;background:transparent}
+  table.sheet td input:focus{outline:2px solid var(--red);outline-offset:-2px;background:#fff8f8}
+  .sheetwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:460px}
+  .slidecard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 3px 12px rgba(20,26,46,.05)}
+  .slidecard input,.slidecard textarea{width:100%;border:0;font:inherit;padding:6px 4px;background:transparent}
+  .slidecard input{font-size:21px;font-weight:800}
+  .slidecard textarea{font-size:15px;line-height:1.6;resize:vertical}
+  .adslot{margin:18px auto 0;max-width:728px;min-height:60px;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;background:#fff}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="logo"><div class="logo-badge">PDF</div>
-    <div><h1>OCHAGWU PDF</h1><p class="tagline">Compress, merge, split &amp; build application packs — fully offline.</p></div>
+    <div><h1>OCHAGWU PDF <span style="font-size:19px">(Documents)</span></h1><p class="tagline">Type, edit, convert, OCR, compress &amp; sign documents — fully offline, one app.</p></div>
   </div>
-  <p class="welcome">Welcome! Built for you by Isaac Ochagwu Ijachi. Your files never leave this device — no uploads, no accounts, no ads.</p>
-  <div class="badges"><span class="badge">100% offline</span><span class="badge">Exact-size compress</span><span class="badge">Free</span><span class="badge">No sign-up</span></div>
+  <p class="welcome">Welcome! Built for you by Isaac Ochagwu Ijachi. Your files never leave this device — no uploads, no accounts. Free version shows one small ad; Premium removes it.</p>
+  <div class="badges"><span class="badge">100% offline</span><span class="badge">Exact-size compress</span><span class="badge">Editor + OCR</span><span class="badge">PDF ↔ Word</span><span class="badge">Free + Premium $2.99</span><span class="badge">No sign-up</span></div>
 </div></header>
 
 <main class="wrap">
+  <div class="ribbon" role="toolbar" aria-label="Document ribbon">
+    <div class="rgroup"><div class="rbtns"><button data-goto="editor">✍️ Writer</button><button data-goto="sheets">▦ Sheets ⭐</button><button data-goto="slides">▭ Slides ⭐</button></div><span class="rlabel">Create</span></div>
+    <div class="rgroup"><div class="rbtns"><button data-goto="compress">🗜️ Compress</button><button data-goto="merge">🧩 Merge</button><button data-goto="split">✂️ Split</button></div><span class="rlabel">PDF tools</span></div>
+    <div class="rgroup"><div class="rbtns"><button data-goto="convert">🔄 Convert ⭐</button><button data-goto="ocr">🔎 OCR ⭐</button><button data-goto="images">🖼️ Images</button></div><span class="rlabel">Convert</span></div>
+    <div class="rgroup"><div class="rbtns"><button data-goto="pack">🎒 Pack</button><button data-goto="info">ℹ️ Info</button></div><span class="rlabel">More</span></div>
+  </div>
   <nav class="tools" id="tools">
     <button class="tool active" data-panel="compress"><span class="ic">🗜️</span><b>Compress</b><span>Exact size target</span></button>
     <button class="tool" data-panel="merge"><span class="ic">🧩</span><b>Merge</b><span>Combine PDFs</span></button>
     <button class="tool" data-panel="split"><span class="ic">✂️</span><b>Split / Extract</b><span>Pick pages</span></button>
     <button class="tool" data-panel="images"><span class="ic">🖼️</span><b>Images to PDF</b><span>JPG / PNG</span></button>
     <button class="tool" data-panel="pack"><span class="ic">🎒</span><b>Application Pack</b><span>Checklist + cover</span></button>
+    <button class="tool" data-panel="editor"><span class="ic">✍️</span><b>Editor ⭐</b><span>Type &amp; edit docs</span></button>
+    <button class="tool" data-panel="convert"><span class="ic">🔄</span><b>Convert ⭐</b><span>PDF ↔ Word/Image</span></button>
+    <button class="tool" data-panel="ocr"><span class="ic">🔎</span><b>OCR Scan ⭐</b><span>Scan → Word/PDF</span></button>
+    <button class="tool" data-panel="sheets"><span class="ic">▦</span><b>Sheets ⭐</b><span>Excel-style grid</span></button>
+    <button class="tool" data-panel="slides"><span class="ic">▭</span><b>Slides ⭐</b><span>Presentations</span></button>
     <button class="tool" data-panel="info"><span class="ic">ℹ️</span><b>PDF Info</b><span>Pages &amp; details</span></button>
   </nav>
 
@@ -167,6 +201,113 @@
     <div class="result" id="res-pack"></div>
   </section>
 
+
+  <section class="panel" id="panel-editor">
+    <h2>Document Editor ⭐ Premium</h2>
+    <p class="hint">Type a new document from blank, or open a DOCX / PDF / text file and edit it here. Export as PDF or Word (DOCX). For PDFs you can also add typed text, highlights and a signature line on top of a page, and fill form fields where the PDF has them. Honest limit: adding text places it on top — it does not rewrite the PDF's original embedded text; use Convert → PDF to Word to edit the words themselves.</p>
+    <div class="row">
+      <button class="btn ghost" id="btn-new-doc">📄 New blank document</button>
+      <button class="btn ghost" id="btn-open-doc">📂 Open DOCX / PDF / TXT</button>
+      <input type="file" id="open-doc-input" accept=".docx,.pdf,.txt,application/pdf" hidden>
+    </div>
+    <label class="f">Document title</label>
+    <input type="text" id="doc-title" placeholder="Untitled document">
+    <div class="row" style="margin-top:12px">
+      <button class="chip" id="fmt-bold"><b>B</b></button>
+      <button class="chip" id="fmt-italic"><i>I</i></button>
+      <button class="chip" id="fmt-h1">Heading</button>
+      <button class="chip" id="fmt-center">Center</button>
+    </div>
+    <div id="doc-editor" contenteditable="true" style="margin-top:12px;border:1.5px solid var(--line);border-radius:12px;padding:18px;min-height:300px;line-height:1.65;font-size:16px;background:#fff" aria-label="Document editor"></div>
+    <p class="note" id="doc-count">0 words</p>
+    <div class="row">
+      <button class="btn" id="btn-export-pdf">Export PDF</button>
+      <button class="btn" id="btn-export-docx">Export Word (DOCX)</button>
+      <button class="btn ghost" id="btn-save-txt">Save text</button>
+    </div>
+    <div class="result" id="res-editor"></div>
+    <h2 style="margin-top:26px">Add text / highlight / sign on a PDF page</h2>
+    <p class="hint">Open a PDF above, then type what to add. It is placed at the position you choose (points from top-left; A4 is about 595 × 842).</p>
+    <label class="f">Text to add (name, date, signature, note…)</label>
+    <input type="text" id="anno-text" placeholder="e.g. Signed: Isaac Ochagwu Ijachi — 25 Dec 2026">
+    <div class="row">
+      <div><label class="f">Page</label><input type="number" id="anno-page" value="1" min="1"></div>
+      <div><label class="f">X (from left)</label><input type="number" id="anno-x" value="56"></div>
+      <div><label class="f">Y (from top)</label><input type="number" id="anno-y" value="760"></div>
+      <div><label class="f">Size</label><input type="number" id="anno-size" value="12"></div>
+    </div>
+    <label class="f"><input type="checkbox" id="anno-highlight"> Also highlight behind the text</label>
+    <button class="btn" id="btn-annotate">Add to PDF &amp; save</button>
+    <div class="result" id="res-annotate"></div>
+  </section>
+
+  <section class="panel" id="panel-convert">
+    <h2>Convert ⭐ Premium</h2>
+    <p class="hint">PDF → Word (editable DOCX), Word → PDF, PDF → images (one JPG per page), images → PDF is free in its own tab. Honest limits: PDF→Word rebuilds paragraphs from the text layer — complex layouts/tables may shift; scanned PDFs with no text layer need OCR Scan first.</p>
+    <div class="drop" data-drop="convert">🔄 Drop a PDF or DOCX here or <b>tap to choose</b><input type="file" accept=".pdf,.docx,application/pdf" hidden></div>
+    <ul class="files" id="files-convert"></ul>
+    <div class="row">
+      <button class="btn" id="btn-pdf-docx">PDF → Word</button>
+      <button class="btn" id="btn-docx-pdf">Word → PDF</button>
+      <button class="btn ghost" id="btn-pdf-images">PDF → Images</button>
+    </div>
+    <div class="result" id="res-convert"></div>
+  </section>
+
+  <section class="panel" id="panel-ocr">
+    <h2>OCR Scan ⭐ Premium</h2>
+    <p class="hint">Turn a photo/scan of written or printed pages into editable text, Word or PDF — recognised on this device with the offline Tesseract engine, nothing uploaded. Best with straight, well-lit, high-contrast pages; handwriting accuracy varies, always proof-read.</p>
+    <div class="drop" data-drop="ocr">🔎 Drop scan images (JPG/PNG) here or <b>tap to choose</b><input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple hidden></div>
+    <ul class="files" id="files-ocr"></ul>
+    <button class="btn" id="btn-ocr">Run OCR</button>
+    <label class="f">Recognised text (edit before exporting)</label>
+    <textarea id="ocr-text" rows="10" style="width:100%;padding:12px;border:1.5px solid var(--line);border-radius:11px;font:inherit" placeholder="OCR result appears here…"></textarea>
+    <div class="row">
+      <button class="btn" id="btn-ocr-docx">Export Word</button>
+      <button class="btn" id="btn-ocr-pdf">Export PDF</button>
+      <button class="btn ghost" id="btn-ocr-editor">Open in Editor</button>
+    </div>
+    <div class="result" id="res-ocr"></div>
+  </section>
+
+
+  <section class="panel" id="panel-sheets">
+    <h2>Sheets ⭐ Premium</h2>
+    <p class="hint">Excel-style spreadsheet: type values or formulas (<b>=SUM(A1:A3)</b>, =AVERAGE, =A1+B2*3). Import/export XLSX and CSV. Premium only.</p>
+    <div class="row">
+      <button class="btn ghost" id="btn-sheet-new">New sheet</button>
+      <button class="btn ghost" id="btn-sheet-open">Open XLSX / CSV</button>
+      <input type="file" id="sheet-input" accept=".xlsx,.csv" hidden>
+    </div>
+    <label class="f">Sheet name</label>
+    <input type="text" id="sheet-name" value="Sheet1">
+    <div class="sheetwrap" style="margin-top:12px"><table class="sheet" id="sheet-table"></table></div>
+    <p class="note">Tip: formulas recalculate as you type. Export keeps formulas in XLSX.</p>
+    <div class="row">
+      <button class="btn" id="btn-sheet-xlsx">Export XLSX</button>
+      <button class="btn ghost" id="btn-sheet-csv">Export CSV</button>
+    </div>
+    <div class="result" id="res-sheets"></div>
+  </section>
+
+  <section class="panel" id="panel-slides">
+    <h2>Slides ⭐ Premium</h2>
+    <p class="hint">PowerPoint-style presentations: title + bullet lines per slide. Export PPTX or PDF. Premium only.</p>
+    <label class="f">Presentation title</label>
+    <input type="text" id="deck-title" placeholder="My presentation">
+    <div id="slides-box" style="margin-top:14px"></div>
+    <div class="row">
+      <button class="btn ghost" id="btn-slide-add">＋ Add slide</button>
+      <button class="btn ghost" id="btn-deck-open">Open PPTX</button>
+      <input type="file" id="deck-input" accept=".pptx" hidden>
+    </div>
+    <div class="row">
+      <button class="btn" id="btn-deck-pptx">Export PPTX</button>
+      <button class="btn" id="btn-deck-pdf">Export PDF</button>
+    </div>
+    <div class="result" id="res-slides"></div>
+  </section>
+
   <section class="panel" id="panel-info">
     <h2>PDF Info</h2>
     <p class="hint">Pages, file size, page dimensions and document details — read locally, nothing uploaded.</p>
@@ -176,31 +317,37 @@
   </section>
 
   <section class="premium">
-    <h2>⭐ OCHAGWU PDF Premium</h2>
-    <p><span class="price">$1.99</span> one-off — pay once, keep forever. No subscription, ever.</p>
+    <h2>⭐ OCHAGWU PDF (Documents) Premium</h2>
+    <p><span class="price">$2.99</span> one-off — pay once, keep forever. No subscription, ever. Big office suites charge far more, every year, for these same tools.</p>
     <ul>
-      <li>Batch compress &amp; merge whole folders</li>
-      <li>Saved application-pack templates</li>
-      <li>Page rotate, reorder &amp; watermark</li>
-      <li>Priority feature requests</li>
+      <li>✍️ Full document editor — type, edit, sign, fill forms</li>
+      <li>🔎 OCR scans → editable Word / PDF</li>
+      <li>🔄 PDF ↔ Word, PDF → images, batch convert</li>
+      <li>Batch compress &amp; merge, saved pack templates</li>
     </ul>
-    <p>Premium is a concept in this version — everything above the line is free, with no ads. The purchase button arrives with the store release; nothing to pay today.</p>
-    <button class="btn ghost" id="btn-premium">Premium coming soon</button>
+    <p>Free forever: compress, merge, split, images→PDF, application packs, PDF info. Premium unlocks the editor, OCR and conversions. The $2.99 one-time purchase arrives with the store update — no charge until it is live, and tapping Premium always explains this, never a dead end.</p>
+    <button class="btn ghost" id="btn-premium">Premium $2.99 one-time — coming with store update</button>
     <div class="result" id="res-premium"></div>
   </section>
 </main>
 
-<footer>OCHAGWU PDF v1.0 · Built by Isaac Ochagwu Ijachi<br>Works fully offline. Your documents stay on your device.</footer>
+<div class="adslot" id="ad-slot">Ad · small, non-intrusive — Premium removes ads</div>
+<footer>OCHAGWU PDF (Documents) v1.1 · Built by Isaac Ochagwu Ijachi<br>Works fully offline. Your documents stay on your device.</footer>
 
 <script src="pdf-lib.min.js"></script>
 <script src="pdf.min.js"></script>
 <script src="pdf-core.js"></script>
+<script src="doc-core.js"></script>
+<script src="suite-core.js"></script>
+<script>window.OCHAGWU_PREMIUM_CONFIG={storeId:"9NX6CXC9NW0G",priceUsd:2.99,productId:"premium",adsJumboAppId:"puqf3vyl35qx",mgUnits:{banner:"",interstitial:"",rewarded:""},premiumPerks:"unlock Editor, Sheets, Slides, OCR, PDF/Word conversions and remove ads.",freeFeatures:["compress","merge","split","images","pack","info"]};</script>
+<script src="premium.js"></script>
+<script src="tesseract.min.js"></script>
 <script src="seasonal.js"></script>
 <script>
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
-var state={compress:[],merge:[],split:[],images:[],info:[]};
+var state={compress:[],merge:[],split:[],images:[],info:[],convert:[],ocr:[]};
 if(window.pdfjsLib){try{pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';}catch(e){}}
 /* tabs */
 document.querySelectorAll('.tool').forEach(function(t){t.addEventListener('click',function(){
@@ -237,7 +384,7 @@ document.querySelectorAll('.drop').forEach(function(drop){
 });
 function addFiles(key,fileList){
   var files=Array.prototype.slice.call(fileList);
-  if(key==='compress'||key==='split'||key==='info')state[key]=files.slice(0,1);
+  if(key==='compress'||key==='split'||key==='info'||key==='convert')state[key]=files.slice(0,1);
   else state[key]=state[key].concat(files);
   renderFiles(key);
   if(key==='info'&&state.info[0])showInfo();
@@ -249,7 +396,7 @@ function saveBytes(bytes,name){
     for(var i=0;i<bytes.length;i+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
     AndroidSave.saveBase64(name,btoa(bin));return 'Saved to your Downloads folder as <b>'+esc(name)+'</b>.';
   }
-  var blob=new Blob([bytes],{type:'application/pdf'});
+  var blob=new Blob([bytes],{type:/\.docx$/i.test(name)?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':/\.jpe?g$/i.test(name)?'image/jpeg':/\.txt$/i.test(name)?'text/plain':/\.xlsx$/i.test(name)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':/\.pptx$/i.test(name)?'application/vnd.openxmlformats-officedocument.presentationml.presentation':/\.csv$/i.test(name)?'text/csv':'application/pdf'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);
@@ -435,8 +582,288 @@ async function showInfo(){
   }catch(err){show('res-info','❌ Could not read that PDF: '+esc(err.message||err),'err');}
 }
 $('btn-premium').addEventListener('click',function(){
-  show('res-premium','Premium ($1.99 one-off) arrives with the store release. Every tool on this page stays free — no ads, no subscription.','info');
+  show('res-premium','⭐ Premium is <b>$2.99 one-time</b> (no subscription) and unlocks the Editor, OCR and PDF↔Word conversions. It arrives with the Microsoft Store update — <b>no charge until it is live</b>. Compress, merge, split, images→PDF and packs stay free forever.','info');
 });
+/* ===== Documents suite: editor / convert / OCR ===== */
+var openedPdfBytes=null,openedPdfName='';
+function editorParas(){
+  var paras=[],ed=$('doc-editor');
+  var blocks=ed.querySelectorAll('p,h1,h2,h3,div,li');
+  if(blocks.length){blocks.forEach(function(b){
+    if(b.querySelector('p,h1,h2,h3,div,li'))return;
+    var t=b.innerText.replace(/\u00a0/g,' ').trim();if(!t)return;
+    paras.push({text:t,bold:/H1|H2/.test(b.tagName)||!!b.querySelector('b,strong'),
+      italic:!!b.querySelector('i,em'),size:b.tagName==='H1'?20:b.tagName==='H2'?16:null,
+      align:b.style&&b.style.textAlign==='center'?'center':null});
+  });}
+  if(!paras.length){var t=ed.innerText.trim();if(t)paras=DocCore.textToParagraphs(t);}
+  return paras;
+}
+function setEditor(paras,title){
+  $('doc-editor').innerHTML=paras.map(function(p){
+    var t=esc(p.text).replace(/\n/g,'<br>');
+    if(p.bold)t='<b>'+t+'</b>';if(p.italic)t='<i>'+t+'</i>';
+    return '<p>'+(t||'<br>')+'</p>';
+  }).join('')||'<p><br></p>';
+  if(title)$('doc-title').value=title;
+  updateCount();
+}
+function updateCount(){
+  var words=$('doc-editor').innerText.trim().split(/\s+/).filter(Boolean).length;
+  $('doc-count').textContent=($('doc-editor').innerText.trim()?words:0)+' words';
+}
+$('doc-editor').addEventListener('input',updateCount);
+$('btn-new-doc').addEventListener('click',function(){openedPdfBytes=null;setEditor([{text:''}],'');$('doc-editor').focus();show('res-editor','New blank document — start typing.','info');});
+$('fmt-bold').addEventListener('click',function(){document.execCommand('bold');$('doc-editor').focus();});
+$('fmt-italic').addEventListener('click',function(){document.execCommand('italic');$('doc-editor').focus();});
+$('fmt-h1').addEventListener('click',function(){document.execCommand('formatBlock',false,'h1');$('doc-editor').focus();});
+$('fmt-center').addEventListener('click',function(){document.execCommand('justifyCenter');$('doc-editor').focus();});
+async function pdfToParas(bytes){
+  if(!window.pdfjsLib)throw new Error('PDF text engine unavailable on this device.');
+  var doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise,pages=[];
+  for(var p=1;p<=doc.numPages;p++){
+    var page=await doc.getPage(p),tc=await page.getTextContent();
+    pages.push(tc.items);
+  }
+  return DocCore.textItemsToParagraphs(pages);
+}
+$('btn-open-doc').addEventListener('click',function(){$('open-doc-input').click();});
+$('open-doc-input').addEventListener('change',async function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  try{
+    show('res-editor','Opening '+esc(f.name)+'…','info');
+    var bytes=await readBytes(f);
+    if(/\.docx$/i.test(f.name)){openedPdfBytes=null;setEditor(await DocCore.docxToParagraphs(bytes),baseName(f.name));}
+    else if(/\.pdf$/i.test(f.name)){openedPdfBytes=bytes;openedPdfName=f.name;setEditor(await pdfToParas(bytes),baseName(f.name));}
+    else{openedPdfBytes=null;setEditor(DocCore.textToParagraphs(new TextDecoder().decode(bytes)),f.name.replace(/\.txt$/i,''));}
+    show('res-editor','✅ Opened <b>'+esc(f.name)+'</b> — type to edit, then export PDF or Word.');
+  }catch(err){show('res-editor','❌ '+esc(err.message||err),'err');}
+});
+function docName(ext){return (($('doc-title').value.trim()||'document').replace(/[\\/:*?"<>|]/g,'-'))+ext;}
+$('btn-export-pdf').addEventListener('click',async function(){
+  try{var paras=editorParas();if(!paras.length)throw new Error('Type something first.');
+    var out=await DocCore.paragraphsToPdf(paras,$('doc-title').value.trim());
+    show('res-editor','✅ PDF exported ('+PdfCore.fmtBytes(out.length)+').<br>'+saveBytes(out,docName('.pdf')));
+  }catch(err){show('res-editor','❌ '+esc(err.message||err),'err');}
+});
+$('btn-export-docx').addEventListener('click',function(){
+  try{var paras=editorParas();if(!paras.length)throw new Error('Type something first.');
+    var out=DocCore.paragraphsToDocx(paras,$('doc-title').value.trim());
+    show('res-editor','✅ Word document exported ('+PdfCore.fmtBytes(out.length)+').<br>'+saveBytes(out,docName('.docx')));
+  }catch(err){show('res-editor','❌ '+esc(err.message||err),'err');}
+});
+$('btn-save-txt').addEventListener('click',function(){
+  var out=new TextEncoder().encode(DocCore.paragraphsToText(editorParas()));
+  show('res-editor','✅ Text saved.<br>'+saveBytes(out,docName('.txt')));
+});
+$('btn-annotate').addEventListener('click',async function(){
+  var btn=this;
+  try{
+    if(!openedPdfBytes)throw new Error('Open a PDF in the Editor first (Open DOCX / PDF / TXT).');
+    var text=$('anno-text').value.trim();if(!text)throw new Error('Type the text to add.');
+    busy(btn,true,'Adding…');
+    var size=parseInt($('anno-size').value,10)||12;
+    var out=await DocCore.annotatePdf(openedPdfBytes,[{
+      page:(parseInt($('anno-page').value,10)||1)-1,
+      x:parseInt($('anno-x').value,10)||56,y:parseInt($('anno-y').value,10)||760,
+      text:text,size:size,highlight:$('anno-highlight').checked,
+      w:Math.max(120,text.length*size*0.55),h:size*1.5}]);
+    show('res-annotate','✅ Added to page '+$('anno-page').value+'.<br>'+saveBytes(out,baseName(openedPdfName)+'-edited.pdf'));
+  }catch(err){show('res-annotate','❌ '+esc(err.message||err),'err');}
+  busy(btn,false,'Add to PDF & save');
+});
+/* convert */
+$('btn-pdf-docx').addEventListener('click',async function(){
+  var btn=this;
+  try{
+    var f=state.convert[0];if(!f||!/\.pdf$/i.test(f.name))throw new Error('Choose a PDF first.');
+    busy(btn,true,'Converting…');
+    var paras=await pdfToParas(await readBytes(f));
+    if(!paras.length)throw new Error('No text layer found — this looks like a scan. Use OCR Scan instead.');
+    var out=DocCore.paragraphsToDocx(paras,baseName(f.name));
+    show('res-convert','✅ PDF → Word: '+paras.length+' paragraphs ('+PdfCore.fmtBytes(out.length)+'). Layout may shift on complex pages — proof-read.<br>'+saveBytes(out,baseName(f.name)+'.docx'));
+  }catch(err){show('res-convert','❌ '+esc(err.message||err),'err');}
+  busy(btn,false,'PDF → Word');
+});
+$('btn-docx-pdf').addEventListener('click',async function(){
+  var btn=this;
+  try{
+    var f=state.convert[0];if(!f||!/\.docx$/i.test(f.name))throw new Error('Choose a DOCX first.');
+    busy(btn,true,'Converting…');
+    var paras=await DocCore.docxToParagraphs(await readBytes(f));
+    var out=await DocCore.paragraphsToPdf(paras,baseName(f.name));
+    show('res-convert','✅ Word → PDF: '+paras.length+' paragraphs ('+PdfCore.fmtBytes(out.length)+').<br>'+saveBytes(out,baseName(f.name)+'.pdf'));
+  }catch(err){show('res-convert','❌ '+esc(err.message||err),'err');}
+  busy(btn,false,'Word → PDF');
+});
+$('btn-pdf-images').addEventListener('click',async function(){
+  var btn=this;
+  try{
+    var f=state.convert[0];if(!f||!/\.pdf$/i.test(f.name))throw new Error('Choose a PDF first.');
+    if(!window.pdfjsLib)throw new Error('PDF render engine unavailable on this device.');
+    busy(btn,true,'Rendering…');
+    var doc=await pdfjsLib.getDocument({data:(await readBytes(f)).slice()}).promise,msgs=[];
+    for(var p=1;p<=doc.numPages;p++){
+      var page=await doc.getPage(p),vp=page.getViewport({scale:2});
+      var canvas=document.createElement('canvas');canvas.width=vp.width;canvas.height=vp.height;
+      await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+      var jpg=await new Promise(function(res){canvas.toBlob(function(b){b.arrayBuffer().then(function(ab){res(new Uint8Array(ab));});},'image/jpeg',0.9);});
+      msgs.push(saveBytes(jpg,baseName(f.name)+'-page-'+p+'.jpg'));
+    }
+    show('res-convert','✅ PDF → '+doc.numPages+' image(s).<br>'+msgs.join('<br>'));
+  }catch(err){show('res-convert','❌ '+esc(err.message||err),'err');}
+  busy(btn,false,'PDF → Images');
+});
+/* OCR (offline Tesseract) */
+$('btn-ocr').addEventListener('click',async function(){
+  var btn=this;
+  try{
+    if(!state.ocr.length)throw new Error('Add at least one scan image.');
+    if(!window.Tesseract)throw new Error('OCR engine unavailable on this device.');
+    busy(btn,true,'Reading scan…');
+    show('res-ocr','Recognising text on-device… first run loads the English model, please wait.','info');
+    var worker=await Tesseract.createWorker('eng',1,{
+      workerPath:'worker.min.js',corePath:'tesseract-core-simd.wasm.js',
+      langPath:'.',gzip:true,cacheMethod:'none'});
+    var texts=[];
+    for(var i=0;i<state.ocr.length;i++){
+      var r=await worker.recognize(state.ocr[i]);
+      texts.push(r.data.text.trim());
+      show('res-ocr','Page '+(i+1)+' of '+state.ocr.length+' done…','info');
+    }
+    await worker.terminate();
+    $('ocr-text').value=texts.join('\n\n');
+    show('res-ocr','✅ OCR done — proof-read the text, then export Word/PDF or open in Editor.');
+  }catch(err){show('res-ocr','❌ '+esc(err.message||err),'err');}
+  busy(btn,false,'Run OCR');
+});
+$('btn-ocr-docx').addEventListener('click',function(){
+  var paras=DocCore.textToParagraphs($('ocr-text').value);
+  if(!paras.length){show('res-ocr','❌ Run OCR first.','err');return;}
+  show('res-ocr','✅ Word exported.<br>'+saveBytes(DocCore.paragraphsToDocx(paras,'OCR document'),'ocr-document.docx'));
+});
+$('btn-ocr-pdf').addEventListener('click',async function(){
+  var paras=DocCore.textToParagraphs($('ocr-text').value);
+  if(!paras.length){show('res-ocr','❌ Run OCR first.','err');return;}
+  show('res-ocr','✅ PDF exported.<br>'+saveBytes(await DocCore.paragraphsToPdf(paras,'OCR document'),'ocr-document.pdf'));
+});
+$('btn-ocr-editor').addEventListener('click',function(){
+  setEditor(DocCore.textToParagraphs($('ocr-text').value),'OCR document');
+  document.querySelector('[data-panel="editor"]').click();
+});
+/* ===== Premium lock (free version) ===== */
+var PREMIUM = false;
+try{ PREMIUM = localStorage.getItem('ochagwu_premium')==='1' || (JSON.parse(localStorage.getItem('ochagwu_entitlement')||'{}').premium===true) || /[?&]premium=1/.test(location.search); }catch(e){}
+var LOCK_MSG='Get Premium on our Store / OCHAGWU PDF Premium to unlock all features for just $2.99 one-time';
+function applyLocks(){
+  ['editor','convert','ocr','sheets','slides'].forEach(function(id){
+    var panel=$('panel-'+id); if(!panel||PREMIUM) return;
+    if(panel.querySelector('.lockoverlay')) return;
+    panel.classList.add('lockwrap');
+    var ov=document.createElement('div');ov.className='lockoverlay';
+    ov.innerHTML='<div class="lockcard"><h3>⭐ Premium feature</h3><p>'+LOCK_MSG+'<br>No subscription. Editor, Sheets, Slides, OCR, PDF↔Word conversions, batch tools and no ads.</p><button class="btn" type="button">Get Premium — $2.99 one-time</button></div>';
+    ov.querySelector('button').addEventListener('click',function(){
+      document.querySelector('.premium').scrollIntoView({behavior:'smooth'});
+      show('res-premium','⭐ '+LOCK_MSG+'. It arrives with the Microsoft Store update / separate Premium app — <b>no charge until it is live</b>.','info');
+    });
+    panel.appendChild(ov);
+  });
+  if(PREMIUM){var ad=$('ad-slot');if(ad)ad.style.display='none';}
+}
+applyLocks();
+document.querySelectorAll('[data-goto]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.querySelector('.tool[data-panel="'+b.dataset.goto+'"]');
+    if(t)t.click();
+  });
+});
+/* ===== Sheets ===== */
+var SHEET_ROWS=15,SHEET_COLS=8,sheetGrid=[];
+function blankGrid(){sheetGrid=[];for(var r=0;r<SHEET_ROWS;r++){var row=[];for(var c=0;c<SHEET_COLS;c++)row.push('');sheetGrid.push(row);}}
+blankGrid();
+sheetGrid[0]=['Item','Qty','Price','Total','','','',''];
+sheetGrid[1]=['Rice (bag)','2','85000','=B2*C2','','','',''];
+sheetGrid[2]=['Beans (bag)','1','62000','=B3*C3','','','',''];
+sheetGrid[3]=['','','TOTAL','=SUM(D2:D3)','','','',''];
+function renderSheet(){
+  var t=$('sheet-table'),html='<tr><th></th>';
+  for(var c=0;c<SHEET_COLS;c++)html+='<th>'+SuiteCore.colName(c)+'</th>';
+  html+='</tr>';
+  var computed=SuiteCore.computeGrid(sheetGrid);
+  for(var r=0;r<SHEET_ROWS;r++){
+    html+='<tr><th>'+(r+1)+'</th>';
+    for(var c2=0;c2<SHEET_COLS;c2++){
+      var raw=sheetGrid[r][c2]||'';
+      var disp=raw.charAt(0)==='='?computed[r][c2]:raw;
+      html+='<td><input data-r="'+r+'" data-c="'+c2+'" value="'+esc(disp)+'" data-raw="'+esc(raw)+'"></td>';
+    }
+    html+='</tr>';
+  }
+  t.innerHTML=html;
+  t.querySelectorAll('input').forEach(function(inp){
+    inp.addEventListener('focus',function(){inp.value=inp.dataset.raw;});
+    inp.addEventListener('change',function(){
+      sheetGrid[+inp.dataset.r][+inp.dataset.c]=inp.value;renderSheet();
+    });
+  });
+}
+renderSheet();
+$('btn-sheet-new').addEventListener('click',function(){blankGrid();renderSheet();show('res-sheets','New blank sheet.','info');});
+$('btn-sheet-open').addEventListener('click',function(){$('sheet-input').click();});
+$('sheet-input').addEventListener('change',async function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  try{
+    var grid=/\.csv$/i.test(f.name)?SuiteCore.csvToGrid(await f.text())
+      :await SuiteCore.xlsxToGrid(await readBytes(f));
+    blankGrid();
+    grid.slice(0,SHEET_ROWS).forEach(function(row,r){row.slice(0,SHEET_COLS).forEach(function(v,c){sheetGrid[r][c]=String(v);});});
+    renderSheet();show('res-sheets','✅ Opened <b>'+esc(f.name)+'</b>.');
+  }catch(err){show('res-sheets','❌ '+esc(err.message||err),'err');}
+});
+$('btn-sheet-xlsx').addEventListener('click',function(){
+  var out=SuiteCore.gridToXlsx(sheetGrid,$('sheet-name').value.trim()||'Sheet1');
+  show('res-sheets','✅ XLSX exported ('+PdfCore.fmtBytes(out.length)+').<br>'+saveBytes(out,($('sheet-name').value.trim()||'sheet')+'.xlsx'));
+});
+$('btn-sheet-csv').addEventListener('click',function(){
+  var out=new TextEncoder().encode(SuiteCore.gridToCsv(SuiteCore.computeGrid(sheetGrid)));
+  show('res-sheets','✅ CSV exported.<br>'+saveBytes(out,($('sheet-name').value.trim()||'sheet')+'.csv'));
+});
+/* ===== Slides ===== */
+var deck=[{title:'Welcome',body:'First point\nSecond point'},{title:'Thank you',body:'Questions?'}];
+function renderDeck(){
+  var box=$('slides-box');box.innerHTML='';
+  deck.forEach(function(s,i){
+    var card=document.createElement('div');card.className='slidecard';
+    card.innerHTML='<div class="note">Slide '+(i+1)+'</div>';
+    var ti=document.createElement('input');ti.value=s.title;ti.placeholder='Slide title';
+    ti.addEventListener('input',function(){deck[i].title=ti.value;});
+    var ta=document.createElement('textarea');ta.rows=4;ta.value=s.body;ta.placeholder='One bullet per line';
+    ta.addEventListener('input',function(){deck[i].body=ta.value;});
+    var del=document.createElement('button');del.className='chip';del.textContent='Delete slide';
+    del.addEventListener('click',function(){deck.splice(i,1);renderDeck();});
+    card.appendChild(ti);card.appendChild(ta);card.appendChild(del);box.appendChild(card);
+  });
+}
+renderDeck();
+$('btn-slide-add').addEventListener('click',function(){deck.push({title:'',body:''});renderDeck();});
+$('btn-deck-open').addEventListener('click',function(){$('deck-input').click();});
+$('deck-input').addEventListener('change',async function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  try{deck=await SuiteCore.pptxToSlides(await readBytes(f));renderDeck();
+    show('res-slides','✅ Opened <b>'+esc(f.name)+'</b> — '+deck.length+' slides.');
+  }catch(err){show('res-slides','❌ '+esc(err.message||err),'err');}
+});
+$('btn-deck-pptx').addEventListener('click',function(){
+  var out=SuiteCore.slidesToPptx(deck,$('deck-title').value.trim());
+  show('res-slides','✅ PPTX exported: '+deck.length+' slides ('+PdfCore.fmtBytes(out.length)+').<br>'+saveBytes(out,(($('deck-title').value.trim()||'presentation').replace(/[\\/:*?"<>|]/g,'-'))+'.pptx'));
+});
+$('btn-deck-pdf').addEventListener('click',async function(){
+  var paras=[];
+  deck.forEach(function(s){paras.push({text:s.title,bold:true,size:22});paras.push({text:s.body});paras.push({text:''});});
+  var out=await DocCore.paragraphsToPdf(paras,$('deck-title').value.trim());
+  show('res-slides','✅ PDF exported ('+PdfCore.fmtBytes(out.length)+').<br>'+saveBytes(out,(($('deck-title').value.trim()||'presentation').replace(/[\\/:*?"<>|]/g,'-'))+'.pdf'));
+});
+
 })();
 </script>
 </body>

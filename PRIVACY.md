@@ -7,7 +7,7 @@ processed only on your own device:
 
 - No documents, images or personal data are uploaded anywhere.
 - No account or sign-up is required.
-- No analytics, tracking, advertising or third-party SDKs.
+- No analytics. Free version may show one small ad (AdsJumbo/MG Ads) only after you tap Allow ads; Premium has no ads.
 - No network connection is used by the app's features.
 - Files you create are saved only where you choose (e.g. Downloads).
 
@@ -18,4 +18,4 @@ Questions: contact the developer, Isaac Ochagwu Ijachi, via the store
 listing page.
 
 
-Free version: one small, non-intrusive ad from MG Ads, loaded only after you tap Allow ads. MG may use device/network/app info to show ads. Premium version: no ads. Your documents are never uploaded.
+Free version: one small, non-intrusive ad from AdsJumbo / MG Ads, loaded only after you tap Allow ads. The ad provider may use device/network/app info to show ads. Premium version: no ads. Your documents are never uploaded.

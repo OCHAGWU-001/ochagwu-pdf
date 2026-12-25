@@ -44,7 +44,7 @@
   function unitsOf(cfg) { return (cfg && cfg.mgUnits) || {}; }
   function canShowAds(cfg, state) {
     var u = unitsOf(cfg);
-    return !!((u.banner || u.interstitial || u.rewarded) && state && state.consent &&
+    return !!(((u.banner || u.interstitial || u.rewarded) || (cfg && cfg.adsJumboAppId)) && state && state.consent &&
               !state.premium && !state.firstLaunch && !state.rewardPass);
   }
   function canReward(cfg, state) { // user-chosen: allowed on first launch, consent still required
@@ -91,6 +91,7 @@
   cfg.priceUsd = cfg.priceUsd || 0.99;
   cfg.productId = cfg.productId || 'premium';
   cfg.mgUnits = cfg.mgUnits || {};
+  cfg.adsJumboAppId = cfg.adsJumboAppId || ''; // AdsJumbo Web SDK fallback (Isaac 25 Dec 2026)
   cfg.freeFeatures = cfg.freeFeatures || [];
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -123,11 +124,42 @@
     });
     return sdkPromise;
   }
+  function mgHostPresent() {
+    return !!(root.chrome && root.chrome.webview && root.chrome.webview.hostObjects && root.chrome.webview.hostObjects.MGADSDK);
+  }
+  function showAdsJumbo(kind) {
+    if (!cfg.adsJumboAppId || kind === 'rewarded') return Promise.resolve(false);
+    return new Promise(function (resolve) {
+      function go() {
+        try {
+          if (kind === 'banner') {
+            var slot = document.getElementById('och-ad-banner');
+            if (!slot) return resolve(false);
+            slot.innerHTML = '<div class="adsjumbo-ad" data-app="' + cfg.adsJumboAppId + '" data-size="320x50"></div>';
+            if (root.AdsJumbo && (root.AdsJumbo.refresh || root.AdsJumbo.scan)) (root.AdsJumbo.refresh || root.AdsJumbo.scan)();
+            slot.addEventListener('adsjumbo:loaded', function () { resolve(true); }, { once: true });
+            slot.addEventListener('adsjumbo:noad', function () { slot.style.display = 'none'; resolve(false); }, { once: true });
+            setTimeout(function () { resolve(true); }, 6000);
+          } else {
+            root.AdsJumbo.showInterstitial({ app: cfg.adsJumboAppId, closeAfter: 5, onClose: function () {} });
+            resolve(true);
+          }
+        } catch (e) { resolve(false); }
+      }
+      if (root.AdsJumbo) return go();
+      var s = document.createElement('script');
+      s.src = 'https://adsjumbo.com/adsjumbo-ads.js'; s.async = true;
+      s.onload = go; s.onerror = function () { resolve(false); };
+      document.head.appendChild(s);
+    });
+  }
   function showAd(kind, comment) {
     var unitId = cfg.mgUnits[kind];
-    if (!unitId) return Promise.resolve(false);
+    if (!unitId && !cfg.adsJumboAppId) return Promise.resolve(false);
+    if (!mgHostPresent()) return showAdsJumbo(kind); // Neutralino/plain web: MG bridge absent
+    if (!unitId) return showAdsJumbo(kind);
     return loadSdk().then(function (ok) {
-      if (!ok || typeof root.ShowAd !== 'function') return false;
+      if (!ok || typeof root.ShowAd !== 'function') return showAdsJumbo(kind);
       var p = { unitId: unitId, adType: AD_TYPES[kind], media: '' };
       if (comment) p.comment = encodeURIComponent(JSON.stringify(comment));
       try { root.ShowAd(JSON.stringify(p)); return true; } catch (e) { return false; }
@@ -260,7 +292,7 @@
       if (cfg.mgUnits.rewarded)
         html += '<div style="margin:8px 0"><button id="och-reward"></button></div>';
       if (!state.consentSet)
-        html += '<div id="och-consent" style="margin:8px 0">Free version is supported by ads from MG Ads ' +
+        html += '<div id="och-consent" style="margin:8px 0">Free version is supported by ads from MG Ads / AdsJumbo ' +
           '(device/network/app info may be used to show ads). ' +
           '<button id="och-consent-yes">Allow ads</button> <button id="och-consent-no">No thanks</button></div>';
       else if (state.consent)
@@ -316,7 +348,7 @@
   }
 
   function maybeBanner() {
-    if (bannerShown || !cfg.mgUnits.banner || !canShowAds(cfg, state)) return;
+    if (bannerShown || !(cfg.mgUnits.banner || cfg.adsJumboAppId) || !canShowAds(cfg, state)) return;
     bannerShown = true;
     setTimeout(function () { showAd('banner'); }, BANNER_DELAY_MS); // bottom card, never over controls
   }

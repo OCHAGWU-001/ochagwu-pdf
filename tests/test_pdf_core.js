@@ -125,5 +125,8 @@ async function makeDoc(title, pages, filler) {
   fs.writeFileSync(path.join(outDir, 'compressed-under-200kb.pdf'), squeezed);
   fs.writeFileSync(path.join(outDir, 'application-pack.pdf'), pack.bytes);
   fs.writeFileSync(path.join(outDir, 'images.pdf'), imgPdf);
+  ok('fmtBytes promotes 1023.6 B to 1.0 KB', core.fmtBytes(1023.6) === '1.0 KB');
+  ok('fmtBytes promotes just-under-1MB to 1.00 MB', core.fmtBytes(1048575) === '1.00 MB');
+  ok('fmtBytes small unchanged', core.fmtBytes(512) === '512 B');
   console.log(`\nALL ${passed} TESTS PASSED`);
 })().catch(e => { console.error('TEST FAILURE:', e); process.exit(1); });

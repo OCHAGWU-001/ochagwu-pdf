@@ -14,9 +14,9 @@
   function fmtBytes(n) {
     n = Number(n);
     if (!isFinite(n) || n <= 0) return '0 B'; /* never show NaN/Infinity/negative sizes */
-    if (n < 1024) return Math.round(n) + ' B';
-    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
-    if (n < 1024 * 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + ' MB';
+    if (n < 1023.5) return Math.round(n) + ' B'; /* 1023.6 B is 1.0 KB, never "1024 B" */
+    if (n < 1024 * 1024 - 512) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1024 * 1024 * 1024 - 524288) return (n / (1024 * 1024)).toFixed(2) + ' MB';
     return (n / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
   }
   /* "1-3,5,8-10" -> [0,1,2,4,7,8,9] (0-based), clamped to pageCount, de-duped, order kept */
